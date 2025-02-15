@@ -4,24 +4,36 @@ FROM ubuntu:22.04
 # Avoid interactive prompts during installation
 ENV DEBIAN_FRONTEND=noninteractive
 
-# Update and install Python, Node.js, npm, and other essentials
-RUN apt-get update && \
-    apt-get install -y python3 python3-pip nodejs npm curl && \
-    apt-get clean && \
-    rm -rf /var/lib/apt/lists/*
+# Install curl before using it to fetch Nodesource
+RUN apt-get update && apt-get install -y curl
+
+# Install Node.js from Nodesource
+RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash - && \
+    apt-get install -y nodejs
+
+# Install Python and other dependencies
+RUN apt-get update && apt-get install -y \
+    python3 python3-pip \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Set a non-root user for security
+RUN useradd -m appuser
+USER appuser
 
 # Set working directory
 WORKDIR /app
 
-# Copy only package.json and install Node.js dependencies (React later)
+# Copy package.json and package-lock.json first (for caching layers)
 COPY package*.json ./
 
-RUN npm install
+# Install Node.js dependencies with a fix for peer dependencies
+RUN npm install --legacy-peer-deps
 
-# Add rest of project files here later
+# Copy the rest of the application files
+COPY . .
 
-# Expose React development port
+# Expose the React development server port
 EXPOSE 3000
 
-# Start React development server (assuming React app later)
+# Start React App
 CMD ["npm", "start"]
