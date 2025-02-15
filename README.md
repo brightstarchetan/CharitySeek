@@ -1,33 +1,30 @@
 # CharitySeek
 
-**Canvas/Slack Group Number:** 01
+**Canvas/Slack Group Number:** 01  
 
 ## Team Members:
-- Md Rahman
-- Hanyu Wei
-- Chetan Vallepalli
-- Shaan Kumar
-- Satvik Mahendra
+- Md Rahman  
+- Hanyu Wei  
+- Chetan Vallepalli  
+- Shaan Kumar  
+- Satvik Mahendra  
 
-**Project Name:** CharitySeek
+## Project Name: CharitySeek
 
----
+### Proposed Project:
+CharitySeek is a web application designed to connect individuals in Austin, Texas, with local nonprofit organizations to encourage donations, volunteering, and direct community support. The platform serves both:
 
-## Proposed Project:
-CharitySeek is a web application designed to connect individuals with nonprofit organizations to encourage donations, volunteering, and direct community support. 
+- People looking to support or volunteer at local nonprofits in Austin.  
+- Residents of underserved communities seeking access to nonprofit-run support programs such as food banks, shelters, and educational resources.  
 
-The platform serves both:
-1. People looking to support or volunteer at local nonprofits.
-2. People in underserved communities seeking local resources and assistance.
-
-Users can search for nonprofits based on cause, location, and services offered. The platform will also provide details on upcoming volunteer events and nonprofit programs that provide direct aid, such as food distribution, housing assistance, and educational programs.
+Users will be able to search for Austin-area nonprofits based on cause, location, and services offered. The platform will also provide real-time details on upcoming volunteer events and locally available support programs, enabling users to engage directly with initiatives within the Austin community.
 
 ---
 
-## Data Sources (All RESTful APIs, No Web Scraping Required):
-1. [Every.org Charity API](https://www.every.org/) – Provides comprehensive nonprofit data, including mission statements, locations, and financial details.
-2. [VolunteerMatch API](https://www.volunteermatch.org/) – Lists volunteering opportunities by location and cause.
-3. [Charity Navigator API](https://www.charitynavigator.org/) – Provides nonprofit ratings, financial health metrics, and program details.
+## Data Sources:
+- **Every.org Charity API** – Provides detailed information on nonprofits, including mission statements, locations, and financial details.  
+- **ProPublica Nonprofit Explorer API** – Offers access to IRS data on nonprofits, including financial information and organizational details.  
+- **City of Austin Open Data Portal** – Contains datasets of nonprofit organizations that have formal agreements with Austin Public Health for the delivery of social services within the city.  
 
 ---
 
@@ -35,58 +32,63 @@ Users can search for nonprofits based on cause, location, and services offered. 
 
 ### 1. Nonprofit Organization
 **Attributes:**
-- Name
-- Mission Statement
-- Location
-- Rating (from Charity Navigator)
-- Website URL
+- Name  
+- Mission Statement  
+- Location (Austin neighborhood)  
+- Website URL  
+- **Estimated Instances:** ~500 (localized to Austin)  
+- **Connections:** Linked to Volunteer Opportunities and Support Programs  
 
-**Estimated Instances:** ~2,000  
-**Connections:** Linked to Volunteer Opportunities and Support Programs  
 **Media Types:**
-- Organization’s logo/image
+- Organization’s logo/image  
 - Description of impact  
+
+---
 
 ### 2. Volunteer Opportunity
 **Attributes:**
-- Title
-- Description
-- Location
-- Date & Time
-- Associated Nonprofit
+- Title  
+- Description  
+- Location (Austin neighborhood)  
+- Date & Time  
+- Associated Nonprofit  
+- **Estimated Instances:** ~300  
+- **Connections:** Linked to Nonprofit Organizations  
 
-**Estimated Instances:** ~1,000  
-**Connections:** Linked to Nonprofit Organizations  
 **Media Types:**
-- Event flyer/image
+- Event flyer/image  
 - Short event summary  
+
+---
 
 ### 3. Support Program
 **Attributes:**
-- Program Name
-- Description
-- Type (e.g., food assistance, shelter, education)
-- Eligibility Requirements
-- Associated Nonprofit
+- Program Name  
+- Description  
+- Type (e.g., food assistance, shelter, education)  
+- Eligibility Requirements  
+- Associated Nonprofit  
+- **Estimated Instances:** ~200  
+- **Connections:** Linked to Nonprofit Organizations  
 
-**Estimated Instances:** ~500  
-**Connections:** Linked to Nonprofit Organizations  
 **Media Types:**
-- Non-profit logo
+- Program description  
 - Links to apply or get more details  
 
 ---
 
 ## Site Capabilities:
-- Search for nonprofits based on name, location, or cause.
-- Filter and sort organizations by rating, financial transparency, or impact.
-- Discover volunteering opportunities and their details.
-- Find nonprofit-run programs that directly help underserved communities.
-- View nonprofit details, including mission statements and program descriptions.
+- Search for Austin-based nonprofits by name, location, or cause.  
+- Filter and sort organizations based on various attributes.  
+- Discover volunteering opportunities in Austin and their details.  
+- Find local nonprofit-run support programs that directly help underserved communities.  
+- View nonprofit details, including mission statements and program descriptions.  
 
 ---
 
 ## Questions the Site Will Answer:
-1. **Which nonprofits operate in my area and align with my interests?**
-2. **What volunteer opportunities are available near me?**
-3. **What nonprofit programs can help underserved communities with food, housing, or education?**
+- Which nonprofits operate in Austin that align with my interests?  
+- What local volunteer opportunities are available near me?  
+- Where can underserved residents in Austin find food, shelter, or educational assistance?  
+
+By focusing on Austin-specific data sources and engagement opportunities, CharitySeek ensures a highly localized experience that directly benefits both volunteers and underserved communities in Central Texas.
