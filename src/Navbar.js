@@ -1,0 +1,29 @@
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import "./Navbar.css";
+
+function Navbar() {
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+
+  return (
+    <nav className="navbar">
+      <div className="logo">CharitySeek</div>
+      <div className="dropdown">
+        <button
+          className="dropbtn"
+          onClick={() => setDropdownOpen(!dropdownOpen)}
+        >
+          ☰
+        </button>
+        {dropdownOpen && (
+          <div className="dropdown-content">
+            <Link to="/" onClick={() => setDropdownOpen(false)}>Home</Link>
+            <Link to="/about" onClick={() => setDropdownOpen(false)}>About</Link>
+          </div>
+        )}
+      </div>
+    </nav>
+  );
+}
+
+export default Navbar;
