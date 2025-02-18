@@ -4,6 +4,10 @@ import Navbar from "./Navbar";
 import Home from "./Home";
 import About from "./About.js";
 import "./App.css";
+import NonProfit from "./NonProfit";
+import Volunteer from "./Volunteer";
+import Support from "./Support";
+
 
 function App() {
   return (
@@ -12,6 +16,10 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
+        <Route path="/nonprofit" element={<NonProfit />} />
+        <Route path="/volunteer" element={<Volunteer />} />
+        <Route path="/Support" element={<Support/>} />
+        
       </Routes>
     </Router>
   );
