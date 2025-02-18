@@ -1,9 +1,30 @@
 .about {
-    padding: 50px;
-  }
-  
-  p {
-    font-size: 1.2rem;
-    color: #666;
-  }
-  
+  padding: 50px;
+}
+
+/* This wraps all team members side by side */
+.team-container {
+  display: flex;
+  justify-content: space-around; /* or center / flex-start */
+  flex-wrap: wrap; /* So it goes to the next line on small screens */
+  gap: 16px; /* Optional, for spacing */
+}
+
+.team-member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #f9f9f9;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  width: 300px; /* Optional, controls the width of each card */
+  text-align: center;
+}
+
+p {
+  font-size: 1.2rem;
+  color: #666;
+}
