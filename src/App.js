@@ -6,6 +6,7 @@ import About from "./About.js";
 import "./App.css";
 import NonProfit from "./NonProfit";
 import Volunteer from "./Volunteer";
+import Support from "./Support";
 
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
         <Route path="/about" element={<About />} />
         <Route path="/nonprofit" element={<NonProfit />} />
         <Route path="/volunteer" element={<Volunteer />} />
+        <Route path="/Support" element={<Support/>} />
         
       </Routes>
     </Router>
