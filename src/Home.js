@@ -6,19 +6,19 @@ function Home() {
     {
       image: "https://via.placeholder.com/150",
       type: "Health",
-      name: "Red Cross",
+      name: "Nonprofit Organizations",
       size: "Large",
     },
     {
       image: "https://via.placeholder.com/150",
       type: "Education",
-      name: "Teach for All",
+      name: "Volunteer Oppurtunities",
       size: "Medium",
     },
     {
       image: "https://via.placeholder.com/150",
       type: "Environment",
-      name: "Green Earth Fund",
+      name: "Support Groups",
       size: "Small",
     },
   ];
