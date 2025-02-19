@@ -10,12 +10,12 @@ function Home() {
       name: "Nonprofit Organizations",
     },
     {
-      image: "https://via.placeholder.com/150",
+      image: "/media/volunteer_image_home.webp",
       path: "/volunteer",
       name: "Volunteer Opportunities",
     },
     {
-      image: "https://via.placeholder.com/150",
+      image: "/media/support_image_home.jpg",
       path: "/support",
       name: "Support Groups",
     },
