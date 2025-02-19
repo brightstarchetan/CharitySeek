@@ -2,6 +2,14 @@
   padding: 50px;
 }
 
+.member-photo {
+  height: 150px;
+  width: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+}
+
 /* This wraps all team members side by side */
 .team-container {
   display: flex;
