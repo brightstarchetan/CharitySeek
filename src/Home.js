@@ -28,12 +28,10 @@ function Home() {
       
       <div className="charity-container">
         {charities.map((charity, index) => (
-          <div key={index} className="charity-card">
-            <Link to={charity.path}>
-              <img src={charity.image} alt={charity.name} className="charity-image" />
-            </Link>
-            <h3>{charity.name}</h3> 
-          </div>
+          <Link to={charity.path} key={index} className="charity-card">
+            <img src={charity.image} alt={charity.name} className="charity-image" />
+            <h3 className="charity-name">{charity.name}</h3> {/* Name now looks like normal text */}
+          </Link>
         ))}
       </div>
     </div>
