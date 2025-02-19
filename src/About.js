@@ -210,7 +210,7 @@ function About() {
       <div className="team-container">
       
       {/* Team Members Section */}
-        <div className="row d-flex justify-content-evenly">
+        <div className="row d-flex flex-wrap justify-content-center">
           <div className="col-12">
             <h2 className="text-center">Team Members</h2>
           </div>
@@ -218,7 +218,7 @@ function About() {
           {/* <div className="team-member"> */}
 
           {teamMembers.map((member, index) => (
-            <div key={index} className="team-member col-md-4 text-center mb-4 container-fluid bg-light border rounded p-2 shadow m-2">
+            <div key={index} className="col-lg-3 col-md-4 col-sm-6">
               <img src={member.photo} className="img-fluid rounded member-photo" alt={`${member.name} Photo`} />
               <h4>{member.name}</h4>
               <p>
@@ -233,8 +233,6 @@ function About() {
                 Commits: {memberStats[member.name]?.commits || 0}
                 <br />
                 Issues: {memberStats[member.name]?.issues || 0}
-                <br />
-                Unit Tests: {memberStats[member.name]?.unitTests || 0}
               </p>
             </div>
           ))}
@@ -246,7 +244,7 @@ function About() {
       <div className="col-12 text-center">
         <h4>Total Stats:</h4>
         <p>
-          Commits: {overallStats.commits} | Issues: {overallStats.issues} | Unit Tests: {overallStats.unitTests}
+          Commits: {overallStats.commits} | Issues: {overallStats.issues} 
         </p>
       </div>
     </div>
