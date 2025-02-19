@@ -15,7 +15,7 @@ function SupportProgram() {
       website: "https://www.centraltexasfoodbank.org/home-delivery-program",
       volunteer: "Food Distribution Volunteer",
       nonprofit: "Central Texas Food Bank",
-      image: "/assets/home-delivery.jpg",
+      image: "https://www.centraltexasfoodbank.org/sites/default/files/styles/news_hero_full/public/home%20delivery-web.jpg?itok=os1R0CPg",
       id: 0,
     },
     {
@@ -29,7 +29,7 @@ function SupportProgram() {
         "https://www.safeaustin.org/our-services/face-to-face-support/survivor-peer-support/",
       volunteer: "Support Group Assistant",
       nonprofit: "SAFE Alliance",
-      image: "/assets/survivor-peer-support.jpg",
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSW-pzwRybeRZx7G7d0U_BD6YG3Fk5XsTx1aw&s",
       id: 1,
     },
     {
@@ -42,7 +42,7 @@ function SupportProgram() {
       website: "https://austinhabitat.org/programs/housing-counseling/",
       volunteer: "Financial Counseling Volunteer",
       nonprofit: "Austin Habitat for Humanity",
-      image: "/assets/housing-financial-counseling.jpg",
+      image: "https://austinhabitat.org/wp-content/uploads/workshopflyerupdatewebsite-1-768x596.png",
       id: 2,
     },
   ];

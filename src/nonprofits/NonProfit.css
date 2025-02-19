@@ -38,10 +38,14 @@
   }
 
   .org-image {
-    width: 250px; /* Adjust as needed */
+    width: 100%;
     height: auto;
-    display: block;
-    margin: 10px 0;
+    max-height: 150px;
+    object-fit: contain;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    margin-bottom: 12px;
   }
+  
   
   
