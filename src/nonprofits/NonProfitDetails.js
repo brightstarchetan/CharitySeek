@@ -48,6 +48,7 @@ const volunteerPrograms = [
 const nonprofits = [
   {
     name: "Central Texas Food Bank",
+    image: "/media/centralTexasFoodBank_nonprofit_image.png",
     mission: "To nourish hungry people and lead the community in the fight against hunger.",
     location: "East Austin",
     address: "6500 Metropolis Drive, Austin, TX 78744",
@@ -67,6 +68,7 @@ const nonprofits = [
   },
   {
     name: "Helping Hand Home",
+    image: "/media/HelpingHand_nonprofit_image.png",
     mission: "To bring hope and healing to children and families through therapeutic care.",
     location: "South Austin",
     address: "3804 Avenue B, Austin, TX 78751",
@@ -85,6 +87,7 @@ const nonprofits = [
   },
   {
     name: "Austin Habitat for Humanity",
+    image: "/media/HabitatHumanity_nonprofit_image.png",
     mission: "Bringing people together to build homes, communities, and hope.",
     location: "Austin",
     address: "500 W Ben White Blvd, Austin, TX 78704",
@@ -115,15 +118,20 @@ const NonProfitDetails = () => {
   const supportProgram = supportPrograms.find(
     (sp) => sp.associatedSupport === nonprofit.name
   );
-  
+
   const volunteerProgram = volunteerPrograms.find(
     (vp) => vp.associatedVolunteer === nonprofit.name
   );
-  
+
 
   return (
     <div className="nonprofit-details">
       <h1>{nonprofit.name}</h1>
+      <img
+        src={nonprofit.image}
+        alt={nonprofit.name}
+        style={{ width: "100%", maxWidth: "400px", height: "auto", borderRadius: "10px" }}
+      />
       <p><strong>Mission:</strong> {nonprofit.mission}</p>
       <p><strong>Location:</strong> {nonprofit.location}</p>
       <p><strong>Address:</strong> {nonprofit.address}</p>
