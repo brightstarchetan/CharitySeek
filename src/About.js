@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./About.css";
 
@@ -7,13 +7,13 @@ import "./About.css";
 // Project Id
 // 67036822
 
-// const projectId = '67036822'; 
-// const accessToken = "glpat-CqHb25BGG2CXmp-wej5t"; 
+// const projectId = '67036822';
+// const accessToken = "glpat-CqHb25BGG2CXmp-wej5t";
 
 function About() {
-  const projectToken = 'glpat-CqHb25BGG2CXmp-wej5t';
+    const projectToken = "glpat-CqHb25BGG2CXmp-wej5t";
 
-  const projectId = encodeURIComponent('67036822');
+    const projectId = encodeURIComponent("67036822");
 
   const teamMembers = [
     {
@@ -47,137 +47,164 @@ function About() {
     {
       name: "Satvik Mahendra",
       username: ["satvik.mahendra", "satvik mahendra", "smahendra14"],
-      photo: "https://miro.medium.com/v2/resize:fit:640/format:webp/1*qmvfFPDRyqVz03jHRCLtDQ.png",
-      bio: "3rd year CS & Math major at UT Austin",
+      photo: "https://miro.medium.com/v2/resize:fit:530/format:webp/0*XQg9Yw6l5E_3Gu1j.png",
+      bio: "2nd year CS major at UT Austin",
       responsibilities: "Full stack, Technical Writing",
     },
   ];      
 
-const [memberStats, setMemberStats] = useState({});
-const [overallStats, setOverallStats] = useState({
-commits: 0,
-issues: 0,
-unitTests: 0,
-});
+    const [memberStats, setMemberStats] = useState({});
+    const [overallStats, setOverallStats] = useState({
+        commits: 0,
+        issues: 0,
+        unitTests: 0,
+    });
 
-useEffect(() => {
-const initializeCounts = () => {
-  const commits = {};
-  const issues = {};
-  teamMembers.forEach((member) => {
-    commits[member.name] = 0;
-    issues[member.name] = 0;
-  });
-  return { commits, issues };
-};
+    useEffect(() => {
+        const initializeCounts = () => {
+            const commits = {};
+            const issues = {};
+            teamMembers.forEach((member) => {
+                commits[member.name] = 0;
+                issues[member.name] = 0;
+            });
+            return { commits, issues };
+        };
 
-const fetchCommits = async () => {
-  const combinedCommits = [];
-  const perPage = 100;
-  for (let page = 1; page < 10; page++) {
-    const response = await fetch(`https://gitlab.com/api/v4/projects/${projectId}/repository/commits?per_page=${perPage}&page=${page}`);
-    if (!response.ok) {
-      throw new Error(`GitLab commit API responded with an error on page ${page}`);
-    }
-    const commits = await response.json();
-    if (commits.length === 0) {
-      break;
-    }
-    combinedCommits.push(...commits);
-  }
-  return combinedCommits;
-};
-const mapAuthorsToCommits = (commits, authorCommits) => {
-  commits.forEach((commit) => {
-    // console.log(commit.author_name);
-    const author = commit.author_name;
-    const mappedName = teamMembers.find(
-      (member) => member.username.includes(author) || member.name === author || author.includes(member.name)
-    )?.name;
+        const fetchCommits = async () => {
+            const combinedCommits = [];
+            const perPage = 100;
+            for (let page = 1; page < 10; page++) {
+                const response = await fetch(
+                    `https://gitlab.com/api/v4/projects/${projectId}/repository/commits?per_page=${perPage}&page=${page}`
+                );
+                if (!response.ok) {
+                    throw new Error(
+                        `GitLab commit API responded with an error on page ${page}`
+                    );
+                }
+                const commits = await response.json();
+                if (commits.length === 0) {
+                    break;
+                }
+                combinedCommits.push(...commits);
+            }
+            return combinedCommits;
+        };
+        const mapAuthorsToCommits = (commits, authorCommits) => {
+            commits.forEach((commit) => {
+                // console.log(commit.author_name);
+                const author = commit.author_name;
+                const mappedName = teamMembers.find(
+                    (member) =>
+                        member.username.includes(author) ||
+                        member.name === author ||
+                        author.includes(member.name)
+                )?.name;
 
-    if (mappedName) {
-      authorCommits[mappedName]++;
-    }
-    // else {
-    //   throw new Error(`Found unknown author ${author}`);
-    // }
-  });
-};
+                if (mappedName) {
+                    authorCommits[mappedName]++;
+                }
+                // else {
+                //   throw new Error(`Found unknown author ${author}`);
+                // }
+            });
+        };
 
-const fetchTotalIssueCount = async () => {
-  let total = 0;
-  for (let page = 1; page < 10; page++) {
-    const response = await fetch(`https://gitlab.com/api/v4/projects/${projectId}/issues?page=${page}&per_page=100`);
-    if (!response.ok) {
-      throw new Error(`GitLab commit API responded with an error on page ${page}`);
-    }
-    const issues = await response.json();
-    if (issues.length === 0) {
-      break;
-    }
-    total += issues.length;
-  }
-  return total;
-};
+        const fetchTotalIssueCount = async () => {
+            let total = 0;
+            for (let page = 1; page < 10; page++) {
+                const response = await fetch(
+                    `https://gitlab.com/api/v4/projects/${projectId}/issues?page=${page}&per_page=100`
+                );
+                if (!response.ok) {
+                    throw new Error(
+                        `GitLab commit API responded with an error on page ${page}`
+                    );
+                }
+                const issues = await response.json();
+                if (issues.length === 0) {
+                    break;
+                }
+                total += issues.length;
+            }
+            return total;
+        };
 
-const fetchIssuesForMember = (member) => {
-  return Promise.all(
-    member.username.map((username) =>
-      fetch(`https://gitlab.com/api/v4/projects/${projectId}/issues?author_username=${username}&per_page=100`)
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error(`GitLab issue API responded with an error for ${username}`);
-          }
-          return response.json();
-        })
-        .then((issues) => issues.length)
-    )
-  ).then((counts) => counts.reduce((total, count) => total + count, 0));
-};
+        const fetchIssuesForMember = (member) => {
+            return Promise.all(
+                member.username.map((username) =>
+                    fetch(
+                        `https://gitlab.com/api/v4/projects/${projectId}/issues?author_username=${username}&per_page=100`
+                    )
+                        .then((response) => {
+                            if (!response.ok) {
+                                throw new Error(
+                                    `GitLab issue API responded with an error for ${username}`
+                                );
+                            }
+                            return response.json();
+                        })
+                        .then((issues) => issues.length)
+                )
+            ).then((counts) =>
+                counts.reduce((total, count) => total + count, 0)
+            );
+        };
 
+        const fetchAllIssues = async (authorIssues) => {
+            const issuePromises = teamMembers.map((member) =>
+                fetchIssuesForMember(member).then((count) => {
+                    authorIssues[member.name] += count;
+                })
+            );
+            await Promise.all(issuePromises);
+        };
 
-const fetchAllIssues = async (authorIssues) => {
-  const issuePromises = teamMembers.map((member) =>
-    fetchIssuesForMember(member).then((count) => {
-      authorIssues[member.name] += count;
-    })
-  );
-  await Promise.all(issuePromises);
-};
+        const updateState = (
+            overallCommits,
+            overallIssues,
+            authorCommits,
+            authorIssues
+        ) => {
+            const updatedMemberStats = {};
+            teamMembers.forEach((member) => {
+                updatedMemberStats[member.name] = {
+                    commits: authorCommits[member.name],
+                    issues: authorIssues[member.name],
+                    unitTests: 0,
+                };
+            });
+            setMemberStats(updatedMemberStats);
+            setOverallStats({
+                commits: overallCommits,
+                issues: overallIssues,
+                unitTests: 0,
+            });
+        };
 
-const updateState = (overallCommits, overallIssues, authorCommits, authorIssues) => {
-  const updatedMemberStats = {};
-  teamMembers.forEach((member) => {
-    updatedMemberStats[member.name] = {
-      commits: authorCommits[member.name],
-      issues: authorIssues[member.name],
-      unitTests: 0,
-    };
-  });
-  setMemberStats(updatedMemberStats);
-  setOverallStats({
-    commits: overallCommits,
-    issues: overallIssues,
-    unitTests: 0,
-  });
-};
+        const main = async () => {
+            try {
+                const { commits: authorCommits, issues: authorIssues } =
+                    initializeCounts();
+                const commits = await fetchCommits();
+                const overallCommits = commits.length;
+                mapAuthorsToCommits(commits, authorCommits);
+                await fetchAllIssues(authorIssues);
+                const overallIssues = await fetchTotalIssueCount();
+                updateState(
+                    overallCommits,
+                    overallIssues,
+                    authorCommits,
+                    authorIssues
+                );
+            } catch (error) {
+                console.error(error);
+            }
+        };
 
-const main = async () => {
-  try {
-    const { commits: authorCommits, issues: authorIssues } = initializeCounts();
-    const commits = await fetchCommits();
-    const overallCommits = commits.length;
-    mapAuthorsToCommits(commits, authorCommits);
-    await fetchAllIssues(authorIssues);
-    const overallIssues = await fetchTotalIssueCount();
-    updateState(overallCommits, overallIssues, authorCommits, authorIssues);
-  } catch (error) {
-    console.error(error);
-  }
-};
-
-main();
-}, []); 
+        main();
+    }, []);
 
   return (
       <div className="team-container">
