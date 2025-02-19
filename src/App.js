@@ -7,7 +7,7 @@ import "./App.css";
 import NonProfit from "./nonprofits/NonProfit";
 import Volunteer from "./volunteer/Volunteer";
 import Support from "./support/Support";
-import NonprofitDetails from "./nonprofits/NonprofitDetails.js";
+import NonProfitDetails from "./nonprofits/NonProfitDetails.js";
 
 function App() {
   return (
@@ -17,10 +17,9 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/nonprofit" element={<NonProfit />} />
-        <Route path="/nonprofit/:id" element={<NonprofitDetails/>} />
+        <Route path="/nonprofit/:id" element={<NonProfitDetails/>} />
         <Route path="/volunteer/*" element={<Volunteer />} />
         <Route path="/Support/*" element={<Support/>} />
-        
       </Routes>
     </Router>
   );
