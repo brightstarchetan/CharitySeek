@@ -46,7 +46,7 @@ function About() {
     },
     {
       name: "Satvik Mahendra",
-      username: ["satvik.mahendra", "satvik mahendra"],
+      username: ["satvik.mahendra", "satvik mahendra", "smahendra14"],
       photo: "https://miro.medium.com/v2/resize:fit:640/format:webp/1*qmvfFPDRyqVz03jHRCLtDQ.png",
       bio: "3rd year CS & Math major at UT Austin",
       responsibilities: "Full stack, Technical Writing",
@@ -180,15 +180,18 @@ main();
 }, []); 
 
   return (
-    <div>
+      <div className="team-container">
+      
       {/* Team Members Section */}
         <div className="row d-flex justify-content-evenly">
           <div className="col-12">
             <h2 className="text-center">Team Members</h2>
           </div>
 
+          {/* <div className="team-member"> */}
+
           {teamMembers.map((member, index) => (
-            <div key={index} className="col-md-4 text-center mb-4 container-fluid bg-light border rounded p-2 shadow m-2">
+            <div key={index} className="team-member col-md-4 text-center mb-4 container-fluid bg-light border rounded p-2 shadow m-2">
               <img src={member.photo} className="img-fluid rounded member-photo" alt={`${member.name} Photo`} />
               <h4>{member.name}</h4>
               <p>
@@ -208,7 +211,7 @@ main();
               </p>
             </div>
           ))}
-        </div>
+        {/* </div> */}
 
 
       {/* Overall Stats */}
@@ -225,34 +228,6 @@ main();
       <h1>About CharitySeek</h1>
       <p>We aim to connect charities with those in need.</p>
     </div>
-
-
-      <div className="team-container">
-        <div className="team-member">
-          <h1>Chetan</h1>
-          <img src="" alt="Chetan image" />
-          <p>Hi, my name is Chetan</p>
-        </div>
-
-        <div className="team-member">
-          <h1>Md</h1>
-          <p>Hi, my name is Md</p>
-        </div>
-
-        <div className="team-member">
-          <h1>Hanyu</h1>
-          <p>Hi, my name is Hanyu</p>
-        </div>
-
-        <div className="team-member">
-          <h1>Shaan</h1>
-          <p>Hi, my name is Shaan</p>
-        </div>
-
-        <div className="team-member">
-          <h1>Satvik</h1>
-          <p>Hi, my name is Satvik</p>
-        </div>
       </div>
     </div>
   );
