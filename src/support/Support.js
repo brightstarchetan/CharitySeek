@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 function SupportProgram() {
   const supportPrograms = [
     {
+      id: 0,
       programName: "Home Delivery Program",
       description:
         "Provides families and individuals access to essential food supplies and delivers them to their door",
@@ -12,38 +13,43 @@ function SupportProgram() {
       eligibility:
         "Reside in Bastrop, Hays, Travis or Williamson Counties and be at or below 200% of the Federal Poverty Level",
       associatedNonprofit: "Central Texas Food Bank",
-      website: "https://www.centraltexasfoodbank.org/home-delivery-program",
+      nonprofitId: 0,
       volunteer: "Food Distribution Volunteer",
-      nonprofit: "Central Texas Food Bank",
-      image: "https://www.centraltexasfoodbank.org/sites/default/files/styles/news_hero_full/public/home%20delivery-web.jpg?itok=os1R0CPg",
-      id: 0,
+      volunteerId: 0,
+      website: "https://www.centraltexasfoodbank.org/home-delivery-program",
+      image:
+        "https://www.centraltexasfoodbank.org/sites/default/files/styles/news_hero_full/public/home%20delivery-web.jpg?itok=os1R0CPg",
     },
     {
+      id: 1,
       programName: "Survivor Peer Support",
       description:
-        "With other survivors of violence and abuse as we explore different healing modalities, share life experience, grow confidence, and learn about community resources while building supportive networks.",
+        "Support for survivors of violence and abuse to heal and build community networks.",
       type: "Peer Support Group",
       eligibility: "Helps survivors of Human Trafficking in the Austin area.",
       associatedNonprofit: "SAFE Alliance",
+      nonprofitId: null, // You can set up SAFE Alliance later
+      volunteer: "Support Group Assistant",
+      volunteerId: null,
       website:
         "https://www.safeaustin.org/our-services/face-to-face-support/survivor-peer-support/",
-      volunteer: "Support Group Assistant",
-      nonprofit: "SAFE Alliance",
-      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSW-pzwRybeRZx7G7d0U_BD6YG3Fk5XsTx1aw&s",
-      id: 1,
+      image:
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSW-pzwRybeRZx7G7d0U_BD6YG3Fk5XsTx1aw&s",
     },
     {
+      id: 2,
       programName: "Housing and Financial Counseling",
       description:
-        "One-on-one meetings with families to assess their financial situation and develop plans for their unique financial needs.",
+        "One-on-one financial counseling for families to achieve housing stability.",
       type: "Financial Assistance",
       eligibility: "Open to residents of Austin",
       associatedNonprofit: "Austin Habitat for Humanity",
+      nonprofitId: 2,
+      volunteer: "Shelter Building Volunteer",
+      volunteerId: 2, // You can set up this volunteer opportunity later
       website: "https://austinhabitat.org/programs/housing-counseling/",
-      volunteer: "Financial Counseling Volunteer",
-      nonprofit: "Austin Habitat for Humanity",
-      image: "https://austinhabitat.org/wp-content/uploads/workshopflyerupdatewebsite-1-768x596.png",
-      id: 2,
+      image:
+        "https://austinhabitat.org/wp-content/uploads/workshopflyerupdatewebsite-1-768x596.png",
     },
   ];
 
@@ -72,10 +78,24 @@ function SupportProgram() {
               <strong>Eligibility:</strong> {program.eligibility}
             </p>
             <p>
-              <strong>Associated Nonprofit:</strong> {program.nonprofit}
+              <strong>Associated Nonprofit:</strong>{" "}
+              {program.nonprofitId !== null ? (
+                <Link to={`/nonprofit/${program.nonprofitId}`}>
+                  {program.associatedNonprofit}
+                </Link>
+              ) : (
+                program.associatedNonprofit
+              )}
             </p>
             <p>
-              <strong>Associated Volunteering:</strong> {program.volunteer}
+              <strong>Associated Volunteering:</strong>{" "}
+              {program.volunteerId !== null ? (
+                <Link to={`/volunteer/${program.volunteerId}`}>
+                  {program.volunteer}
+                </Link>
+              ) : (
+                program.volunteer
+              )}
             </p>
           </div>
         ))}
