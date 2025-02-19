@@ -8,17 +8,17 @@ import { Link } from "react-router-dom";
 const supportPrograms = [
   {
     programName: "Home Delivery Program",
-    associatedNonprofit: "Central Texas Food Bank",
+    associatedSupport: "Central Texas Food Bank",
     id: 0,
   },
   {
     programName: "Survivor Peer Support",
-    associatedNonprofit: "SAFE Alliance",
+    associatedSupport: "Helping Hand Home",
     id: 1,
   },
   {
     programName: "Housing and Financial Counseling",
-    associatedNonprofit: "Austin Habitat for Humanity",
+    associatedSupport: "Austin Habitat for Humanity",
     id: 2,
   },
 ];
@@ -26,17 +26,17 @@ const supportPrograms = [
 const volunteerPrograms = [
   {
     volunteerName: "Food Distribution Volunteer",
-    associatedNonprofit: "Central Texas Food Bank",
+    associatedVolunteer: "Central Texas Food Bank",
     id: 0,
   },
   {
     volunteerName: "Shelter Support Assistant",
-    associatedNonprofit: "Helping Hand Home",
+    associatedVolunteer: "Helping Hand Home",
     id: 1,
   },
   {
     volunteerName: "Home Construction Volunteer",
-    associatedNonprofit: "Austin Habitat for Humanity",
+    associatedVolunteer: "Austin Habitat for Humanity",
     id: 2,
   },
 ];
@@ -113,12 +113,13 @@ const NonProfitDetails = () => {
   }
 
   const supportProgram = supportPrograms.find(
-    (sp) => sp.associatedNonprofit === nonprofit.name
+    (sp) => sp.associatedSupport === nonprofit.name
   );
-
+  
   const volunteerProgram = volunteerPrograms.find(
-    (vp) => vp.associatedNonprofit === nonprofit.name
+    (vp) => vp.associatedVolunteer === nonprofit.name
   );
+  
 
   return (
     <div className="nonprofit-details">
