@@ -16,6 +16,10 @@
     color: white;
     text-decoration: none;
   }
+
+  .title-text:hover {
+    text-decoration: none;
+  }
   
   .dropdown {
     position: relative;
