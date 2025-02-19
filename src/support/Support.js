@@ -1,5 +1,5 @@
 import React from "react";
-import "./SupportProgram.css";
+import "./Support.css";
 
 function SupportProgram() {
   const supportPrograms = [
