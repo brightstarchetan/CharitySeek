@@ -33,9 +33,9 @@ function About() {
     {
       name: "Md Rahman",
       username: ["rahmanmd", "Md Rahman", "Md"],
-      photo: "https://miro.medium.com/v2/resize:fit:1100/format:webp/0*FCOznbijbymGkqiW.jpeg",
-      bio: "Junior year CS major at the University of Texas at Austin.",
-      responsibilities: "Full Stack, Instance development",
+      photo: "https://miro.medium.com/v2/resize:fit:828/format:webp/1*W5T1dfEc6Aw9XQNofTbniw.jpeg",
+      bio: "Junior year CS major, and Business minor at the University of Texas at Austin.",
+      responsibilities: "Splash Page, Full Stack, Instance development",
     },
     {
       name: "Shaan Kumar",

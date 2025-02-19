@@ -18,10 +18,9 @@ p {
 }
 
 ul {
-    list-style-type: square;
-    padding-left: 20px;
+    list-style-type: none;
+    padding-left: 0;
 }
-
 a {
     color: #007bff;
     text-decoration: none;
