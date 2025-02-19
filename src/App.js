@@ -8,6 +8,7 @@ import NonProfit from "./nonprofits/NonProfit";
 import Volunteer from "./volunteer/Volunteer";
 import Support from "./support/Support";
 import NonprofitDetails from "./nonprofits/NonprofitDetails.js";
+import VolunteerDetails from "./volunteer/VolunteerDetails.js";
 
 function App() {
   return (
@@ -18,7 +19,8 @@ function App() {
         <Route path="/about" element={<About />} />
         <Route path="/nonprofit" element={<NonProfit />} />
         <Route path="/nonprofit/:id" element={<NonprofitDetails/>} />
-        <Route path="/volunteer/*" element={<Volunteer />} />
+        <Route path="/volunteer" element={<Volunteer />} />
+        <Route path="/volunteer/:id" element={<VolunteerDetails/>} />
         <Route path="/Support/*" element={<Support/>} />
         
       </Routes>

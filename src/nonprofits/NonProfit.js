@@ -1,6 +1,6 @@
 import React from "react";
 import "./NonProfit.css";
-import { Routes, Route, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 function NonProfit() {
  // Example data for 3 nonprofit organizations
