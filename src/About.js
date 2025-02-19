@@ -32,7 +32,7 @@ function About() {
     },
     {
       name: "Md Rahman",
-      username: ["rahmanmd", "Md Rahman"],
+      username: ["rahmanmd", "Md Rahman", "Md"],
       photo: "https://miro.medium.com/v2/resize:fit:1100/format:webp/0*FCOznbijbymGkqiW.jpeg",
       bio: "Junior year CS major at the University of Texas at Austin.",
       responsibilities: "Full Stack, Instance development",
@@ -89,6 +89,7 @@ const fetchCommits = async () => {
 };
 const mapAuthorsToCommits = (commits, authorCommits) => {
   commits.forEach((commit) => {
+    // console.log(commit.author_name);
     const author = commit.author_name;
     const mappedName = teamMembers.find(
       (member) => member.username.includes(author) || member.name === author || author.includes(member.name)
@@ -97,6 +98,9 @@ const mapAuthorsToCommits = (commits, authorCommits) => {
     if (mappedName) {
       authorCommits[mappedName]++;
     }
+    // else {
+    //   throw new Error(`Found unknown author ${author}`);
+    // }
   });
 };
 
