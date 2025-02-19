@@ -36,4 +36,12 @@
   .card a:hover {
     text-decoration: underline;
   }
+
+  .org-image {
+    width: 250px; /* Adjust as needed */
+    height: auto;
+    display: block;
+    margin: 10px 0;
+  }
+  
   
