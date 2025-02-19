@@ -4,9 +4,9 @@ import Navbar from "./Navbar";
 import Home from "./Home";
 import About from "./About.js";
 import "./App.css";
-import NonProfit from "./NonProfit";
-import Volunteer from "./Volunteer";
-import Support from "./Support";
+import NonProfit from "./nonprofits/NonProfit";
+import Volunteer from "./volunteer/Volunteer";
+import Support from "./support/Support";
 
 
 function App() {
