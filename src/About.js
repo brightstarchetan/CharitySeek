@@ -26,8 +26,8 @@ function About() {
     {
       name: "Chetan Vallepalli",
       username: ["chetan.vallepalli", "brightstarchetan"],
-      photo: "https://miro.medium.com/v2/resize:fit:1100/format:webp/1*7DWw93r5G66WONja7O-WIg.jpeg",
-      bio: "Junior year Computer Science at The University of Texas at Austin",
+      photo: "https://miro.medium.com/v2/resize:fit:894/format:webp/1*KOaOjzim8OLlsVHhhTkAkQ.jpeg",
+      bio: "Sophomore year Computer Science at The University of Texas at Austin",
       responsibilities: "Full stack, Instance development",
     },
     {
