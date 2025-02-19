@@ -1,70 +1,94 @@
-# Getting Started with Create React App
+# CharitySeek
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**Canvas/Slack Group Number:** 01  
 
-## Available Scripts
+## Team Members:
+- Md Rahman  
+- Hanyu Wei  
+- Chetan Vallepalli  
+- Shaan Kumar  
+- Satvik Mahendra  
 
-In the project directory, you can run:
+## Project Name: CharitySeek
 
-### `npm start`
+### Proposed Project:
+CharitySeek is a web application designed to connect individuals in Austin, Texas, with local nonprofit organizations to encourage donations, volunteering, and direct community support. The platform serves both:
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- People looking to support or volunteer at local nonprofits in Austin.  
+- Residents of underserved communities seeking access to nonprofit-run support programs such as food banks, shelters, and educational resources.  
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Users will be able to search for Austin-area nonprofits based on cause, location, and services offered. The platform will also provide real-time details on upcoming volunteer events and locally available support programs, enabling users to engage directly with initiatives within the Austin community.
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Data Sources:
+- **Every.org Charity API** – Provides detailed information on nonprofits, including mission statements, locations, and financial details.  
+- **ProPublica Nonprofit Explorer API** – Offers access to IRS data on nonprofits, including financial information and organizational details.  
+- **City of Austin Open Data Portal** – Contains datasets of nonprofit organizations that have formal agreements with Austin Public Health for the delivery of social services within the city.  
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Models:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 1. Nonprofit Organization
+**Attributes:**
+- Name  
+- Mission Statement  
+- Location (Austin neighborhood)  
+- Website URL  
+- **Estimated Instances:** ~500 (localized to Austin)  
+- **Connections:** Linked to Volunteer Opportunities and Support Programs  
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+**Media Types:**
+- Organization’s logo/image  
+- Description of impact  
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 2. Volunteer Opportunity
+**Attributes:**
+- Title  
+- Description  
+- Location (Austin neighborhood)  
+- Date & Time  
+- Associated Nonprofit  
+- **Estimated Instances:** ~300  
+- **Connections:** Linked to Nonprofit Organizations  
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+**Media Types:**
+- Event flyer/image  
+- Short event summary  
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 3. Support Program
+**Attributes:**
+- Program Name  
+- Description  
+- Type (e.g., food assistance, shelter, education)  
+- Eligibility Requirements  
+- Associated Nonprofit  
+- **Estimated Instances:** ~200  
+- **Connections:** Linked to Nonprofit Organizations  
 
-## Learn More
+**Media Types:**
+- Program description  
+- Links to apply or get more details  
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Site Capabilities:
+- Search for Austin-based nonprofits by name, location, or cause.  
+- Filter and sort organizations based on various attributes.  
+- Discover volunteering opportunities in Austin and their details.  
+- Find local nonprofit-run support programs that directly help underserved communities.  
+- View nonprofit details, including mission statements and program descriptions.  
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Questions the Site Will Answer:
+- Which nonprofits operate in Austin that align with my interests?  
+- What local volunteer opportunities are available near me?  
+- Where can underserved residents in Austin find food, shelter, or educational assistance?  
 
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+By focusing on Austin-specific data sources and engagement opportunities, CharitySeek ensures a highly localized experience that directly benefits both volunteers and underserved communities in Central Texas.
