@@ -52,6 +52,7 @@ function NonProfit() {
               <h2>{org.name}</h2>
             </Link>
 
+
             <p>
               <strong>Mission:</strong> {org.mission}
             </p>
