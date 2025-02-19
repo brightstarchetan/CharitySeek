@@ -50,6 +50,7 @@ function NonProfit() {
       support: "Home Delivery Program",
       volunteer: "Food Distribution Volunteer",
       image: "https://cdn.alwayson.ai/public-storage/images/7e114e4c-3f88-4cd3-91bf-788c523bcf17/69227b39-3d8e-41d7-a666-3d6d66c6c37e-icon.jpg",
+      donation: "Yes",
       id: 0,
     },
     {
@@ -62,6 +63,7 @@ function NonProfit() {
       support: "Survivor Peer Support", // No associated support program
       volunteer: "Shelter Support Assistant",
       image: "https://helpinghandhome.org/app/uploads/2024/02/header-logo.png",
+      donation: "Yes",
       id: 1,
     },
     {
@@ -74,6 +76,7 @@ function NonProfit() {
       support: "Housing and Financial Counseling",
       volunteer: "Home Construction Volunteer",
       image: "https://content.energage.com/company-images/SE89147/SE89147_logo_orig.png",
+      donation: "No",
       id: 2,
     },
   ];
@@ -81,27 +84,27 @@ function NonProfit() {
   return (
     <div className="nonprofit">
       <h1>Nonprofit Organizations</h1>
-  
+
       <div className="grid-container">
         {nonprofits.map((org) => {
           // Find the support program for this nonprofit
           const supportProgram = supportPrograms.find(
             (sp) => sp.programName === org.support
           );
-  
+
           // Find the volunteer program for this nonprofit
           const volunteerProgram = volunteerPrograms.find(
             (vp) => vp.volunteerName === org.volunteer // Corrected property
           );
-  
+
           return (
             <div className="card" key={org.id}>
               <Link to={`/nonprofit/${org.id}`}>
                 <h2>{org.name}</h2>
               </Link>
-  
+
               <img className="org-image" src={org.image} alt={`${org.name} logo`} />
-  
+
               <p>
                 <strong>Mission:</strong> {org.mission}
               </p>
@@ -113,6 +116,9 @@ function NonProfit() {
               </p>
               <p>
                 <strong>Size:</strong> {org.size}
+              </p>
+              <p>
+                <strong>Takes Donations:</strong> {org.donation}
               </p>
               <p>
                 <strong>Website:</strong>{" "}
@@ -146,6 +152,6 @@ function NonProfit() {
       </div>
     </div>
   );
-} 
+}
 
 export default NonProfit;

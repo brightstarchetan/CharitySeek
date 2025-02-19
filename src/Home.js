@@ -25,7 +25,7 @@ function Home() {
     <div className="home">
       <h1 className="title">CharitySeek</h1>
       <h2 className="welcome">Welcome to CharitySeek, the simplest way to find charities for causes you care about!</h2>
-      
+
       <div className="charity-container">
         {charities.map((charity, index) => (
           <Link to={charity.path} key={index} className="charity-card">

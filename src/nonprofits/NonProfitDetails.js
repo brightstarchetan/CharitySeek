@@ -64,6 +64,7 @@ const nonprofits = [
       { name: "Moveable Festival 2025", date: "Feb 22, 2025" },
       { name: "Austin CROP Hunger Walk", date: "Mar 02, 2025" }
     ],
+    donation: "Yes",
     id: 0
   },
   {
@@ -83,6 +84,7 @@ const nonprofits = [
     events: [
       { name: "Giving Tuesday – Give Hope & Healing", date: "Dec 3, 2025" }
     ],
+    donation: "Yes",
     id: 1
   },
   {
@@ -102,6 +104,7 @@ const nonprofits = [
     events: [
       { name: "40th Anniversary Bash", date: "May 3, 2025" }
     ],
+    donation: "No",
     id: 2
   }
 ];
@@ -136,6 +139,7 @@ const NonProfitDetails = () => {
       <p><strong>Location:</strong> {nonprofit.location}</p>
       <p><strong>Address:</strong> {nonprofit.address}</p>
       <p><strong>Phone:</strong> {nonprofit.phone}</p>
+      <p><strong>Takes Donation:</strong> {nonprofit.donation}</p>
       <p>
         <strong>Website:</strong>{" "}
         <a href={nonprofit.website} target="_blank" rel="noopener noreferrer">
