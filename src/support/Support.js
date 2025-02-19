@@ -17,7 +17,7 @@ function SupportProgram() {
       description:
         "With other survivors of violence and abuse as we explore different healing modalities, share life experience, grow confidence, and learn about community resources while building supportive networks.",
       type: "Peer Support Group",
-      eligibility: "Families experiencing housing insecurity in Austin.",
+      eligibility: "Helps survivors of Human Trafficking in the Austin area.",
       associatedNonprofit: "SAFE Alliance",
       website: "https://www.safeaustin.org/our-services/face-to-face-support/survivor-peer-support/",
     },
