@@ -18,10 +18,10 @@ function About() {
   const teamMembers = [
     {
       name: "Hanyu Wei",
-      username: ["Hanyu-W"],
-      photo: "/media/charity_image_home.jpg",
-      bio: "",
-      responsibilities: "Full stack, Documentation",
+      username: ["Hanyu-W", "Hanyu Wei"],
+      photo: "https://miro.medium.com/v2/resize:fit:800/format:webp/1*coq0e8f4Z5gktOjjJ7d9oQ.jpeg",
+      bio: "Sophomore year CS Major at The University of Texas at Austin",
+      responsibilities: "Full stack, API development",
     },
     {
       name: "Chetan Vallepalli",
@@ -181,8 +181,8 @@ main();
 
   return (
     <div>
-              {/* Team Members Section */}
-              <div className="row d-flex justify-content-evenly">
+      {/* Team Members Section */}
+        <div className="row d-flex justify-content-evenly">
           <div className="col-12">
             <h2 className="text-center">Team Members</h2>
           </div>
@@ -220,6 +220,7 @@ main();
         </p>
       </div>
     </div>
+    
     <div className="about">
       <h1>About CharitySeek</h1>
       <p>We aim to connect charities with those in need.</p>
