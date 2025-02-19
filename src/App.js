@@ -19,10 +19,9 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/nonprofit" element={<NonProfit />} />
-        <Route path="/nonprofit/:id" element={<NonprofitDetails/>} />
+        <Route path="/nonprofit/:id" element={<NonProfitDetails/>} />
         <Route path="/volunteer/*" element={<Volunteer />} />
         <Route path="/Support/*" element={<Support/>} />
-        
       </Routes>
     </Router>
   );
