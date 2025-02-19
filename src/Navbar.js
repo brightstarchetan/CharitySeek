@@ -7,7 +7,9 @@ function Navbar() {
 
   return (
     <nav className="navbar">
-      <div className="logo">CharitySeek</div>
+      <div className="logo">
+        <Link to="/" className="title-text">CharitySeek</Link>
+      </div>
       <div className="dropdown">
         <button
           className="dropbtn"
