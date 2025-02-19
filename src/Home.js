@@ -10,7 +10,7 @@ function Home() {
       name: "Nonprofit Organizations",
     },
     {
-      image: "/media/volunteer_image_home.webp",
+      image: "/media/volunteer_image_home.png",
       path: "/volunteer",
       name: "Volunteer Opportunities",
     },
