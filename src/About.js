@@ -117,7 +117,36 @@ function About() {
         const overallCommits = commits.length;
         const overallIssues = await fetchTotalIssueCount();
         const overallUnitTests = await fetchUnitTests();
-
+    
+        // Assign commits to authors
+        commits.forEach((commit) => {
+          const authorName = commit.author_name;
+          teamMembers.forEach((member) => {
+            if (member.username.includes(authorName)) {
+              authorCommits[member.name]++;
+            }
+          });
+        });
+    
+        // Assign issues to authors
+        for (let page = 1; page < 10; page++) {
+          const response = await fetch(
+            `https://gitlab.com/api/v4/projects/${projectId}/issues?page=${page}&per_page=100`
+          );
+          if (!response.ok) break;
+          const issues = await response.json();
+          if (issues.length === 0) break;
+    
+          issues.forEach((issue) => {
+            const author = issue.author.username;
+            teamMembers.forEach((member) => {
+              if (member.username.includes(author)) {
+                authorIssues[member.name]++;
+              }
+            });
+          });
+        }
+    
         setMemberStats(
           Object.fromEntries(
             teamMembers.map((member) => [
@@ -130,13 +159,12 @@ function About() {
             ])
           )
         );
-
+    
         setOverallStats({ commits: overallCommits, issues: overallIssues, unitTests: overallUnitTests });
       } catch (error) {
         console.error(error);
       }
     };
-
     main();
   }, []);
 
