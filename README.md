@@ -27,6 +27,8 @@ Users will be able to search for Austin-area nonprofits based on cause, location
 
 [API Documentation](https://documenter.getpostman.com/view/31718291/2sAYdZvEdu)
 
+[Gitlab Pipeline](https://gitlab.com/cs373-spring-2025-group-01/project-2-idb1/-/pipelines?page=1&scope=all)
+
 Git SHA: `<Final SHA before submission>`  
 Phase leader: **Hanyu Wei**  
 Responsibilities: Assign and manage project issues, coordinate with team, lead meetings
