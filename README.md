@@ -39,7 +39,7 @@ Responsibilities: Assign and manage project issues, coordinate with team, lead m
 | Md Rahman | mr62768 | @rahmanmd | 10 hours | 10 hours |
 | Hanyu Wei | hw9546 | @Hanyu-W | 7 hours | 10 hours |
 | Shaan Kumar| sk55838 | @shaan.kumar | 10 hours| 10 hours |
-| Satvik Mahendra | sm75847 | satvik.mahendra | 6 hours | 8 hours |
+| Satvik Mahendra | sm75847 | @satvik.mahendra | 6 hours | 8 hours |
 
 
 ## Data Sources:
