@@ -1,18 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import "./About.css";
-
-// API Token
-// glpat-CqHb25BGG2CXmp-wej5t
-// Project Id
-// 67036822
-
-// const projectId = '67036822';
-// const accessToken = "glpat-CqHb25BGG2CXmp-wej5t";
 
 function About() {
   const projectToken = "glpat-CqHb25BGG2CXmp-wej5t";
-
   const projectId = encodeURIComponent("67036822");
 
   const teamMembers = [
@@ -48,7 +37,7 @@ function About() {
       name: "Satvik Mahendra",
       username: ["satvik.mahendra", "satvik mahendra", "smahendra14"],
       photo: "https://miro.medium.com/v2/resize:fit:530/format:webp/0*XQg9Yw6l5E_3Gu1j.png",
-      bio: "Sophmore year CS major at UT Austin",
+      bio: "Sophomore year CS major at UT Austin",
       responsibilities: "Full Stack, Technical Writing",
     },
   ];
@@ -64,11 +53,13 @@ function About() {
     const initializeCounts = () => {
       const commits = {};
       const issues = {};
+      const unitTests = {};
       teamMembers.forEach((member) => {
         commits[member.name] = 0;
         issues[member.name] = 0;
+        unitTests[member.name] = 0;
       });
-      return { commits, issues };
+      return { commits, issues, unitTests };
     };
 
     const fetchCommits = async () => {
@@ -78,37 +69,12 @@ function About() {
         const response = await fetch(
           `https://gitlab.com/api/v4/projects/${projectId}/repository/commits?per_page=${perPage}&page=${page}`
         );
-        if (!response.ok) {
-          throw new Error(
-            `GitLab commit API responded with an error on page ${page}`
-          );
-        }
+        if (!response.ok) break;
         const commits = await response.json();
-        if (commits.length === 0) {
-          break;
-        }
+        if (commits.length === 0) break;
         combinedCommits.push(...commits);
       }
       return combinedCommits;
-    };
-    const mapAuthorsToCommits = (commits, authorCommits) => {
-      commits.forEach((commit) => {
-        // console.log(commit.author_name);
-        const author = commit.author_name;
-        const mappedName = teamMembers.find(
-          (member) =>
-            member.username.includes(author) ||
-            member.name === author ||
-            author.includes(member.name)
-        )?.name;
-
-        if (mappedName) {
-          authorCommits[mappedName]++;
-        }
-        // else {
-        //   throw new Error(`Found unknown author ${author}`);
-        // }
-      });
     };
 
     const fetchTotalIssueCount = async () => {
@@ -117,87 +83,55 @@ function About() {
         const response = await fetch(
           `https://gitlab.com/api/v4/projects/${projectId}/issues?page=${page}&per_page=100`
         );
-        if (!response.ok) {
-          throw new Error(
-            `GitLab commit API responded with an error on page ${page}`
-          );
-        }
+        if (!response.ok) break;
         const issues = await response.json();
-        if (issues.length === 0) {
-          break;
-        }
+        if (issues.length === 0) break;
         total += issues.length;
       }
       return total;
     };
 
-    const fetchIssuesForMember = (member) => {
-      return Promise.all(
-        member.username.map((username) =>
-          fetch(
-            `https://gitlab.com/api/v4/projects/${projectId}/issues?author_username=${username}&per_page=100`
-          )
-            .then((response) => {
-              if (!response.ok) {
-                throw new Error(
-                  `GitLab issue API responded with an error for ${username}`
-                );
-              }
-              return response.json();
-            })
-            .then((issues) => issues.length)
-        )
-      ).then((counts) =>
-        counts.reduce((total, count) => total + count, 0)
+    const fetchUnitTests = async () => {
+      let totalTests = 0;
+      const response = await fetch(
+        `https://gitlab.com/api/v4/projects/${projectId}/pipelines?per_page=5`
       );
-    };
-
-    const fetchAllIssues = async (authorIssues) => {
-      const issuePromises = teamMembers.map((member) =>
-        fetchIssuesForMember(member).then((count) => {
-          authorIssues[member.name] += count;
-        })
-      );
-      await Promise.all(issuePromises);
-    };
-
-    const updateState = (
-      overallCommits,
-      overallIssues,
-      authorCommits,
-      authorIssues
-    ) => {
-      const updatedMemberStats = {};
-      teamMembers.forEach((member) => {
-        updatedMemberStats[member.name] = {
-          commits: authorCommits[member.name],
-          issues: authorIssues[member.name],
-          unitTests: 0,
-        };
-      });
-      setMemberStats(updatedMemberStats);
-      setOverallStats({
-        commits: overallCommits,
-        issues: overallIssues,
-        unitTests: 0,
-      });
+      if (!response.ok) return 0;
+      const pipelines = await response.json();
+      for (const pipeline of pipelines) {
+        const testResponse = await fetch(
+          `https://gitlab.com/api/v4/projects/${projectId}/pipelines/${pipeline.id}/test_report`
+        );
+        if (testResponse.ok) {
+          const testReport = await testResponse.json();
+          totalTests += testReport.total_count || 0;
+        }
+      }
+      return totalTests;
     };
 
     const main = async () => {
       try {
-        const { commits: authorCommits, issues: authorIssues } =
-          initializeCounts();
+        const { commits: authorCommits, issues: authorIssues, unitTests: authorUnitTests } = initializeCounts();
         const commits = await fetchCommits();
         const overallCommits = commits.length;
-        mapAuthorsToCommits(commits, authorCommits);
-        await fetchAllIssues(authorIssues);
         const overallIssues = await fetchTotalIssueCount();
-        updateState(
-          overallCommits,
-          overallIssues,
-          authorCommits,
-          authorIssues
+        const overallUnitTests = await fetchUnitTests();
+
+        setMemberStats(
+          Object.fromEntries(
+            teamMembers.map((member) => [
+              member.name,
+              {
+                commits: authorCommits[member.name],
+                issues: authorIssues[member.name],
+                unitTests: authorUnitTests[member.name],
+              },
+            ])
+          )
         );
+
+        setOverallStats({ commits: overallCommits, issues: overallIssues, unitTests: overallUnitTests });
       } catch (error) {
         console.error(error);
       }
@@ -207,63 +141,39 @@ function About() {
   }, []);
 
   return (
-    <div className="team-container">
+    <div className="team-container" style={{ paddingTop: "80px" }}>
+      <h2 className="text-center">Team Members</h2>
+      {teamMembers.map((member, index) => (
+        <div key={index} className="team-member">
+          <img
+            src={member.photo}
+            alt={member.name}
+            className="img-fluid rounded-circle"
+            style={{ width: "150px", height: "150px", objectFit: "cover" }}
+          />
 
-      {/* Team Members Section */}
-      <div className="row d-flex flex-wrap justify-content-center">
-        <div className="col-12">
-          <h2 className="text-center">Team Members</h2>
-        </div>
-
-        {/* <div className="team-member"> */}
-
-        {teamMembers.map((member, index) => (
-          <div key={index} className="col-lg-3 col-md-4 col-sm-6 team-member">
-            <img src={member.photo} className="img-fluid rounded member-photo" alt={`${member.name} Photo`} />
-            <h4>{member.name}</h4>
-            <p>
-              <strong>Bio:</strong> {member.bio}
-            </p>
-            <p>
-              <strong>Major Responsibilities:</strong> {member.responsibilities}
-            </p>
-            <p>
-              <strong>Stats:</strong>
-              <br />
-              Commits: {memberStats[member.name]?.commits || 0}
-              <br />
-              Issues: {memberStats[member.name]?.issues || 0}
-            </p>
-          </div>
-        ))}
-
-        <div className="row custom-margin-top">
-          <div className="row mt-7">
-            <div className="col-12 text-center">
-              <h4>Total Team Stats:</h4>
-              <p>
-                Commits: {overallStats.commits} | Issues: {overallStats.issues}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="about">
-          <h1>About CharitySeek</h1>
-          <p>We aim to connect charities with those in need.</p>
-        </div>
-
-        <div className="col-12 text-center mt-4">
-          <h4>Project Links:</h4>
+          <h4>{member.name}</h4>
+          <p><strong>Bio:</strong> {member.bio}</p>
+          <p><strong>Responsibilities:</strong> {member.responsibilities}</p>
           <p>
-            <a href="https://documenter.getpostman.com/view/31718291/2sAYdZvEdu">Postman API Documentation</a> |{" "}
-            <a href="https://gitlab.com/cs373-spring-2025-group-01/project-2-idb1">GitLab Repository</a>
+            <strong>Stats:</strong>
+            <br /> Commits: {memberStats[member.name]?.commits || 0}
+            <br /> Issues: {memberStats[member.name]?.issues || 0}
+            <br /> Unit Tests: {memberStats[member.name]?.unitTests || 0}
           </p>
         </div>
+      ))}
+      <h4>Total Team Stats:</h4>
+      <p>Commits: {overallStats.commits} | Issues: {overallStats.issues} | Unit Tests: {overallStats.unitTests}</p>
+      <div className="col-12 text-center mt-4">
+        <h4>Project Links:</h4>
+        <p>
+          <a href="https://documenter.getpostman.com/view/31718291/2sAYdZvEdu">Postman API Documentation</a> |{" "}
+          <a href="https://gitlab.com/cs373-spring-2025-group-01/project-2-idb1">GitLab Repository</a>
+        </p>
       </div>
     </div>
   );
-
 }
 
 export default About;
