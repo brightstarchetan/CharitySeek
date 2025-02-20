@@ -10,6 +10,8 @@ import Support from "./support/Support";
 import NonProfitDetails from "./nonprofits/NonProfitDetails.js";
 import VolunteerDetails from "./volunteer/VolunteerDetails.js";
 import SupportDetails from "./support/SupportDetails.js";
+import "bootstrap/dist/css/bootstrap.min.css";
+
 
 function App() {
   return (
