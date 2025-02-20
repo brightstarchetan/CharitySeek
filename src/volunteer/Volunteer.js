@@ -60,16 +60,6 @@ function Volunteer() {
             <p><strong>Age Requirement:</strong> {opportunity.ageRequirement}</p>
             <p><strong>Physical Demand:</strong> {opportunity.physicalDemand}</p>
             <p><strong>Skill Required:</strong> {opportunity.skillRequired}</p>
-            <p>
-              <strong>Associated Nonprofit:</strong>{" "}
-              {opportunity.nonprofitId !== null ? (
-                <Link to={`/nonprofit/${opportunity.nonprofitId}`}>
-                  {opportunity.nonprofit}
-                </Link>
-              ) : (
-                opportunity.nonprofit
-              )}
-            </p>
           </div>
         ))}
       </div>
