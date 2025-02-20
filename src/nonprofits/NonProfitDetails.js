@@ -2,7 +2,7 @@ import React from "react";
 import "./NonProfitDetails.css";
 import { useParams } from "react-router-dom";
 import { Link } from "react-router-dom";
-
+import nonprofits from "../data/nonprofitsData"; // Import the data
 
 
 const supportPrograms = [
@@ -41,78 +41,9 @@ const volunteerPrograms = [
   },
 ];
 
-
-
-
-
-const nonprofits = [
-  {
-    name: "Central Texas Food Bank",
-    image: "/media/centralTexasFoodBank_nonprofit_image.png",
-    mission: "To nourish hungry people and lead the community in the fight against hunger.",
-    location: "East Austin",
-    address: "6500 Metropolis Drive, Austin, TX 78744",
-    phone: "(512) 282-2111",
-    website: "https://www.centraltexasfoodbank.org",
-    services: [
-      "Food distribution",
-      "SNAP assistance",
-      "Nutrition education",
-      "Culinary training program"
-    ],
-    events: [
-      { name: "Moveable Festival 2025", date: "Feb 22, 2025" },
-      { name: "Austin CROP Hunger Walk", date: "Mar 02, 2025" }
-    ],
-    donation: "Yes",
-    id: 0
-  },
-  {
-    name: "Helping Hand Home",
-    image: "/media/HelpingHand_nonprofit_image.png",
-    mission: "To bring hope and healing to children and families through therapeutic care.",
-    location: "South Austin",
-    address: "3804 Avenue B, Austin, TX 78751",
-    phone: "(512) 459-3353",
-    website: "https://helpinghandhome.org",
-    services: [
-      "Emergency shelter",
-      "Foster care & adoption services",
-      "Therapeutic treatment",
-      "Family support programs"
-    ],
-    events: [
-      { name: "Giving Tuesday – Give Hope & Healing", date: "Dec 3, 2025" }
-    ],
-    donation: "Yes",
-    id: 1
-  },
-  {
-    name: "Austin Habitat for Humanity",
-    image: "/media/HabitatHumanity_nonprofit_image.png",
-    mission: "Bringing people together to build homes, communities, and hope.",
-    location: "Austin",
-    address: "500 W Ben White Blvd, Austin, TX 78704",
-    phone: "(512) 472-8788",
-    website: "https://austinhabitat.org/",
-    services: [
-      "Affordable homeownership",
-      "Home repairs",
-      "Financial counseling",
-      "Volunteer opportunities"
-    ],
-    events: [
-      { name: "40th Anniversary Bash", date: "May 3, 2025" }
-    ],
-    donation: "No",
-    id: 2
-  }
-];
-
-
 const NonProfitDetails = () => {
   const { id } = useParams();
-  const nonprofit = nonprofits[id];
+  const nonprofit = nonprofits.find((np) => np.id === parseInt(id));
 
   if (!nonprofit) {
     return <h2>Nonprofit not found</h2>;
@@ -140,6 +71,7 @@ const NonProfitDetails = () => {
       <p><strong>Address:</strong> {nonprofit.address}</p>
       <p><strong>Phone:</strong> {nonprofit.phone}</p>
       <p><strong>Takes Donation:</strong> {nonprofit.donation}</p>
+      <p><strong>Focus Area:</strong> {nonprofit.focusArea}</p>
       <p>
         <strong>Website:</strong>{" "}
         <a href={nonprofit.website} target="_blank" rel="noopener noreferrer">
