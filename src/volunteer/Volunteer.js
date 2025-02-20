@@ -1,14 +1,12 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import volunteerOpportunities from "../data/volunteerOpportunitiesData"; // Import the data
+import volunteerOpportunities from "../data/volunteerOpportunitiesData";
 
 function Volunteer() {
-  // Filtering states
   const [selectedLocation, setSelectedLocation] = useState("All");
   const [selectedPhysicalDemand, setSelectedPhysicalDemand] = useState("All");
   const [selectedSkillRequired, setSelectedSkillRequired] = useState("All");
 
-  // Filter function
   const filteredOpportunities = volunteerOpportunities.filter(
     (opportunity) =>
       (selectedLocation === "All" || opportunity.location === selectedLocation) &&
@@ -20,7 +18,6 @@ function Volunteer() {
     <div className="container my-4">
       <h1 className="text-center mb-4">Volunteer Opportunities</h1>
 
-      {/* Filtering Options */}
       <div className="row mb-4">
         <div className="col-md-4">
           <label className="form-label">Filter by Location:</label>
@@ -53,27 +50,20 @@ function Volunteer() {
         </div>
       </div>
 
-      {/* Volunteer Opportunity Cards */}
       <div className="row">
         {filteredOpportunities.map((opportunity) => (
           <div className="col-md-4 mb-4" key={opportunity.id}>
-            <div className="card shadow-sm h-100">
-              <Link to={`/volunteer/${opportunity.id}`} className="text-decoration-none">
+            <Link to={`/volunteer/${opportunity.id}`} className="text-decoration-none">
+              <div className="card shadow-sm h-100">
                 <img src={opportunity.image} alt={opportunity.title} className="card-img-top img-fluid" style={{ height: "200px", objectFit: "cover" }} />
-              </Link>
-              <div className="card-body">
-                <Link to={`/volunteer/${opportunity.id}`} className="text-decoration-none">
+                <div className="card-body">
                   <h5 className="card-title text-primary">{opportunity.title}</h5>
-                </Link>
-                <p className="card-text"><strong>Description:</strong> {opportunity.description}</p>
-                <p className="card-text"><strong>Location:</strong> {opportunity.location}</p>
-                <p className="card-text"><strong>Date:</strong> {opportunity.date}</p>
-                <p className="card-text"><strong>Time:</strong> {opportunity.time}</p>
-                <p className="card-text"><strong>Age Requirement:</strong> {opportunity.ageRequirement}</p>
-                <p className="card-text"><strong>Physical Demand:</strong> {opportunity.physicalDemand}</p>
-                <p className="card-text"><strong>Skill Required:</strong> {opportunity.skillRequired}</p>
+                  <p className="card-text"><strong>Description:</strong> {opportunity.description}</p>
+                  <p className="card-text"><strong>Location:</strong> {opportunity.location}</p>
+                  <p className="card-text"><strong>Date:</strong> {opportunity.date}</p>
+                </div>
               </div>
-            </div>
+            </Link>
           </div>
         ))}
       </div>
