@@ -237,8 +237,8 @@ function About() {
           partnered with city programs to offer essential services such as food banks, housing assistance, and education initiatives.
         </p>
         <p>
-          Our application is built using <strong>React.js</strong> for a dynamic user experience, styled with <strong>Bootstrap</strong> 
-          to ensure responsiveness, and backed by a <strong>GitLab CI/CD pipeline</strong> for automated testing and deployment. We 
+          Our application is built using <strong>React.js</strong> for a dynamic user experience, styled with <strong>Bootstrap</strong> to  
+          ensure responsiveness, and backed by a <strong>GitLab CI/CD pipeline</strong> for automated testing and deployment. We 
           use <strong>Postman API collections</strong> for API documentation and testing, ensuring seamless data retrieval and 
           integration across our various sources. This robust tech stack allows CharitySeek to deliver a reliable and user-friendly 
           experience while maintaining up-to-date nonprofit information.
