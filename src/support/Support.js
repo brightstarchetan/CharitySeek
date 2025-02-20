@@ -49,27 +49,6 @@ function SupportProgram() {
             <p><strong>Delivery Method:</strong> {program.deliveryMethod}</p>
             <p><strong>Language Support:</strong> {program.languageSupport.join(", ")}</p>
             <p><strong>Intensity Level:</strong> {program.intensityLevel}</p>
-
-            <p>
-              <strong>Associated Nonprofit:</strong>{" "}
-              {program.nonprofitId !== null ? (
-                <Link to={`/nonprofit/${program.nonprofitId}`}>
-                  {program.associatedNonprofit}
-                </Link>
-              ) : (
-                program.associatedNonprofit
-              )}
-            </p>
-            <p>
-              <strong>Associated Volunteering:</strong>{" "}
-              {program.volunteerId !== null ? (
-                <Link to={`/volunteer/${program.volunteerId}`}>
-                  {program.volunteer}
-                </Link>
-              ) : (
-                program.volunteer
-              )}
-            </p>
           </div>
         ))}
       </div>
