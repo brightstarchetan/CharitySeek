@@ -1,13 +1,11 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import supportPrograms from "../data/supportProgramsData"; // Import the data
+import supportPrograms from "../data/supportProgramsData";
 
 function SupportProgram() {
-  // State for filtering
   const [selectedDelivery, setSelectedDelivery] = useState("All");
   const [selectedIntensity, setSelectedIntensity] = useState("All");
 
-  // Filter support programs based on selected values
   const filteredPrograms = supportPrograms.filter(
     (program) =>
       (selectedDelivery === "All" || program.deliveryMethod === selectedDelivery) &&
@@ -18,7 +16,6 @@ function SupportProgram() {
     <div className="container my-4">
       <h1 className="text-center mb-4">Support Programs</h1>
 
-      {/* Filtering options */}
       <div className="row mb-4">
         <div className="col-md-6">
           <label className="form-label">Filter by Delivery Method:</label>
@@ -49,31 +46,25 @@ function SupportProgram() {
         </div>
       </div>
 
-      {/* Program cards */}
       <div className="row">
         {filteredPrograms.map((program) => (
           <div className="col-md-4 mb-4" key={program.id}>
-            <div className="card h-100 shadow-sm">
-              <Link to={`/support/${program.id}`} className="text-decoration-none">
+            <Link to={`/support/${program.id}`} className="text-decoration-none">
+              <div className="card h-100 shadow-sm">
                 <img
                   src={program.image}
                   alt={program.programName}
                   className="card-img-top img-fluid"
                   style={{ height: "250px", objectFit: "cover" }}
                 />
-              </Link>
-              <div className="card-body">
-                <Link to={`/support/${program.id}`} className="text-decoration-none">
+                <div className="card-body">
                   <h5 className="card-title text-primary">{program.programName}</h5>
-                </Link>
-                <p className="card-text"><strong>Description:</strong> {program.description}</p>
-                <p className="card-text"><strong>Type:</strong> {program.type}</p>
-                <p className="card-text"><strong>Eligibility:</strong> {program.eligibility}</p>
-                <p className="card-text"><strong>Delivery Method:</strong> {program.deliveryMethod}</p>
-                <p className="card-text"><strong>Language Support:</strong> {program.languageSupport.join(", ")}</p>
-                <p className="card-text"><strong>Intensity Level:</strong> {program.intensityLevel}</p>
+                  <p className="card-text"><strong>Description:</strong> {program.description}</p>
+                  <p className="card-text"><strong>Delivery Method:</strong> {program.deliveryMethod}</p>
+                  <p className="card-text"><strong>Intensity Level:</strong> {program.intensityLevel}</p>
+                </div>
               </div>
-            </div>
+            </Link>
           </div>
         ))}
       </div>
