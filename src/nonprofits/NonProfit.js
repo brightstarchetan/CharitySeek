@@ -39,14 +39,12 @@ function NonProfit() {
       <div className="row">
         {filteredNonprofits.map((org) => (
           <div className="col-sm-6 col-md-4 mb-4" key={org.id}>
-            <div
-              className="card h-100 shadow-sm"
-              style={{ backgroundColor: "#f9f9f9", borderRadius: "8px" }}
+            <Link
+              to={`/nonprofit/${org.id}`}
+              className="text-decoration-none"
+              style={{ textDecoration: "none" }}
             >
-              <Link
-                to={`/nonprofit/${org.id}`}
-                className="text-decoration-none text-dark"
-              >
+              <div className="card h-100 shadow-sm" style={{ backgroundColor: "#f9f9f9", borderRadius: "8px", cursor: "pointer" }}>
                 <img
                   src={org.image}
                   alt={`${org.name} logo`}
@@ -59,54 +57,14 @@ function NonProfit() {
                     marginBottom: "12px",
                   }}
                 />
-              </Link>
-              <div className="card-body">
-                <Link
-                  to={`/nonprofit/${org.id}`}
-                  className="text-decoration-none text-dark"
-                >
-                  <h5 className="card-title">{org.name}</h5>
-                </Link>
-                <p className="card-text">
-                  <strong>Mission:</strong> {org.mission}
-                </p>
-                <p className="card-text">
-                  <strong>Location:</strong> {org.location}
-                </p>
-                <p className="card-text">
-                  <strong>Address:</strong> {org.address}
-                </p>
-                <p className="card-text">
-                  <strong>Phone:</strong> {org.phone}
-                </p>
-                <p className="card-text">
-                  <strong>Takes Donations:</strong> {org.donation}
-                </p>
-                <p className="card-text">
-                  <strong>Focus Area:</strong> {org.focusArea}
-                </p>
-
-                <h6>Services Offered:</h6>
-                <ul className="list-unstyled">
-                  {org.services.map((service, index) => (
-                    <li key={index}>- {service}</li>
-                  ))}
-                </ul>
-
-                <h6>Upcoming Events:</h6>
-                <ul className="list-unstyled">
-                  {org.events.length > 0 ? (
-                    org.events.map((event, index) => (
-                      <li key={index}>
-                        {event.name} - {event.date}
-                      </li>
-                    ))
-                  ) : (
-                    <li>No upcoming events</li>
-                  )}
-                </ul>
+                <div className="card-body">
+                  <h5 className="card-title text-primary">{org.name}</h5>
+                  <p className="card-text"><strong>Mission:</strong> {org.mission}</p>
+                  <p className="card-text"><strong>Location:</strong> {org.location}</p>
+                  <p className="card-text"><strong>Focus Area:</strong> {org.focusArea}</p>
+                </div>
               </div>
-            </div>
+            </Link>
           </div>
         ))}
       </div>
