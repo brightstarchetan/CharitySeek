@@ -33,13 +33,13 @@ Git SHA: `<Final SHA before submission>`
 Phase leader: **Hanyu Wei**  
 Responsibilities: Assign and manage project issues, coordinate with team, lead meetings
 
-| Team Member   | Estimated Time | Actual Time |
-|---------------|----------------|-------------|
-| Chetan Vallepalli | 10 hours        | 10 hours    |
-| Md Rahman | 10 hours        | 10 hours   |
-| Hanyu Wei | 7 hours      | 10 hours    |
-| Shaan Kumar| 10 hours        | 10 hours    |
-| Satvik Mahendra   | 6 hours        | 8 hours    |
+| Team Member   | EID | Gitlab ID | Estimated Time | Actual Time |
+|---------------|-----|-----------|----------------|-------------|
+| Chetan Vallepalli | cv23985 | @chetan.vallepalli | 10 hours | 10 hours    |
+| Md Rahman | 10 hours | mr62768 | @rahmanmd | 10 hours   |
+| Hanyu Wei | 7 hours | hw9546 | @Hanyu-W | 10 hours    |
+| Shaan Kumar| 10 hours | sk55838 | @shaan.kumar | 10 hours    |
+| Satvik Mahendra | sm75847 | satvik.mahendra | 6 hours | 8 hours    |
 
 
 ## Data Sources:
