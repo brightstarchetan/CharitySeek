@@ -208,7 +208,7 @@ function About() {
           <p>
             <strong>Stats:</strong>
             <br /> Commits: {memberStats[member.name]?.commits || 0}
-            <br /> Cloased Issues: {memberStats[member.name]?.issues || 0}
+            <br /> Closed Issues: {memberStats[member.name]?.issues || 0}
             <br /> Unit Tests: {memberStats[member.name]?.unitTests || 0}
           </p>
         </div>
