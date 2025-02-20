@@ -252,6 +252,14 @@ function About() {
           <h1>About CharitySeek</h1>
           <p>We aim to connect charities with those in need.</p>
         </div>
+
+        <div className="col-12 text-center mt-4">
+          <h4>Project Links:</h4>
+          <p>
+            <a href="https://documenter.getpostman.com/view/31718291/2sAYdZvEdu">Postman API Documentation</a> |{" "}
+            <a href="https://gitlab.com/cs373-spring-2025-group-01/project-2-idb1">GitLab Repository</a>
+          </p>
+        </div>
       </div>
     </div>
   );
