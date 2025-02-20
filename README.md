@@ -111,3 +111,6 @@ Responsibilities: Assign and manage project issues, coordinate with team, lead m
 - Where can underserved residents in Austin find food, shelter, or educational assistance?  
 
 By focusing on Austin-specific data sources and engagement opportunities, CharitySeek ensures a highly localized experience that directly benefits both volunteers and underserved communities in Central Texas.
+
+## Credits
+Credit to Homeless Aid for the gitlab API code

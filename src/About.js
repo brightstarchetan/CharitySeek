@@ -1,3 +1,5 @@
+// Credit to Homeless Aid for the gitlab API code 
+
 import React, { useState, useEffect } from "react";
 
 function About() {
