@@ -77,6 +77,7 @@ function About() {
       return combinedCommits;
     };
 
+    /*Creayed issues*/
     const fetchTotalIssueCount = async () => {
       let total = 0;
       for (let page = 1; page < 10; page++) {
@@ -90,6 +91,22 @@ function About() {
       }
       return total;
     };
+
+    /*Closed issues*/
+    const fetchTotalClosedIssueCount = async () => {
+      let totalClosed = 0;
+      for (let page = 1; page < 10; page++) {
+        const response = await fetch(
+          `https://gitlab.com/api/v4/projects/${projectId}/issues?page=${page}&per_page=100&state=closed`
+        );
+        if (!response.ok) break;
+        const issues = await response.json();
+        if (issues.length === 0) break;
+        totalClosed += issues.length;
+      }
+      return totalClosed;
+    };
+    
 
     const fetchUnitTests = async () => {
       let totalTests = 0;
@@ -116,6 +133,7 @@ function About() {
         const commits = await fetchCommits();
         const overallCommits = commits.length;
         const overallIssues = await fetchTotalIssueCount();
+        const overallClosedIssues = await fetchTotalClosedIssueCount();
         const overallUnitTests = await fetchUnitTests();
     
         // Assign commits to authors
@@ -162,7 +180,7 @@ function About() {
           )
         );
     
-        setOverallStats({ commits: overallCommits, issues: overallIssues, unitTests: overallUnitTests });
+        setOverallStats({ commits: overallCommits, issues: overallIssues, closedIssues: overallClosedIssues, unitTests: overallUnitTests });
       } catch (error) {
         console.error(error);
       }
@@ -194,7 +212,7 @@ function About() {
         </div>
       ))}
       <h4>Total Team Stats:</h4>
-      <p>Commits: {overallStats.commits} | Issues: {overallStats.issues} | Unit Tests: {overallStats.unitTests}</p>
+      <p>Commits: {overallStats.commits} | Issues: {overallStats.issues} | Closed Issues: {overallStats.closedIssues} | Unit Tests: {overallStats.unitTests}</p>
       <h2 className="text-center">About CharitySeek</h2>
         <p>
           CharitySeek is a web application designed to bridge the gap between individuals who want to contribute to their community 
