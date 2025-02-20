@@ -35,11 +35,11 @@ Responsibilities: Assign and manage project issues, coordinate with team, lead m
 
 | Team Member   | EID | Gitlab ID | Estimated Time | Actual Time |
 |---------------|-----|-----------|----------------|-------------|
-| Chetan Vallepalli | cv23985 | @chetan.vallepalli | 10 hours | 10 hours    |
-| Md Rahman | 10 hours | mr62768 | @rahmanmd | 10 hours   |
-| Hanyu Wei | 7 hours | hw9546 | @Hanyu-W | 10 hours    |
-| Shaan Kumar| 10 hours | sk55838 | @shaan.kumar | 10 hours    |
-| Satvik Mahendra | sm75847 | satvik.mahendra | 6 hours | 8 hours    |
+| Chetan Vallepalli | cv23985 | @chetan.vallepalli | 10 hours | 10 hours |
+| Md Rahman | mr62768 | @rahmanmd | 10 hours | 10 hours |
+| Hanyu Wei | hw9546 | @Hanyu-W | 7 hours | 10 hours |
+| Shaan Kumar| sk55838 | @shaan.kumar | 10 hours| 10 hours |
+| Satvik Mahendra | sm75847 | satvik.mahendra | 6 hours | 8 hours |
 
 
 ## Data Sources:
@@ -114,5 +114,5 @@ Responsibilities: Assign and manage project issues, coordinate with team, lead m
 
 By focusing on Austin-specific data sources and engagement opportunities, CharitySeek ensures a highly localized experience that directly benefits both volunteers and underserved communities in Central Texas.
 
-## Credits
+## Comments
 Credit to Homeless Aid for the gitlab API code
