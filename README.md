@@ -43,6 +43,7 @@ Responsibilities: Assign and manage project issues, coordinate with team, lead m
 
 
 ## Data Sources:
+**All of our data sources are RESTful APIs**
 - **Every.org Charity API** – Provides detailed information on nonprofits, including mission statements, locations, and financial details.  
 - **ProPublica Nonprofit Explorer API** – Offers access to IRS data on nonprofits, including financial information and organizational details.  
 - **City of Austin Open Data Portal** – Contains datasets of nonprofit organizations that have formal agreements with Austin Public Health for the delivery of social services within the city.  
@@ -55,14 +56,16 @@ Responsibilities: Assign and manage project issues, coordinate with team, lead m
 **Attributes:**
 - Name  
 - Mission Statement  
-- Location (Austin neighborhood)  
+- Location (Austin neighborhood) 
+- Focus Area
+- Donation Support 
 - Website URL  
 - **Estimated Instances:** ~500 (localized to Austin)  
 - **Connections:** Linked to Volunteer Opportunities and Support Programs  
 
 **Media Types:**
-- Organization’s logo/image  
-- Description of impact  
+- Map  
+- Text Descriptions  
 
 ---
 
@@ -72,13 +75,14 @@ Responsibilities: Assign and manage project issues, coordinate with team, lead m
 - Description  
 - Location (Austin neighborhood)  
 - Date & Time  
-- Associated Nonprofit  
+- Physical Demand
+- Skill Required
 - **Estimated Instances:** ~300  
-- **Connections:** Linked to Nonprofit Organizations  
+- **Connections:** Linked to Nonprofit Organizations and Support Program
 
 **Media Types:**
-- Event flyer/image  
-- Short event summary  
+- Event image  
+- Text Descriptions 
 
 ---
 
@@ -88,13 +92,14 @@ Responsibilities: Assign and manage project issues, coordinate with team, lead m
 - Description  
 - Type (e.g., food assistance, shelter, education)  
 - Eligibility Requirements  
-- Associated Nonprofit  
+- Language Support
+- Intensity Level
 - **Estimated Instances:** ~200  
-- **Connections:** Linked to Nonprofit Organizations  
+- **Connections:** Linked to Nonprofit Organizations and Volunteering Program 
 
 **Media Types:**
-- Program description  
-- Links to apply or get more details  
+- Organization Logos  
+- Event Flyers  
 
 ---
 
