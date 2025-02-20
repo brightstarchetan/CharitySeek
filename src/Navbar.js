@@ -1,30 +1,42 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-import "./Navbar.css";
+import "bootstrap/dist/css/bootstrap.min.css";
 
 function Navbar() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setDropdownOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   return (
-    <nav className="navbar">
-      <div className="logo">
-        <Link to="/" className="title-text">CharitySeek</Link>
+    <nav className="navbar navbar-dark bg-dark fixed-top d-flex justify-content-between align-items-center px-3">
+      <div className="navbar-brand fs-4 fw-bold">
+        <Link to="/" className="text-white text-decoration-none">CharitySeek</Link>
       </div>
-      <div className="dropdown">
+      <div className="dropdown" ref={dropdownRef}>
         <button
-          className="dropbtn"
+          className="btn btn-dark border-0 fs-4"
           onClick={() => setDropdownOpen(!dropdownOpen)}
         >
           ☰
         </button>
         {dropdownOpen && (
-          <div className="dropdown-content">
-            <Link to="/" onClick={() => setDropdownOpen(false)}>Home</Link>
-            <Link to="/about" onClick={() => setDropdownOpen(false)}>About</Link>
-            <Link to="/nonprofit" onClick={() => setDropdownOpen(false)}>Nonprofits</Link>
-            <Link to="/volunteer" onClick={() => setDropdownOpen(false)}>Volunteer Oppurtunities</Link>
-            <Link to="/Support" onClick={() => setDropdownOpen(false)}>Support Groups</Link>
-            
+          <div className="dropdown-menu dropdown-menu-end show position-absolute mt-1" style={{ minWidth: "120px", right: 0 }}>
+            <Link to="/" className="dropdown-item" onClick={() => setDropdownOpen(false)}>Home</Link>
+            <Link to="/about" className="dropdown-item" onClick={() => setDropdownOpen(false)}>About</Link>
+            <Link to="/nonprofit" className="dropdown-item" onClick={() => setDropdownOpen(false)}>Nonprofits</Link>
+            <Link to="/volunteer" className="dropdown-item" onClick={() => setDropdownOpen(false)}>Volunteer Opportunities</Link>
+            <Link to="/support" className="dropdown-item" onClick={() => setDropdownOpen(false)}>Support Groups</Link>
           </div>
         )}
       </div>
