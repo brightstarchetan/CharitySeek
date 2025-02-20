@@ -41,15 +41,15 @@ function About() {
       name: "Shaan Kumar",
       username: ["shaan.kumar", "Shaan Kumar"],
       photo: "https://miro.medium.com/v2/resize:fit:828/format:webp/1*K0ihObY1cerSYS8L0eD43g.png",
-      bio: "Junior year Computer Science major",
-      responsibilities: "RFP",
+      bio: "Junior year CS + Math major",
+      responsibilities: "Full Stack, RFP",
     },
     {
       name: "Satvik Mahendra",
       username: ["satvik.mahendra", "satvik mahendra", "smahendra14"],
       photo: "https://miro.medium.com/v2/resize:fit:530/format:webp/0*XQg9Yw6l5E_3Gu1j.png",
       bio: "Sophmore year CS major at UT Austin",
-      responsibilities: "Full stack, Technical Writing",
+      responsibilities: "Full Stack, Technical Writing",
     },
   ];
 
