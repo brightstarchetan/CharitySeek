@@ -21,6 +21,25 @@ Users will be able to search for Austin-area nonprofits based on cause, location
 
 ---
 
+## Phase 1
+
+[Visit CharitySeek Website](https://charityseek.me/)
+
+[API Documentation](https://documenter.getpostman.com/view/31718291/2sAYdZvEdu)
+
+Git SHA: `<Final SHA before submission>`  
+Phase leader: **Hanyu Wei**  
+Responsibilities: Assign and manage project issues, coordinate with team, lead meetings
+
+| Team Member   | Estimated Time | Actual Time |
+|---------------|----------------|-------------|
+| Chetan Vallepalli | 10 hours        | 10 hours    |
+| Md Rahman | 10 hours        | 10 hours   |
+| Hanyu Wei | 7 hours      | 10 hours    |
+| Shaan Kumar| 10 hours        | 10 hours    |
+| Satvik Mahendra   | 6 hours        | 8 hours    |
+
+
 ## Data Sources:
 - **Every.org Charity API** – Provides detailed information on nonprofits, including mission statements, locations, and financial details.  
 - **ProPublica Nonprofit Explorer API** – Offers access to IRS data on nonprofits, including financial information and organizational details.  
