@@ -128,22 +128,24 @@ function About() {
           });
         });
     
-        // Assign issues to authors
+        // Assign closed issues to authors
         for (let page = 1; page < 10; page++) {
           const response = await fetch(
-            `https://gitlab.com/api/v4/projects/${projectId}/issues?page=${page}&per_page=100`
+            `https://gitlab.com/api/v4/projects/${projectId}/issues?page=${page}&per_page=100&state=closed`
           );
           if (!response.ok) break;
           const issues = await response.json();
           if (issues.length === 0) break;
     
           issues.forEach((issue) => {
-            const author = issue.author.username;
-            teamMembers.forEach((member) => {
-              if (member.username.includes(author)) {
-                authorIssues[member.name]++;
-              }
-            });
+            const closedBy = issue.closed_by?.username; // Fetch who closed the issue
+            if (closedBy) {
+              teamMembers.forEach((member) => {
+                if (member.username.includes(closedBy)) {
+                  authorIssues[member.name]++;
+                }
+              });
+            }
           });
         }
     
@@ -153,7 +155,7 @@ function About() {
               member.name,
               {
                 commits: authorCommits[member.name],
-                issues: authorIssues[member.name],
+                issues: authorIssues[member.name], // Now counting closed issues
                 unitTests: authorUnitTests[member.name],
               },
             ])
