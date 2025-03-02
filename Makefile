@@ -1,11 +1,11 @@
 MAIN_BRANCH := main
 
 front:
-	docker build -f frontend/frontend_dockerfile -t "frontend" .
+	docker build -f frontend/frontend_dockerfile -t "frontend" ./frontend
 	docker run --rm -p 3000:3000 frontend
 
 back:
-	docker build -f backend/backend_dockerfile -t "backend" .
+	docker build -f backend/backend_dockerfile -t "backend" ./backend
 	docker run --rm -p 5000:5000 backend
 
 pull:
