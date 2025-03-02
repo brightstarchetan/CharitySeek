@@ -1,29 +1,39 @@
 version: "3.8"
 
 services:
-  react-app:
-    build: .
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: frontend_dockerfile  # Specify custom frontend Dockerfile
     ports:
-      - "3000:3000"
-    volumes:
-      - .:/app
-      - /app/node_modules
-    environment:
-      - CHOKIDAR_USEPOLLING=true  # Fixes file changes not being detected on Windows
+      - "3000:80"
     depends_on:
-      - postgres
+      - backend
 
-  postgres:
-    image: postgres:15
+  backend:
+    build:
+      context: ./backend
+      dockerfile: backend_dockerfile  # Specify custom backend Dockerfile
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mysql
+    environment:
+      - FLASK_ENV=production
+      - DATABASE_URL=mysql+pymysql://user:password@mysql:3306/my_database
+
+  mysql:
+    image: mysql:8.0
     restart: always
     environment:
-      POSTGRES_USER: user
-      POSTGRES_PASSWORD: password
-      POSTGRES_DB: my_database
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+      MYSQL_DATABASE: my_database
     ports:
-      - "5432:5432"
+      - "3306:3306"
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - mysql_data:/var/lib/mysql
 
 volumes:
-  pgdata:
+  mysql_data:
