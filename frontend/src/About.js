@@ -9,28 +9,28 @@ function About() {
   const teamMembers = [
     {
       name: "Hanyu Wei",
-      username: ["Hanyu-W", "Hanyu Wei"],
+      username: ["Hanyu Wei","Hanyu-W"],
       photo: "https://miro.medium.com/v2/resize:fit:800/format:webp/1*coq0e8f4Z5gktOjjJ7d9oQ.jpeg",
       bio: "Sophomore year CS Major at The University of Texas at Austin",
       responsibilities: "Full stack, API development",
     },
     {
       name: "Chetan Vallepalli",
-      username: ["chetan.vallepalli", "brightstarchetan"],
+      username: ["brightstarchetan", "chetan.vallepalli"],
       photo: "https://miro.medium.com/v2/resize:fit:894/format:webp/1*KOaOjzim8OLlsVHhhTkAkQ.jpeg",
       bio: "Sophomore year Computer Science at The University of Texas at Austin",
       responsibilities: "Full stack, Instance development",
     },
     {
       name: "Md Rahman",
-      username: ["rahmanmd", "Md Rahman", "Md"],
+      username: ["Md Rahman", "Md", "rahmanmd"],
       photo: "https://miro.medium.com/v2/resize:fit:828/format:webp/1*W5T1dfEc6Aw9XQNofTbniw.jpeg",
       bio: "Junior year CS major, and Business minor at the University of Texas at Austin.",
       responsibilities: "Splash Page, Full Stack, Instance development",
     },
     {
       name: "Shaan Kumar",
-      username: ["shaan.kumar", "Shaan Kumar"],
+      username: ["Shaan Kumar", "shaan.kumar"],
       photo: "https://miro.medium.com/v2/resize:fit:828/format:webp/1*K0ihObY1cerSYS8L0eD43g.png",
       bio: "Junior year CS + Math major",
       responsibilities: "Full Stack, RFP",
@@ -79,24 +79,25 @@ function About() {
       return combinedCommits;
     };
 
-    /*Creayed issues*/
-    const fetchTotalIssueCount = async () => {
-      let total = 0;
-      for (let page = 1; page < 10; page++) {
-        const response = await fetch(
-          `https://gitlab.com/api/v4/projects/${projectId}/issues?page=${page}&per_page=100`
-        );
-        if (!response.ok) break;
-        const issues = await response.json();
-        if (issues.length === 0) break;
-        total += issues.length;
-      }
-      return total;
-    };
+    // /*Created issues*/
+    // const fetchTotalIssueCount = async () => {
+    //   let total = 0;
+    //   const totalIssues = [];
+    //   for (let page = 1; page < 10; page++) {
+    //     const response = await fetch(
+    //       `https://gitlab.com/api/v4/projects/${projectId}/issues?page=${page}&per_page=100`
+    //     );
+    //     if (!response.ok) break;
+    //     const issues = await response.json();
+    //     if (issues.length === 0) break;
+    //     totalIssues.push(...issues);
+    //   }
+    //   return totalIssues;
+    // };
 
     /*Closed issues*/
     const fetchTotalClosedIssueCount = async () => {
-      let totalClosed = 0;
+      const totalClosedIssues = [];
       for (let page = 1; page < 10; page++) {
         const response = await fetch(
           `https://gitlab.com/api/v4/projects/${projectId}/issues?page=${page}&per_page=100&state=closed`
@@ -104,9 +105,9 @@ function About() {
         if (!response.ok) break;
         const issues = await response.json();
         if (issues.length === 0) break;
-        totalClosed += issues.length;
+        totalClosedIssues.push(...issues);
       }
-      return totalClosed;
+      return totalClosedIssues;
     };
     
 
@@ -134,8 +135,8 @@ function About() {
         const { commits: authorCommits, issues: authorIssues, unitTests: authorUnitTests } = initializeCounts();
         const commits = await fetchCommits();
         const overallCommits = commits.length;
-        const overallIssues = await fetchTotalIssueCount();
-        const overallClosedIssues = await fetchTotalClosedIssueCount();
+        const issues = await fetchTotalClosedIssueCount();
+        const overallClosedIssues = issues.length;
         const overallUnitTests = await fetchUnitTests();
     
         // Assign commits to authors
@@ -148,26 +149,14 @@ function About() {
           });
         });
     
-        // Assign closed issues to authors
-        for (let page = 1; page < 10; page++) {
-          const response = await fetch(
-            `https://gitlab.com/api/v4/projects/${projectId}/issues?page=${page}&per_page=100&state=closed`
-          );
-          if (!response.ok) break;
-          const issues = await response.json();
-          if (issues.length === 0) break;
-    
-          issues.forEach((issue) => {
-            const closedBy = issue.closed_by?.username; // Fetch who closed the issue
-            if (closedBy) {
-              teamMembers.forEach((member) => {
-                if (member.username.includes(closedBy)) {
-                  authorIssues[member.name]++;
-                }
-              });
+        issues.forEach((issue) => {
+          const closedBy = issue.closed_by?.username; // Fetch who closed the issue
+          teamMembers.forEach((member) => {
+            if (member.username.includes(closedBy)) {
+              authorIssues[member.name]++;
             }
           });
-        }
+        });
     
         setMemberStats(
           Object.fromEntries(
@@ -182,7 +171,7 @@ function About() {
           )
         );
     
-        setOverallStats({ commits: overallCommits, issues: overallIssues, closedIssues: overallClosedIssues, unitTests: overallUnitTests });
+        setOverallStats({ commits: overallCommits, closedIssues: overallClosedIssues, unitTests: overallUnitTests });
       } catch (error) {
         console.error(error);
       }
@@ -214,7 +203,7 @@ function About() {
         </div>
       ))}
       <h4>Total Team Stats:</h4>
-      <p>Commits: {overallStats.commits} | Issues: {overallStats.issues} | Closed Issues: {overallStats.closedIssues} | Unit Tests: {overallStats.unitTests}</p>
+      <p>Commits: {overallStats.commits} | Closed Issues: {overallStats.closedIssues} | Unit Tests: {overallStats.unitTests}</p>
       <h2 className="text-center">About CharitySeek</h2>
         <p>
           CharitySeek is a web application designed to bridge the gap between individuals who want to contribute to their community 
