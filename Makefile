@@ -1,8 +1,12 @@
 MAIN_BRANCH := main
 
-run:
-	docker build -t "frontend:dockerfile" .
-	docker run -p 3000:3000 frontend:dockerfile
+front:
+	docker build -f frontend_dockerfile -t "frontend" .
+	docker run --rm -p 3000:3000 frontend
+
+back:
+	docker build -f backend_dockerfile -t "backend" .
+	docker run --rm -p 5000:5000 backend
 
 pull:
 	git pull origin $(MAIN_BRANCH)
