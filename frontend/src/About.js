@@ -112,22 +112,23 @@ function About() {
     
 
     const fetchUnitTests = async () => {
-      let totalTests = 0;
-      const response = await fetch(
-        `https://gitlab.com/api/v4/projects/${projectId}/pipelines?per_page=5`
-      );
-      if (!response.ok) return 0;
-      const pipelines = await response.json();
-      for (const pipeline of pipelines) {
-        const testResponse = await fetch(
-          `https://gitlab.com/api/v4/projects/${projectId}/pipelines/${pipeline.id}/test_report`
-        );
-        if (testResponse.ok) {
-          const testReport = await testResponse.json();
-          totalTests += testReport.total_count || 0;
-        }
-      }
-      return totalTests;
+    //   let totalTests = 0;
+    //   const response = await fetch(
+    //     `https://gitlab.com/api/v4/projects/${projectId}/pipelines?per_page=5`
+    //   );
+    //   if (!response.ok) return 0;
+    //   const pipelines = await response.json();
+    //   for (const pipeline of pipelines) {
+    //     const testResponse = await fetch(
+    //       `https://gitlab.com/api/v4/projects/${projectId}/pipelines/${pipeline.id}/test_report`
+    //     );
+    //     if (testResponse.ok) {
+    //       const testReport = await testResponse.json();
+    //       totalTests += testReport.total_count || 0;
+    //     }
+    //   }
+    //   return totalTests;
+        return 0;
     };
 
     const main = async () => {
