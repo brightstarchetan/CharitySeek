@@ -1,5 +1,8 @@
-flask
-flask-mysqldb
-flask-restful
-sqlalchemy
+Flask
+SQLAlchemy
 gunicorn
+Flask-Cors
+Flask-Restful
+mysqlclient
+selenium
+requests

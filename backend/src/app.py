@@ -3,6 +3,7 @@ from flask_cors import CORS
 from flask_restful import Resource, Api
 # from models import Nonprofit  # your SQLAlchemy model
 import requests
+from aph import wrapper
 
 app = Flask(__name__)
 CORS(app)
@@ -10,8 +11,6 @@ api = Api(app)
 
 EVERY_ORG_API_URL = "https://partners.every.org/v0.2/search/pets"
 EVERY_ORG_API_KEY='pk_live_872ce5faee7e7480cbae19428ede3856'
-
-
 
 def fetch_every_org_nonprofits():
     """Fetch nonprofits related to pets from Every.org API."""
@@ -30,7 +29,9 @@ def fetch_every_org_nonprofits():
 @app.route('/')
 def home():
     nonprofits = fetch_every_org_nonprofits()
-    return jsonify({"nonprofits": nonprofits})
+    aph = wrapper.csv_to_mySQL()
+    return jsonify({"nonprofits": nonprofits,
+                    "aph": aph})
 
 class NonprofitList(Resource):
     def get(self):
