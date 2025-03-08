@@ -3,7 +3,6 @@ SQLAlchemy
 gunicorn
 Flask-Cors
 Flask-Restful
-mysqlclient
 selenium
 requests
-mysql.connector
+
