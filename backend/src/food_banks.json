@@ -1,0 +1,1780 @@
+[
+    {
+      "title": "Hyde Park Baptist Church",
+      "distance_from_UT": "0.5 Miles",
+      "street": "3810 Speedway,",
+      "city_state": "Austin, TX 78751",
+      "page": 1
+    },
+    {
+      "title": "Hope Food Pantry",
+      "distance_from_UT": "0.7 Miles",
+      "street": "4001 Speedway,",
+      "city_state": "Austin, TX 78751",
+      "page": 1
+    },
+    {
+      "title": "Micah 6 at UPC",
+      "distance_from_UT": "0.8 Miles",
+      "street": "2203 San Antonio,",
+      "city_state": "Austin, TX 78705",
+      "page": 1
+    },
+    {
+      "title": "PARD - Alamo Rec Center",
+      "distance_from_UT": "1.1 Miles",
+      "street": "2100 Alamo Street,",
+      "city_state": "Austin, TX 78722",
+      "page": 1
+    },
+    {
+      "title": "Blackland Neighborhood Center",
+      "distance_from_UT": "1.1 Miles",
+      "street": "2005 Salina,",
+      "city_state": "Austin, TX 78722",
+      "page": 1
+    },
+    {
+      "title": "Manos de Cristo",
+      "distance_from_UT": "1.6 Miles",
+      "street": "4911 Harmon Ave.,",
+      "city_state": "Austin, TX 78751",
+      "page": 1
+    },
+    {
+      "title": "Mission Possible",
+      "distance_from_UT": "1.7 Miles",
+      "street": "1190 Chic\u00f3n,",
+      "city_state": "Austin, TX 78702",
+      "page": 1
+    },
+    {
+      "title": "Foundation Communities - The Jordan at Mueller",
+      "distance_from_UT": "1.7 Miles",
+      "street": "2724 Philomena St.,",
+      "city_state": "Austin, TX 78723",
+      "page": 1
+    },
+    {
+      "title": "Olivet Helping Hand Center",
+      "distance_from_UT": "1.8 Miles",
+      "street": "1161 San Bernard St.,",
+      "city_state": "Austin, TX 78702",
+      "page": 1
+    },
+    {
+      "title": "Foundation Communities - M Station",
+      "distance_from_UT": "1.8 Miles",
+      "street": "2918 E. Martin Luther King Blvd,",
+      "city_state": "Austin, TX 78702",
+      "page": 1
+    },
+    {
+      "title": "Trinity Center",
+      "distance_from_UT": "1.8 Miles",
+      "street": "304 E. 7th,",
+      "city_state": "Austin, TX 78701",
+      "page": 2
+    },
+    {
+      "title": "Caritas of Austin",
+      "distance_from_UT": "1.8 Miles",
+      "street": "611 Neches,",
+      "city_state": "Austin, TX 78701",
+      "page": 2
+    },
+    {
+      "title": "Travis County Community Center at Central Austin",
+      "distance_from_UT": "1.9 Miles",
+      "street": "5325 Airport Boulevard,",
+      "city_state": "Austin, TX 78751",
+      "page": 2
+    },
+    {
+      "title": "Our Lady of Guadalupe Church",
+      "distance_from_UT": "1.9 Miles",
+      "street": "1206 East 9th Street,",
+      "city_state": "Austin, TX 78702",
+      "page": 2
+    },
+    {
+      "title": "Wildflower Terrace Senior Apartments",
+      "distance_from_UT": "2.1 Miles",
+      "street": "3801 Berkman Dr,",
+      "city_state": "Austin, TX 78723",
+      "page": 2
+    },
+    {
+      "title": "HACA - Pathways at Booker T. Washington",
+      "distance_from_UT": "2.2 Miles",
+      "street": "904 Bedford Street,",
+      "city_state": "Austin, TX 78702",
+      "page": 2
+    },
+    {
+      "title": "HACA - Pathways Northloop Apartments",
+      "distance_from_UT": "2.3 Miles",
+      "street": "2300 W. North Loop,",
+      "city_state": "Austin, TX 78756",
+      "page": 2
+    },
+    {
+      "title": "HACA - Lakeside",
+      "distance_from_UT": "2.3 Miles",
+      "street": "85 Trinity St.,",
+      "city_state": "Austin, TX 78701",
+      "page": 2
+    },
+    {
+      "title": "PARD - Conley Guerrero Recreation",
+      "distance_from_UT": "2.4 Miles",
+      "street": "808 Nile St.,",
+      "city_state": "Austin, TX 78702",
+      "page": 2
+    },
+    {
+      "title": "East Austin Neighborhood Center",
+      "distance_from_UT": "2.4 Miles",
+      "street": "211 Comal St,",
+      "city_state": "Austin, TX 78702",
+      "page": 2
+    },
+    {
+      "title": "HACA - Pathways at Chalmers Courts South",
+      "distance_from_UT": "2.4 Miles",
+      "street": "1638 E 2nd St,",
+      "city_state": "Austin, TX 78702",
+      "page": 3
+    },
+    {
+      "title": "Rosewood-Zaragosa Neighborhood Center",
+      "distance_from_UT": "2.4 Miles",
+      "street": "2800 Webberville Road,",
+      "city_state": "Austin, TX 78702",
+      "page": 3
+    },
+    {
+      "title": "Oak Springs Villa Apartments",
+      "distance_from_UT": "2.4 Miles",
+      "street": "3001 Oak Springs Dr,",
+      "city_state": "Austin, TX 78702",
+      "page": 3
+    },
+    {
+      "title": "Primrose of Shadow Creek",
+      "distance_from_UT": "2.5 Miles",
+      "street": "1026 Clayton Ln,",
+      "city_state": "Austin, TX 78723",
+      "page": 3
+    },
+    {
+      "title": "Arbors at Creekside",
+      "distance_from_UT": "2.5 Miles",
+      "street": "1026 Clayton Ln,",
+      "city_state": "Austin, TX 78723",
+      "page": 3
+    },
+    {
+      "title": "Lyons Gardens",
+      "distance_from_UT": "2.5 Miles",
+      "street": "2720 Lyons Rd,",
+      "city_state": "Austin, TX 78702",
+      "page": 3
+    },
+    {
+      "title": "Bethany Faith Food Pantry",
+      "distance_from_UT": "2.6 Miles",
+      "street": "3507 E 12th St.,",
+      "city_state": "Austin, TX 78721",
+      "page": 3
+    },
+    {
+      "title": "Austin Baptist Chapel",
+      "distance_from_UT": "2.6 Miles",
+      "street": "908 E. Cesar Chavez,",
+      "city_state": "Austin, TX 78702",
+      "page": 3
+    },
+    {
+      "title": "Cristo Rey Catholic Church- Social Ministry Food Pantry",
+      "distance_from_UT": "2.7 Miles",
+      "street": "2208 East 2nd Street,",
+      "city_state": "Austin, TX 78702",
+      "page": 3
+    },
+    {
+      "title": "Rebekah Baines Johnson Center",
+      "distance_from_UT": "2.8 Miles",
+      "street": "21 Waller St,",
+      "city_state": "Austin, TX 78702",
+      "page": 3
+    },
+    {
+      "title": "HACA - Pathways at Gaston Place",
+      "distance_from_UT": "3.0 Miles",
+      "street": "1941 Gaston Place Dr.,",
+      "city_state": "Austin, TX 78723",
+      "page": 4
+    },
+    {
+      "title": "African American Youth Harvest Foundation",
+      "distance_from_UT": "3.0 Miles",
+      "street": "6633 Hwy 290 East,",
+      "city_state": "Austin, TX 78723",
+      "page": 4
+    },
+    {
+      "title": "Dorcas Passion Ministries",
+      "distance_from_UT": "3.1 Miles",
+      "street": "3039 Pecan Springs Rd.,",
+      "city_state": "Austin, TX 78723",
+      "page": 4
+    },
+    {
+      "title": "Meals on Wheels Central Texas",
+      "distance_from_UT": "3.2 Miles",
+      "street": "3227 E 5th St.,",
+      "city_state": "Austin, TX 78702",
+      "page": 4
+    },
+    {
+      "title": "Harvest Blessings - Austin Reconciliation Church",
+      "distance_from_UT": "3.2 Miles",
+      "street": "7000 Cameron Rd,",
+      "city_state": "Austin, TX 78752",
+      "page": 4
+    },
+    {
+      "title": "Nelson Field - Mobile Food Pantry",
+      "distance_from_UT": "3.4 Miles",
+      "street": "7105 Berkman Dr,",
+      "city_state": "Austin, TX 78752",
+      "page": 4
+    },
+    {
+      "title": "St. John Community Center",
+      "distance_from_UT": "3.6 Miles",
+      "street": "7500 Blessing Avenue,",
+      "city_state": "Austin, TX 78752",
+      "page": 4
+    },
+    {
+      "title": "HACA - Pathways at Coronado Hills",
+      "distance_from_UT": "3.6 Miles",
+      "street": "1438 Coronado Hills Dr.,",
+      "city_state": "Austin, TX 78752",
+      "page": 4
+    },
+    {
+      "title": "Foundation Communities - Vintage Creek",
+      "distance_from_UT": "3.7 Miles",
+      "street": "7224 Northeast Drive,",
+      "city_state": "Austin, TX 78723",
+      "page": 4
+    },
+    {
+      "title": "Heritage Pointe Apartments",
+      "distance_from_UT": "3.7 Miles",
+      "street": "1950 Webberville Rd,",
+      "city_state": "Austin, TX 78721",
+      "page": 4
+    },
+    {
+      "title": "Welcome Table",
+      "distance_from_UT": "3.8 Miles",
+      "street": "1941 Webberville Rd,",
+      "city_state": "Austin, TX 78721",
+      "page": 5
+    },
+    {
+      "title": "SW Key - E Austin - Mobile Food Pantry",
+      "distance_from_UT": "3.8 Miles",
+      "street": "6002 Jain Lane,",
+      "city_state": "Austin, TX 78721",
+      "page": 5
+    },
+    {
+      "title": "Greater Mount Zion Baptist Church",
+      "distance_from_UT": "3.8 Miles",
+      "street": "4301 Tannehill Lane,",
+      "city_state": "Austin, TX 78721",
+      "page": 5
+    },
+    {
+      "title": "St. Ignatius Martyr Food Pantry",
+      "distance_from_UT": "3.9 Miles",
+      "street": "2303 Euclid Ave.,",
+      "city_state": "Austin, TX 78704",
+      "page": 5
+    },
+    {
+      "title": "Foundation Communities- Mission Plaza",
+      "distance_from_UT": "3.9 Miles",
+      "street": "3000 South Interstate 35 Frontage Rd. ,",
+      "city_state": "Austin, TX 78704",
+      "page": 5
+    },
+    {
+      "title": "Gethsemane Lutheran Church",
+      "distance_from_UT": "4.0 Miles",
+      "street": "200 West Anderson Ln.,",
+      "city_state": "Austin, TX 78752",
+      "page": 5
+    },
+    {
+      "title": "Church of Christ E Austin - Mobile Food Pantry",
+      "distance_from_UT": "4.0 Miles",
+      "street": "5701 E Martin Luther King Jr Blvd,",
+      "city_state": "Austin, TX 78721",
+      "page": 5
+    },
+    {
+      "title": "HACA - Pathways at Goodrich Place",
+      "distance_from_UT": "4.0 Miles",
+      "street": "2126 Goodrich Ave,",
+      "city_state": "Austin, TX 78704",
+      "page": 5
+    },
+    {
+      "title": "Greater Love Baptist Church",
+      "distance_from_UT": "4.0 Miles",
+      "street": "6601 Manor Road,",
+      "city_state": "Austin, TX 78723",
+      "page": 5
+    },
+    {
+      "title": "St. Louis Food Pantry",
+      "distance_from_UT": "4.0 Miles",
+      "street": "2114 St Joseph&#039;s Blvd,",
+      "city_state": "Austin, TX 78757",
+      "page": 5
+    },
+    {
+      "title": "South Austin Neighborhood Center",
+      "distance_from_UT": "4.1 Miles",
+      "street": "2508 Durwood,",
+      "city_state": "Austin, TX 78704",
+      "page": 6
+    },
+    {
+      "title": "Bread For All",
+      "distance_from_UT": "4.1 Miles",
+      "street": "1314 E Oltorf,",
+      "city_state": "Austin, TX 78741",
+      "page": 6
+    },
+    {
+      "title": "Parker Lane LDS - S. Austin",
+      "distance_from_UT": "4.2 Miles",
+      "street": "2111 Parker Lane,",
+      "city_state": "Austin, TX 78741",
+      "page": 6
+    },
+    {
+      "title": "ICNA-NAMCC Second Food Pantry",
+      "distance_from_UT": "4.2 Miles",
+      "street": "8204 N. Lamar BLVD ,",
+      "city_state": "Austin, TX 78753",
+      "page": 6
+    },
+    {
+      "title": "HACA - Pathways at Georgian Manor",
+      "distance_from_UT": "4.3 Miles",
+      "street": "110 Bolles Circle,",
+      "city_state": "Austin, TX 78753",
+      "page": 6
+    },
+    {
+      "title": "ACC Riverside - Mobile Food Pantry",
+      "distance_from_UT": "4.3 Miles",
+      "street": "1020 Grove Blvd,",
+      "city_state": "Austin, TX 78741",
+      "page": 6
+    },
+    {
+      "title": "Black Mamas Village",
+      "distance_from_UT": "4.4 Miles",
+      "street": "8401 N Interstate Hwy 35,",
+      "city_state": "Austin, TX 78753",
+      "page": 6
+    },
+    {
+      "title": "HACA - Thurmond Heights Apartments",
+      "distance_from_UT": "4.4 Miles",
+      "street": "8426 Goldfinch Ct,",
+      "city_state": "Austin, TX 78758",
+      "page": 6
+    },
+    {
+      "title": "Austin Vineyard Church",
+      "distance_from_UT": "4.6 Miles",
+      "street": "13208 Morris Street,",
+      "city_state": "Austin, TX 78729",
+      "page": 6
+    },
+    {
+      "title": "Montopolis Friendship Community Center",
+      "distance_from_UT": "4.7 Miles",
+      "street": "403 Vargas Rd,",
+      "city_state": "Austin, TX 78741",
+      "page": 6
+    },
+    {
+      "title": "Austin Voices Navarro",
+      "distance_from_UT": "4.7 Miles",
+      "street": "1111 Fairfield Dr,",
+      "city_state": "Austin, TX 78758",
+      "page": 7
+    },
+    {
+      "title": "Montopolis Neighborhood Center",
+      "distance_from_UT": "4.9 Miles",
+      "street": "1200 Montopolis Drive,",
+      "city_state": "Austin, TX 78741",
+      "page": 7
+    },
+    {
+      "title": "Pr\u00edncipe de Paz",
+      "distance_from_UT": "4.9 Miles",
+      "street": "1204 Peyton Gin Rd,",
+      "city_state": "Austin, TX 78758",
+      "page": 7
+    },
+    {
+      "title": "Austin Spanish Seventh Day Adventist",
+      "distance_from_UT": "5.3 Miles",
+      "street": "100 West Rundberg,",
+      "city_state": "Austin, TX 78753",
+      "page": 7
+    },
+    {
+      "title": "City View at the Park",
+      "distance_from_UT": "5.3 Miles",
+      "street": "2000 Woodward St,",
+      "city_state": "Austin, TX 78741",
+      "page": 7
+    },
+    {
+      "title": "Harvest Blessings - Travis Heights Food Pantry",
+      "distance_from_UT": "5.5 Miles",
+      "street": "4403 Russell Dr.,",
+      "city_state": "Austin, TX 78745",
+      "page": 7
+    },
+    {
+      "title": "Foundation Communities - Sierra Vista",
+      "distance_from_UT": "5.5 Miles",
+      "street": "4320 S Congress Ave,",
+      "city_state": "Austin, TX 78745",
+      "page": 7
+    },
+    {
+      "title": "Foundation Communities - Sierra Ridge",
+      "distance_from_UT": "5.6 Miles",
+      "street": "201 W St Elmo Rd,",
+      "city_state": "Austin, TX 78745",
+      "page": 7
+    },
+    {
+      "title": "PARD - Gus Garcia Rec Center",
+      "distance_from_UT": "5.7 Miles",
+      "street": "1201 E. Rundberg Ln.,",
+      "city_state": "Austin, TX 78753",
+      "page": 7
+    },
+    {
+      "title": "Western Trails Apartments",
+      "distance_from_UT": "5.8 Miles",
+      "street": "2422 Western Trails Blvd,",
+      "city_state": "Austin, TX 78745",
+      "page": 7
+    },
+    {
+      "title": "Foundation Communities - Daffodil",
+      "distance_from_UT": "5.8 Miles",
+      "street": "6009 Daffodil Dr,",
+      "city_state": "Austin, TX 78744",
+      "page": 8
+    },
+    {
+      "title": "Turner Roberts Rec Center - Mobile Food Pantry",
+      "distance_from_UT": "5.8 Miles",
+      "street": "7201 Colony Loop Dr,",
+      "city_state": "Austin, TX 78724",
+      "page": 8
+    },
+    {
+      "title": "Westover Hills Church of Christ",
+      "distance_from_UT": "5.8 Miles",
+      "street": "8332 Mesa Dr.,",
+      "city_state": "Austin, TX 78759",
+      "page": 8
+    },
+    {
+      "title": "Christian Life Church (C.L.C.)",
+      "distance_from_UT": "6.1 Miles",
+      "street": "4700 Westgate Blvd.,",
+      "city_state": "Austin, TX 78745",
+      "page": 8
+    },
+    {
+      "title": "Village at Collinwood",
+      "distance_from_UT": "6.3 Miles",
+      "street": "1001 Collinwood W Dr,",
+      "city_state": "Austin, TX 78753",
+      "page": 8
+    },
+    {
+      "title": "Impact Now Dove Springs",
+      "distance_from_UT": "6.3 Miles",
+      "street": "1844 Teri Road,",
+      "city_state": "Austin, TX 78744",
+      "page": 8
+    },
+    {
+      "title": "VA Clinic - S Austin - Mobile Food Pantry",
+      "distance_from_UT": "6.6 Miles",
+      "street": "7901 Metropolis Dr,",
+      "city_state": "Austin, TX 78744",
+      "page": 8
+    },
+    {
+      "title": "Society of St. Vincent de Paul Council",
+      "distance_from_UT": "6.6 Miles",
+      "street": "901 W. Braker Lane,",
+      "city_state": "Austin, TX 78758",
+      "page": 8
+    },
+    {
+      "title": "Foundation Communities- Laurel Creek",
+      "distance_from_UT": "7.1 Miles",
+      "street": "11704 N. Lamar Blvd. ,",
+      "city_state": "Austin, TX 78753",
+      "page": 8
+    },
+    {
+      "title": "ICNA-NAMCC Food Pantry",
+      "distance_from_UT": "7.3 Miles",
+      "street": "11900 North Lamar Blvd,",
+      "city_state": "Austin, TX 78753",
+      "page": 8
+    },
+    {
+      "title": "KIPP - S Austin - Mobile Food Pantry",
+      "distance_from_UT": "7.4 Miles",
+      "street": "5107 I-35,",
+      "city_state": "Austin, TX 78744",
+      "page": 9
+    },
+    {
+      "title": "South Austin Church of the Nazarene",
+      "distance_from_UT": "7.5 Miles",
+      "street": "6711 Manchaca Rd.,",
+      "city_state": "Austin, TX 78745",
+      "page": 9
+    },
+    {
+      "title": "El Buen Samaritano",
+      "distance_from_UT": "7.7 Miles",
+      "street": "7000 Woodhue Dr,",
+      "city_state": "Austin, TX 78745",
+      "page": 9
+    },
+    {
+      "title": "River of Life Community Food Pantry",
+      "distance_from_UT": "7.8 Miles",
+      "street": "1201 E Commerce,",
+      "city_state": "Fairfield, TX 75840",
+      "page": 9
+    },
+    {
+      "title": "Onion Creek - Mobile Food Pantry",
+      "distance_from_UT": "8.1 Miles",
+      "street": "5600 E William Cannon Dr,",
+      "city_state": "Austin, TX 78744",
+      "page": 9
+    },
+    {
+      "title": "Bannockburn Baptist Church",
+      "distance_from_UT": "8.1 Miles",
+      "street": "7100 Brodie Lane,",
+      "city_state": "Austin, TX 78745",
+      "page": 9
+    },
+    {
+      "title": "Covenant United Methodist Church",
+      "distance_from_UT": "8.3 Miles",
+      "street": "4410 Duval Rd,",
+      "city_state": "Austin, TX 78727",
+      "page": 9
+    },
+    {
+      "title": "Mision Cristiana Intl/LIDS",
+      "distance_from_UT": "8.3 Miles",
+      "street": "6117 US 290 West,",
+      "city_state": "Austin, TX 78749",
+      "page": 9
+    },
+    {
+      "title": "Harris Branch Senior Living",
+      "distance_from_UT": "8.4 Miles",
+      "street": "12433 Dessau Rd,",
+      "city_state": "Austin, TX 78754",
+      "page": 9
+    },
+    {
+      "title": "Abiding Love Lutheran Church",
+      "distance_from_UT": "8.5 Miles",
+      "street": "7210 Brush Country,",
+      "city_state": "Austin, TX 78749",
+      "page": 9
+    },
+    {
+      "title": "Travis County Community Center at Del Valle",
+      "distance_from_UT": "8.6 Miles",
+      "street": "3518 FM 973 S.,",
+      "city_state": "Del Valle, TX 78617",
+      "page": 10
+    },
+    {
+      "title": "Deliverance Temple Worship Center",
+      "distance_from_UT": "9.2 Miles",
+      "street": "1607 Dessau Ridge Ln,",
+      "city_state": "Austin, TX 78754",
+      "page": 10
+    },
+    {
+      "title": "Foundation Communities - Trails at the Park",
+      "distance_from_UT": "9.5 Miles",
+      "street": "815 W Slaughter Ln,",
+      "city_state": "Austin, TX 78748",
+      "page": 10
+    },
+    {
+      "title": "First Baptist Church - Oak Hill",
+      "distance_from_UT": "9.7 Miles",
+      "street": "6907 Convict Hill Road,",
+      "city_state": "Austin, TX 78749",
+      "page": 10
+    },
+    {
+      "title": "Foundation Communities - Southwest Trails",
+      "distance_from_UT": "9.7 Miles",
+      "street": "8405 Old Bee Caves Rd,",
+      "city_state": "Austin, TX 78735",
+      "page": 10
+    },
+    {
+      "title": "Travis County Community Center at Oak Hill",
+      "distance_from_UT": "10.0 Miles",
+      "street": "8656 W. Hwy. 71,",
+      "city_state": "Oak Hill, TX 78735",
+      "page": 10
+    },
+    {
+      "title": "Foundation Communities - Cardinal Point",
+      "distance_from_UT": "10.0 Miles",
+      "street": "11015 4 Points Dr,",
+      "city_state": "Austin, TX 78726",
+      "page": 10
+    },
+    {
+      "title": "Foundation Communities - Homestead Oaks",
+      "distance_from_UT": "10.1 Miles",
+      "street": "3226 West Slaughter Lane,",
+      "city_state": "Austin, TX 78748",
+      "page": 10
+    },
+    {
+      "title": "St. Andrews Presbyterian Church",
+      "distance_from_UT": "10.5 Miles",
+      "street": "14311 Wells Port Drive,",
+      "city_state": "Austin, TX 78728",
+      "page": 10
+    },
+    {
+      "title": "Travis County Community Center at Manor",
+      "distance_from_UT": "10.6 Miles",
+      "street": "600 W. Carrie Manor St.,",
+      "city_state": "Manor, TX 78653",
+      "page": 10
+    },
+    {
+      "title": "Del Valle HS - Mobile Food Pantry",
+      "distance_from_UT": "10.7 Miles",
+      "street": "5201 Ross Rd,",
+      "city_state": "Del Valle, TX 78617",
+      "page": 11
+    },
+    {
+      "title": "Circle of Hope Community Center",
+      "distance_from_UT": "11.6 Miles",
+      "street": "2900 W Pecan St,",
+      "city_state": "Pflugerville, TX 78660",
+      "page": 11
+    },
+    {
+      "title": "Cambridge Villas Senior Living",
+      "distance_from_UT": "11.6 Miles",
+      "street": "15711 Dessau Rd.,",
+      "city_state": "Pflugerville, TX 78660",
+      "page": 11
+    },
+    {
+      "title": "Travis County Community Center at Pflugerville",
+      "distance_from_UT": "11.8 Miles",
+      "street": "15822 Foothill Farm Loop,",
+      "city_state": "Pflugerville, TX 78660",
+      "page": 11
+    },
+    {
+      "title": "Eternal Faith Baptist Church",
+      "distance_from_UT": "12.0 Miles",
+      "street": "12720 Farm to Market Road 973,",
+      "city_state": "Manor, TX 78653",
+      "page": 11
+    },
+    {
+      "title": "Pflugerville, TX - Mobile Food Pantry",
+      "distance_from_UT": "12.1 Miles",
+      "street": "1440 W. Pecan St.,",
+      "city_state": "Pflugerville, TX 78660",
+      "page": 11
+    },
+    {
+      "title": "Manchaca UMC Food Pantry",
+      "distance_from_UT": "12.1 Miles",
+      "street": "1101 FM 1626,",
+      "city_state": "Manchaca, TX 78652",
+      "page": 11
+    },
+    {
+      "title": "Pflugerville First UMC",
+      "distance_from_UT": "12.2 Miles",
+      "street": "500 E Pecan St,",
+      "city_state": "Pflugerville, TX 78660",
+      "page": 11
+    },
+    {
+      "title": "Haynie Chapel Food Pantry",
+      "distance_from_UT": "12.6 Miles",
+      "street": "16309 Greenwood,",
+      "city_state": "Del Valle, TX 78617",
+      "page": 11
+    },
+    {
+      "title": "Foundation Communities - Lakeline Station",
+      "distance_from_UT": "12.9 Miles",
+      "street": "13635 Rutledge Spur,",
+      "city_state": "Austin, TX 78717",
+      "page": 11
+    },
+    {
+      "title": "St. Elizabeth SVDP",
+      "distance_from_UT": "13.3 Miles",
+      "street": "1520 Railroad Ave,",
+      "city_state": "Pflugerville, TX 78660",
+      "page": 12
+    },
+    {
+      "title": "Manor, TX - Mobile Food Pantry",
+      "distance_from_UT": "13.6 Miles",
+      "street": "14832 FM973,",
+      "city_state": "Manor, TX 78653",
+      "page": 12
+    },
+    {
+      "title": "Lake Travis Crisis Ministries",
+      "distance_from_UT": "13.8 Miles",
+      "street": "107 Ranch Rd 620 S # 114,",
+      "city_state": "Lakeway, TX 78734",
+      "page": 12
+    },
+    {
+      "title": "Creedmoor - Mobile Food Pantry",
+      "distance_from_UT": "14.3 Miles",
+      "street": "12511 Fm 1625,",
+      "city_state": "Creedmoor, TX 78610",
+      "page": 12
+    },
+    {
+      "title": "Reveal Resource Center",
+      "distance_from_UT": "14.8 Miles",
+      "street": "1150 S Bell Blvd,",
+      "city_state": "Cedar Park, TX 78613",
+      "page": 12
+    },
+    {
+      "title": "Church of the Harvest",
+      "distance_from_UT": "15.0 Miles",
+      "street": "2701 Gattis School Rd,",
+      "city_state": "Round Rock, TX 78664",
+      "page": 12
+    },
+    {
+      "title": "Santa Cruz Catholic Church",
+      "distance_from_UT": "15.4 Miles",
+      "street": "1100 Main St,",
+      "city_state": "Buda, TX 78610",
+      "page": 12
+    },
+    {
+      "title": "Round Rock Area Serving Center",
+      "distance_from_UT": "15.5 Miles",
+      "street": "1099 E. Main St,",
+      "city_state": "Round Rock, TX 78664",
+      "page": 12
+    },
+    {
+      "title": "SVDP Round Rock",
+      "distance_from_UT": "15.6 Miles",
+      "street": "620 Round Rock West,",
+      "city_state": "Round Rock, TX 78681",
+      "page": 12
+    },
+    {
+      "title": "Buda UMC Food Pantry",
+      "distance_from_UT": "15.9 Miles",
+      "street": "302 Elm Street,",
+      "city_state": "Buda, TX 78610",
+      "page": 12
+    },
+    {
+      "title": "Old Farm Community Center Food Pantry",
+      "distance_from_UT": "16.7 Miles",
+      "street": "3500 Lohman Ford Road,",
+      "city_state": "Lago Vista, TX 78645",
+      "page": 13
+    },
+    {
+      "title": "Hays County Food Bank at Buda City Park",
+      "distance_from_UT": "16.9 Miles",
+      "street": "204 San Antonio Street,",
+      "city_state": "Buda, TX 78610",
+      "page": 13
+    },
+    {
+      "title": "McCormick - Mobile Food Pantry",
+      "distance_from_UT": "17.4 Miles",
+      "street": "5700 Dacy Lane,",
+      "city_state": "Buda, TX 78610",
+      "page": 13
+    },
+    {
+      "title": "Travis County Community Center at Jonestown",
+      "distance_from_UT": "17.8 Miles",
+      "street": "18649 FM 1431,",
+      "city_state": "Jonestown, TX 78645",
+      "page": 13
+    },
+    {
+      "title": "Seventh Day Adventist Round Rock",
+      "distance_from_UT": "17.9 Miles",
+      "street": "4 Applegate Circle,",
+      "city_state": "Round Rock, TX 78664",
+      "page": 13
+    },
+    {
+      "title": "Leander Church of Christ",
+      "distance_from_UT": "19.4 Miles",
+      "street": "300 Crystal Falls Pkwy,",
+      "city_state": "Leander, TX 78646",
+      "page": 13
+    },
+    {
+      "title": "Hill Country Community Ministries",
+      "distance_from_UT": "20.0 Miles",
+      "street": "1005 Lacy Drive,",
+      "city_state": "Leander, TX 78641",
+      "page": 13
+    },
+    {
+      "title": "ACC Elgin - Elgin, TX - Mobile Food Pantry",
+      "distance_from_UT": "20.0 Miles",
+      "street": "1501 US-290,",
+      "city_state": "Elgin, TX 78621",
+      "page": 13
+    },
+    {
+      "title": "Community of Hope Food Pantry (Friendship Bible Baptist Church)",
+      "distance_from_UT": "20.0 Miles",
+      "street": "111 Pearce Lane,",
+      "city_state": "Cedar Creek, TX 78612",
+      "page": 13
+    },
+    {
+      "title": "ACC Hays - Kyle - Mobile Food Pantry",
+      "distance_from_UT": "20.1 Miles",
+      "street": "1200 Kohlers Crossing,",
+      "city_state": "Kyle, TX 78640",
+      "page": 13
+    },
+    {
+      "title": "Cedar Creek, TX - Mobile Food Pantry",
+      "distance_from_UT": "20.4 Miles",
+      "street": "125 Voss Pkwy,",
+      "city_state": "Cedar Creek, TX 78612",
+      "page": 14
+    },
+    {
+      "title": "Spicewood Helping Hand Crisis",
+      "distance_from_UT": "20.6 Miles",
+      "street": "512 Pace Bend Rd North,",
+      "city_state": "Spicewood, TX 78669",
+      "page": 14
+    },
+    {
+      "title": "Hutto Resource Center",
+      "distance_from_UT": "20.8 Miles",
+      "street": "204 Live Oak Street,",
+      "city_state": "Hutto, TX 78634",
+      "page": 14
+    },
+    {
+      "title": "Dale, TX - Mobile Food Pantry",
+      "distance_from_UT": "21.3 Miles",
+      "street": "9000 FM 1854,",
+      "city_state": "Dale, TX 78616",
+      "page": 14
+    },
+    {
+      "title": "Sacred Heart Catholic Church SVDP",
+      "distance_from_UT": "21.5 Miles",
+      "street": "302 W. 11th St.,",
+      "city_state": "Elgin, TX 78621",
+      "page": 14
+    },
+    {
+      "title": "Community Cupboard",
+      "distance_from_UT": "21.9 Miles",
+      "street": "303 N. Avenue,",
+      "city_state": "Elgin, TX 78621",
+      "page": 14
+    },
+    {
+      "title": "Helping Hands Dripping Springs",
+      "distance_from_UT": "22.0 Miles",
+      "street": "28710 RR 12,",
+      "city_state": "Dripping Springs, TX 78620",
+      "page": 14
+    },
+    {
+      "title": "Elgin Seventh Day Adventist",
+      "distance_from_UT": "22.0 Miles",
+      "street": "225 Lexington Road,",
+      "city_state": "Elgin, TX 78621",
+      "page": 14
+    },
+    {
+      "title": "SVDP St. Martin de Porres",
+      "distance_from_UT": "22.0 Miles",
+      "street": "1012 Post Oak,",
+      "city_state": "Dripping Springs, TX 78620",
+      "page": 14
+    },
+    {
+      "title": "St. Anthony Marie de Claret",
+      "distance_from_UT": "22.3 Miles",
+      "street": "801 Burleson St,",
+      "city_state": "Kyle, TX 78640",
+      "page": 14
+    },
+    {
+      "title": "Hays County Food Bank at St. Anthony\u2019s Catholic Church",
+      "distance_from_UT": "22.3 Miles",
+      "street": "801 N. Burleson,",
+      "city_state": "Kyle, TX 78640",
+      "page": 15
+    },
+    {
+      "title": "The Caring Place",
+      "distance_from_UT": "23.1 Miles",
+      "street": "2000 Railroad St,",
+      "city_state": "Georgetown, TX 78627",
+      "page": 15
+    },
+    {
+      "title": "Stonehaven Resident Council",
+      "distance_from_UT": "23.3 Miles",
+      "street": "210 W 18th St.,",
+      "city_state": "Georgetown, TX 78626",
+      "page": 15
+    },
+    {
+      "title": "Joe Roland Community Center",
+      "distance_from_UT": "23.8 Miles",
+      "street": "112 St. Johns Rd.,",
+      "city_state": "Dale, TX 78616",
+      "page": 15
+    },
+    {
+      "title": "Operation Liberty Hill",
+      "distance_from_UT": "24.8 Miles",
+      "street": "1401 N. US-183,",
+      "city_state": "Leander, TX 78641",
+      "page": 15
+    },
+    {
+      "title": "Shepherd\u2019s Heart Food Pantry and Community Ministries- Taylor",
+      "distance_from_UT": "27.1 Miles",
+      "street": "121 E 2nd St,",
+      "city_state": "Taylor, TX 76574",
+      "page": 15
+    },
+    {
+      "title": "Agape Food Pantry of Taylor",
+      "distance_from_UT": "27.8 Miles",
+      "street": "1616 Old Granger Rd.,",
+      "city_state": "Taylor, TX 76574",
+      "page": 15
+    },
+    {
+      "title": "Primera Baptist Church",
+      "distance_from_UT": "28.1 Miles",
+      "street": "306 Paul C. Bell Street,",
+      "city_state": "Bastrop, TX 78602",
+      "page": 15
+    },
+    {
+      "title": "Bastrop County Food Pantry",
+      "distance_from_UT": "28.2 Miles",
+      "street": "806 Fayette Street,",
+      "city_state": "Bastrop, TX 78602",
+      "page": 15
+    },
+    {
+      "title": "Caldwell County Christian Ministries",
+      "distance_from_UT": "28.4 Miles",
+      "street": "901 Bois D Arc Ct,",
+      "city_state": "Lockhart, TX 78644",
+      "page": 15
+    },
+    {
+      "title": "Grace Baptist Church",
+      "distance_from_UT": "28.8 Miles",
+      "street": "115 Sorrell,",
+      "city_state": "Red Rock, TX 78662",
+      "page": 16
+    },
+    {
+      "title": "Hays County Food Bank at Cypress Creek Church",
+      "distance_from_UT": "30.1 Miles",
+      "street": "211 Stillwater Road,",
+      "city_state": "Wimberley, TX 78676",
+      "page": 16
+    },
+    {
+      "title": "San Marcos Housing Authority - Allen Woods Resident Assembly",
+      "distance_from_UT": "30.2 Miles",
+      "street": "1201 Thorpe Ln,",
+      "city_state": "San Marcos, TX 78666",
+      "page": 16
+    },
+    {
+      "title": "San Marcos Housing Authority - PODER",
+      "distance_from_UT": "30.2 Miles",
+      "street": "1201 Thorpe Lane,",
+      "city_state": "San Marcos, TX 78666",
+      "page": 16
+    },
+    {
+      "title": "Hays County Food Bank at St. John Catholic Church",
+      "distance_from_UT": "31.4 Miles",
+      "street": "220 Herndon Street,",
+      "city_state": "San Marcos, TX 78666",
+      "page": 16
+    },
+    {
+      "title": "Santa Rosa SVDP",
+      "distance_from_UT": "34.4 Miles",
+      "street": "6571 FM 970,",
+      "city_state": "Andice, TX 76527",
+      "page": 16
+    },
+    {
+      "title": "Ridgeway Baptist Church",
+      "distance_from_UT": "35.0 Miles",
+      "street": "153 Ridgeway Cemetery,",
+      "city_state": "Paige, TX 78659",
+      "page": 16
+    },
+    {
+      "title": "Rosanky Baptist Church",
+      "distance_from_UT": "36.0 Miles",
+      "street": "2160 FM 535,",
+      "city_state": "Rosanky, TX 78953",
+      "page": 16
+    },
+    {
+      "title": "Jarrell Community Food Pantry",
+      "distance_from_UT": "37.3 Miles",
+      "street": "404 1st Street,",
+      "city_state": "Jarrell, TX 76537",
+      "page": 16
+    },
+    {
+      "title": "Church of Christ Marble Falls",
+      "distance_from_UT": "37.5 Miles",
+      "street": "805 Avenue G,",
+      "city_state": "Marble Falls, TX 78654",
+      "page": 16
+    },
+    {
+      "title": "Helping Center of Marble Falls",
+      "distance_from_UT": "37.8 Miles",
+      "street": "1016 Broadway,",
+      "city_state": "Marble Falls, TX 78654",
+      "page": 17
+    },
+    {
+      "title": "Florence Community Food Pantry",
+      "distance_from_UT": "38.0 Miles",
+      "street": "106 College St,",
+      "city_state": "Florence, TX 76527",
+      "page": 17
+    },
+    {
+      "title": "First Baptist Church of Marble Falls",
+      "distance_from_UT": "38.4 Miles",
+      "street": "408 Ave R,",
+      "city_state": "Marble Falls, TX 78654",
+      "page": 17
+    },
+    {
+      "title": "Bartlett, TX - Mobile Food Pantry",
+      "distance_from_UT": "38.9 Miles",
+      "street": "325 Dalton St,",
+      "city_state": "Bartlett, TX 76511",
+      "page": 17
+    },
+    {
+      "title": "Smithville Food Pantry",
+      "distance_from_UT": "39.6 Miles",
+      "street": "301 Lee Street,",
+      "city_state": "Smithville, TX 78957",
+      "page": 17
+    },
+    {
+      "title": "Luling Community Food Pantry",
+      "distance_from_UT": "42.8 Miles",
+      "street": "402 S Mulberry,",
+      "city_state": "Luling, TX 78648",
+      "page": 17
+    },
+    {
+      "title": "Blanco Good Samaritan Center",
+      "distance_from_UT": "43.1 Miles",
+      "street": "607 Chandler St,",
+      "city_state": "Blanco, TX 78606",
+      "page": 17
+    },
+    {
+      "title": "Luling, TX - Mobile Food Pantry",
+      "distance_from_UT": "43.6 Miles",
+      "street": "1170 S Laurel Ave,",
+      "city_state": "Luling, TX 78648",
+      "page": 17
+    },
+    {
+      "title": "LACare",
+      "distance_from_UT": "43.7 Miles",
+      "street": "507 Buchanan,",
+      "city_state": "Burnet, TX 78611",
+      "page": 17
+    },
+    {
+      "title": "Lexington, TX - Mobile Food Pantry",
+      "distance_from_UT": "44.1 Miles",
+      "street": "9035 US-77,",
+      "city_state": "Lexington, TX 78947",
+      "page": 17
+    },
+    {
+      "title": "Heart and Hand Ministries",
+      "distance_from_UT": "47.3 Miles",
+      "street": "213 Mill Creek Dr,",
+      "city_state": "Salado, TX 76571",
+      "page": 18
+    },
+    {
+      "title": "Rockdale, TX - Mobile Food Pantry",
+      "distance_from_UT": "48.3 Miles",
+      "street": "655 W US Highway 79,",
+      "city_state": "Rockdale, TX 76567",
+      "page": 18
+    },
+    {
+      "title": "Giddings Food Pantry",
+      "distance_from_UT": "48.5 Miles",
+      "street": "190 N. Harris,",
+      "city_state": "Giddings, TX 78942",
+      "page": 18
+    },
+    {
+      "title": "Rockdale Christian Services",
+      "distance_from_UT": "50.2 Miles",
+      "street": "226 W. Cameron,",
+      "city_state": "Rockdale, TX 76567",
+      "page": 18
+    },
+    {
+      "title": "Sharing the Harvest",
+      "distance_from_UT": "50.4 Miles",
+      "street": "3435 FM 1431 W,",
+      "city_state": "Kingsland, TX 78639",
+      "page": 18
+    },
+    {
+      "title": "Armed Services YMCA of Killeen",
+      "distance_from_UT": "52.9 Miles",
+      "street": "110 Mountain Lion Road,",
+      "city_state": "Harker Heights, TX 76548",
+      "page": 18
+    },
+    {
+      "title": "Helping Hands Ministry of Belton",
+      "distance_from_UT": "53.8 Miles",
+      "street": "2210 Holland Rd.,",
+      "city_state": "Belton, TX 76513",
+      "page": 18
+    },
+    {
+      "title": "Rogers Community Alliance",
+      "distance_from_UT": "54.3 Miles",
+      "street": "2 W Mesquite Ave,",
+      "city_state": "Rogers, TX 76569",
+      "page": 18
+    },
+    {
+      "title": "Nolanville Food Pantry",
+      "distance_from_UT": "54.8 Miles",
+      "street": "300 W. Avenue I ,",
+      "city_state": "Nolanville, TX 76559",
+      "page": 18
+    },
+    {
+      "title": "Killeen Empowerment Center",
+      "distance_from_UT": "55.8 Miles",
+      "street": "3629 E. Veterans Memorial Blvd.,",
+      "city_state": "Killeen, TX 76543",
+      "page": 18
+    },
+    {
+      "title": "Hamilton-Manjang Mission House",
+      "distance_from_UT": "55.8 Miles",
+      "street": "1004 Jefferies Ave,",
+      "city_state": "Killeen, TX 76541",
+      "page": 19
+    },
+    {
+      "title": "Southside Church of Christ",
+      "distance_from_UT": "55.9 Miles",
+      "street": "1505 Trimmer Rd,",
+      "city_state": "Killeen, TX 76541",
+      "page": 19
+    },
+    {
+      "title": "Taylors Valley Baptist Church",
+      "distance_from_UT": "56.1 Miles",
+      "street": "2470 West FM 93,",
+      "city_state": "Temple, TX 76501",
+      "page": 19
+    },
+    {
+      "title": "ALCOG",
+      "distance_from_UT": "56.1 Miles",
+      "street": "1210 Florence Rd,",
+      "city_state": "Killeen, TX 76541",
+      "page": 19
+    },
+    {
+      "title": "Flatonia Area Food Pantry",
+      "distance_from_UT": "56.3 Miles",
+      "street": "212 E Main Street,",
+      "city_state": "Flatonia, TX 78941",
+      "page": 19
+    },
+    {
+      "title": "Christ the King Catholic Church SVDP Food Pantry",
+      "distance_from_UT": "56.7 Miles",
+      "street": "210 E 24th Ave,",
+      "city_state": "Belton, TX 76513",
+      "page": 19
+    },
+    {
+      "title": "VA Clinic - Killeen, TX - Mobile Food Pantry",
+      "distance_from_UT": "56.7 Miles",
+      "street": "1001 E Veterans Memorial Blvd,",
+      "city_state": "Killeen, TX 76541",
+      "page": 19
+    },
+    {
+      "title": "Greater Christ Gospel",
+      "distance_from_UT": "56.8 Miles",
+      "street": "200 S. Gray Street,",
+      "city_state": "Killeen, TX 76541",
+      "page": 19
+    },
+    {
+      "title": "Destiny Food Pantry",
+      "distance_from_UT": "56.8 Miles",
+      "street": "101 NW S Young Dr,",
+      "city_state": "Killeen, TX 76543",
+      "page": 19
+    },
+    {
+      "title": "Josephs Ministry",
+      "distance_from_UT": "56.9 Miles",
+      "street": "4705 E. Rancier Ave,",
+      "city_state": "Killeen, TX 76543",
+      "page": 19
+    },
+    {
+      "title": "The Food Care Center",
+      "distance_from_UT": "56.9 Miles",
+      "street": "210 N 16th St,",
+      "city_state": "Killeen, TX 76541",
+      "page": 20
+    },
+    {
+      "title": "The Refuge Mobile Food Pantry",
+      "distance_from_UT": "57.2 Miles",
+      "street": "916 W. Hwy 190,",
+      "city_state": "Copperas Cove, TX 76522",
+      "page": 20
+    },
+    {
+      "title": "Copperas Cove, TX - Mobile Food Pantry",
+      "distance_from_UT": "57.8 Miles",
+      "street": "1001 Georgetown Rd,",
+      "city_state": "Copperas Cove, TX 76522",
+      "page": 20
+    },
+    {
+      "title": "Holy Family SVDP (My Brother\u2019s House)",
+      "distance_from_UT": "57.8 Miles",
+      "street": "1001 Georgetown Rd.,",
+      "city_state": "Copperas Cove, TX 76522",
+      "page": 20
+    },
+    {
+      "title": "Waldeck, TX - Mobile Food Pantry",
+      "distance_from_UT": "57.9 Miles",
+      "street": "6915 Waldeck Church Lane,",
+      "city_state": "Ledbetter, TX 78946",
+      "page": 20
+    },
+    {
+      "title": "Five Loaves and Two Fishes",
+      "distance_from_UT": "58.1 Miles",
+      "street": "304 East Avenue D,",
+      "city_state": "Copperas Cove, TX 76522",
+      "page": 20
+    },
+    {
+      "title": "Cove House",
+      "distance_from_UT": "58.4 Miles",
+      "street": "108 East Halstead Ave,",
+      "city_state": "Copperas Cove, TX 76522",
+      "page": 20
+    },
+    {
+      "title": "Temple College - Temple - Mobile Food Pantry",
+      "distance_from_UT": "58.4 Miles",
+      "street": "2600 S 1st St,",
+      "city_state": "Temple, TX 76504",
+      "page": 20
+    },
+    {
+      "title": "Baptist Benevolence Ministry",
+      "distance_from_UT": "58.5 Miles",
+      "street": "507 N 5th,",
+      "city_state": "Copperas Cove, TX 76522",
+      "page": 20
+    },
+    {
+      "title": "VA Clinic - Temple - Mobile Food Pantry",
+      "distance_from_UT": "58.7 Miles",
+      "street": "1901 Veterans Memorial Dr,",
+      "city_state": "Temple, TX 76504",
+      "page": 20
+    },
+    {
+      "title": "AMEN La Grange",
+      "distance_from_UT": "58.7 Miles",
+      "street": "851 S. Reynolds,",
+      "city_state": "La Grange, TX 78945",
+      "page": 21
+    },
+    {
+      "title": "Lampasas Mission",
+      "distance_from_UT": "59.4 Miles",
+      "street": "910 E. 4th Street,",
+      "city_state": "Lampasas, TX 78608",
+      "page": 21
+    },
+    {
+      "title": "Salvation Army Temple",
+      "distance_from_UT": "59.6 Miles",
+      "street": "419 West Avenue G.,",
+      "city_state": "Temple, TX 76504",
+      "page": 21
+    },
+    {
+      "title": "Churches Touching Lives for Christ",
+      "distance_from_UT": "59.6 Miles",
+      "street": "702 W. Ave. G,",
+      "city_state": "Temple, TX 76504",
+      "page": 21
+    },
+    {
+      "title": "Feed My Sheep",
+      "distance_from_UT": "59.7 Miles",
+      "street": "613 S. 3rd St.,",
+      "city_state": "Temple, TX 76504",
+      "page": 21
+    },
+    {
+      "title": "Cameron, TX - Mobile Food Pantry",
+      "distance_from_UT": "59.8 Miles",
+      "street": "301 Adams Ave,",
+      "city_state": "Cameron, TX 76520",
+      "page": 21
+    },
+    {
+      "title": "Temple Christian Outreach, Inc.",
+      "distance_from_UT": "59.9 Miles",
+      "street": "106 W. Ave D,",
+      "city_state": "Temple, TX 76501",
+      "page": 21
+    },
+    {
+      "title": "St. Mary\u2019s Catholic Church Food Pantry",
+      "distance_from_UT": "60.1 Miles",
+      "street": "701 N. Key Ave,",
+      "city_state": "Lampasas, TX 78608",
+      "page": 21
+    },
+    {
+      "title": "Love of Christ Food Pantry",
+      "distance_from_UT": "60.2 Miles",
+      "street": "2000 W Airport Road,",
+      "city_state": "Temple, TX 76504",
+      "page": 21
+    },
+    {
+      "title": "Central Texas Housing Consortium - The Kyle",
+      "distance_from_UT": "60.3 Miles",
+      "street": "111 N. Main St.,",
+      "city_state": "Temple, TX 76501",
+      "page": 21
+    },
+    {
+      "title": "Central Texas Housing Consortium - Golden Haven",
+      "distance_from_UT": "60.5 Miles",
+      "street": "505 N 2nd St.,",
+      "city_state": "Temple, TX 76501",
+      "page": 22
+    },
+    {
+      "title": "Llano Food Pantry",
+      "distance_from_UT": "64.3 Miles",
+      "street": "1110 Berry,",
+      "city_state": "Llano, TX 78643",
+      "page": 22
+    },
+    {
+      "title": "Schulenburg Area Food Pantry",
+      "distance_from_UT": "65.4 Miles",
+      "street": "304 East Avenue,",
+      "city_state": "Schulenburg, TX 78956",
+      "page": 22
+    },
+    {
+      "title": "Fredericksburg, TX - Mobile Food Pantry",
+      "distance_from_UT": "67.1 Miles",
+      "street": "1407 E Main St.,",
+      "city_state": "Fredericksburg, TX 78624",
+      "page": 22
+    },
+    {
+      "title": "Fredericksburg Food Pantry",
+      "distance_from_UT": "67.8 Miles",
+      "street": "701 Mustang St,",
+      "city_state": "Fredericksburg, TX 78624",
+      "page": 22
+    },
+    {
+      "title": "Fayetteville, TX - Mobile Food Pantry",
+      "distance_from_UT": "68.5 Miles",
+      "street": "209 East Bell Street,",
+      "city_state": "Fayetteville, TX 78940",
+      "page": 22
+    },
+    {
+      "title": "St. John the Baptist Catholic Church",
+      "distance_from_UT": "68.6 Miles",
+      "street": "205 E Bell St,",
+      "city_state": "Fayetteville, TX 78940",
+      "page": 22
+    },
+    {
+      "title": "Lometa Food Pantry",
+      "distance_from_UT": "74.8 Miles",
+      "street": "207 Main St,",
+      "city_state": "Lometa, TX 76853",
+      "page": 22
+    },
+    {
+      "title": "Lott, TX - Mobile Food Pantry",
+      "distance_from_UT": "75.8 Miles",
+      "street": "105 E Gassaway Ave,",
+      "city_state": "Lott, TX 76656",
+      "page": 22
+    },
+    {
+      "title": "Gatesville Care Center",
+      "distance_from_UT": "78.8 Miles",
+      "street": "105 N. 7th. St.,",
+      "city_state": "Gatesville, TX 76528",
+      "page": 22
+    },
+    {
+      "title": "Chilton Community Food Pantry",
+      "distance_from_UT": "79.0 Miles",
+      "street": "905 Durango Ave,",
+      "city_state": "Chilton, TX 76632",
+      "page": 23
+    },
+    {
+      "title": "Shepherd\u2019s Heart \u2013 Lorena",
+      "distance_from_UT": "81.4 Miles",
+      "street": "205 S Oak St,",
+      "city_state": "Lorena, TX 76655",
+      "page": 23
+    },
+    {
+      "title": "San Saba, TX - Mobile Food Pantry",
+      "distance_from_UT": "84.8 Miles",
+      "street": "1190 S. Thomas Stewart,",
+      "city_state": "San Saba, TX 76877",
+      "page": 23
+    },
+    {
+      "title": "Falls County Samaritan House",
+      "distance_from_UT": "85.8 Miles",
+      "street": "154 Live Oak,",
+      "city_state": "Marlin, TX 76661",
+      "page": 23
+    },
+    {
+      "title": "Gospel Lighthouse Church",
+      "distance_from_UT": "86.4 Miles",
+      "street": "1009 Live Oak St,",
+      "city_state": "Marlin, TX 76661",
+      "page": 23
+    },
+    {
+      "title": "Marlin, TX - Mobile Food Pantry",
+      "distance_from_UT": "86.6 Miles",
+      "street": "1400 Capps St,",
+      "city_state": "Marlin, TX 76661",
+      "page": 23
+    },
+    {
+      "title": "Shepherd\u2019s Heart \u2013 Robinson",
+      "distance_from_UT": "89.0 Miles",
+      "street": "106 W. Lyndale,",
+      "city_state": "Robinson, TX 76706",
+      "page": 23
+    },
+    {
+      "title": "Mt. Olive Missionary Baptist Church",
+      "distance_from_UT": "89.0 Miles",
+      "street": "9997 S. 3rd St,",
+      "city_state": "Waco, TX 76706",
+      "page": 23
+    },
+    {
+      "title": "VA Clinic - Waco - Mobile Food Pantry",
+      "distance_from_UT": "90.7 Miles",
+      "street": "4800 Memorial Dr,",
+      "city_state": "Waco, TX 76711",
+      "page": 23
+    },
+    {
+      "title": "Family of Faith",
+      "distance_from_UT": "91.3 Miles",
+      "street": "4112 Memorial Dr.,",
+      "city_state": "Waco, TX 76711",
+      "page": 23
+    },
+    {
+      "title": "Family of Faith Worship Center",
+      "distance_from_UT": "91.3 Miles",
+      "street": "4112 Memorial Drive,",
+      "city_state": "Waco, TX 76711",
+      "page": 24
+    },
+    {
+      "title": "Hands of Mercy \u2013 Waco",
+      "distance_from_UT": "92.1 Miles",
+      "street": "3301 Clay St,",
+      "city_state": "Waco, TX 76711",
+      "page": 24
+    },
+    {
+      "title": "Shepherd\u2019s Heart - Waco",
+      "distance_from_UT": "92.7 Miles",
+      "street": "205 South 26th Street ,",
+      "city_state": "Waco, TX 76710",
+      "page": 24
+    },
+    {
+      "title": "Emmanuel Baptist Church",
+      "distance_from_UT": "93.0 Miles",
+      "street": "1801 Gurley Avenue,",
+      "city_state": "Waco, TX 76706",
+      "page": 24
+    },
+    {
+      "title": "Goldthwaite, TX - Mobile Food Pantry",
+      "distance_from_UT": "93.2 Miles",
+      "street": "88 US Highway 183,",
+      "city_state": "Goldthwaite, TX 76844",
+      "page": 24
+    },
+    {
+      "title": "Caritas of Waco",
+      "distance_from_UT": "93.5 Miles",
+      "street": "300 S.15th St.,",
+      "city_state": "Waco, TX 76701",
+      "page": 24
+    },
+    {
+      "title": "Calvary Baptist Church",
+      "distance_from_UT": "93.6 Miles",
+      "street": "1001 N. 18th A,",
+      "city_state": "Waco, TX 76707",
+      "page": 24
+    },
+    {
+      "title": "Acts Storehouse",
+      "distance_from_UT": "93.6 Miles",
+      "street": "300 South 13th Street,",
+      "city_state": "Waco, TX 76701",
+      "page": 24
+    },
+    {
+      "title": "Ministerios Bethania Church",
+      "distance_from_UT": "93.9 Miles",
+      "street": "1108 Jefferson Avenue,",
+      "city_state": "Waco, TX 76701",
+      "page": 24
+    },
+    {
+      "title": "Goldthwaite Evangelism Center",
+      "distance_from_UT": "94.0 Miles",
+      "street": "910 4th St,",
+      "city_state": "Goldthwaite, TX 76844",
+      "page": 24
+    },
+    {
+      "title": "Cornerstone Fellowship",
+      "distance_from_UT": "94.7 Miles",
+      "street": "207 E. Frederick St.,",
+      "city_state": "Riesel, TX 76682",
+      "page": 25
+    },
+    {
+      "title": "Second Missionary Baptist Church",
+      "distance_from_UT": "95.5 Miles",
+      "street": "2001 Dallas Street,",
+      "city_state": "Waco, TX 76704",
+      "page": 25
+    },
+    {
+      "title": "Shepherd\u2019s Heart \u2013 Living Word",
+      "distance_from_UT": "95.7 Miles",
+      "street": "1005 Dunbar,",
+      "city_state": "Waco, TX 76704",
+      "page": 25
+    },
+    {
+      "title": "Kosse, TX - Mobile Food Pantry",
+      "distance_from_UT": "96.0 Miles",
+      "street": "200 West Adams,",
+      "city_state": "Kosse, TX 76653",
+      "page": 25
+    },
+    {
+      "title": "Carver Park Baptist Church",
+      "distance_from_UT": "96.0 Miles",
+      "street": "1020 E. Herring Ave,",
+      "city_state": "Waco, TX 76704",
+      "page": 25
+    },
+    {
+      "title": "Church of the Open Door \u2013 Food Basket",
+      "distance_from_UT": "96.5 Miles",
+      "street": "900 N. Loop 340,",
+      "city_state": "Waco, TX 76705",
+      "page": 25
+    },
+    {
+      "title": "Rayo de Luz Pantry",
+      "distance_from_UT": "97.0 Miles",
+      "street": "900 Maxfield Street,",
+      "city_state": "Bellmead, TX 76705",
+      "page": 25
+    },
+    {
+      "title": "Mart Church of Christ",
+      "distance_from_UT": "101.4 Miles",
+      "street": "509 E Limestone St,",
+      "city_state": "Mart, TX 76664",
+      "page": 25
+    },
+    {
+      "title": "Fishes and Loaves",
+      "distance_from_UT": "110.8 Miles",
+      "street": "1370 Hwy 14 N. ,",
+      "city_state": "Groesbeck, TX 76642",
+      "page": 25
+    },
+    {
+      "title": "Groesbeck, TX - Mobile Food Pantry",
+      "distance_from_UT": "112.1 Miles",
+      "street": "193 Lcr 412,",
+      "city_state": "Groesbeck, TX 76642",
+      "page": 25
+    },
+    {
+      "title": "Glad Tidings Food Pantry",
+      "distance_from_UT": "121.0 Miles",
+      "street": "829 Highway 171,",
+      "city_state": "Mexia, TX 76667",
+      "page": 26
+    },
+    {
+      "title": "Caritas of Mexia",
+      "distance_from_UT": "121.1 Miles",
+      "street": "111 North Paris,",
+      "city_state": "Mexia, TX 76667",
+      "page": 26
+    },
+    {
+      "title": "Mexia, TX - Mobile Food Pantry",
+      "distance_from_UT": "121.4 Miles",
+      "street": "901 N Dr M.L.K. Jr. Hwy,",
+      "city_state": "Mexia, TX 76667",
+      "page": 26
+    },
+    {
+      "title": "Lord\u2019s Community Storehouse",
+      "distance_from_UT": "125.9 Miles",
+      "street": "402 Main Street,",
+      "city_state": "Teague, TX 75860",
+      "page": 26
+    }
+  ]
