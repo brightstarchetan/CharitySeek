@@ -3,10 +3,10 @@ from psycopg2 import Error
 import csv
 
 db_config = {
-    'host': 'localhost',    # Adjust if necessary
-    'database': 'charity_seek',
-    'user': 'temp',
-    'password': 'temp',
+    'host': 'charityseek.c5ecmwi66ixs.us-east-2.rds.amazonaws.com',    # Adjust if necessary
+    'database': 'charityseek',
+    'user': 'postgres',
+    'password': 'charityseekpwd',
 }
 
 def csv_to_postgresql_nonprofits():
@@ -19,9 +19,10 @@ def csv_to_postgresql_nonprofits():
     csv_file_path = "APH.csv"  # Adjust the file path if needed
     try:
         # Establish a PostgreSQL connection using psycopg2
+        # Port by default is 5432
         connection = psycopg2.connect(
             host=db_config['host'],
-            database=db_config['database'],
+            # database=db_config['database'],
             user=db_config['user'],
             password=db_config['password']
         )
