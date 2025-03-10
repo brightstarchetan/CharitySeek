@@ -1,14 +1,39 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import nonprofits from "../data/nonprofitsData";
 
 function NonProfit() {
   // Define filterable attributes
+  const [nonprofits, setNonprofits] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
   const [selectedLocation, setSelectedLocation] = useState("All");
   const [selectedFocusArea, setSelectedFocusArea] = useState("All");
   const [selectedDonation, setSelectedDonation] = useState("All");
   const [selectedServices, setSelectedServices] = useState("All");
   const [selectedEvents, setSelectedEvents] = useState("All");
+
+
+  useEffect(() => {
+    fetch("http://localhost:5000/nonprofits")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to fetch data");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setNonprofits(data.nonprofits);
+        console.log(data.nonprofits)
+        setLoading(false);
+      })
+      .catch((err) => {
+        setError(err.message);
+        setLoading(false);
+      });
+  }, []);
+
 
   // Filter function
   const filteredNonprofits = nonprofits.filter(
@@ -19,6 +44,9 @@ function NonProfit() {
       (selectedServices === "All" || org.services.includes(selectedServices)) &&
       (selectedEvents === "All" || (org.events.length > 0 && selectedEvents === "Has Events"))
   );
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error}</p>;
 
   return (
     <div className="container my-4">
@@ -72,7 +100,7 @@ function NonProfit() {
         </div>
       </div>
 
-      {/* Nonprofit Cards */}
+      {/* Nonprofit Cards 
       <div className="row">
         {filteredNonprofits.map((org) => (
           <div className="col-md-4 mb-4" key={org.id}>
@@ -92,6 +120,26 @@ function NonProfit() {
                   <p><strong>Donation Support:</strong> {org.donation}</p>
                   <p><strong>Services Offered:</strong> {org.services.join(", ")}</p>
                   <p><strong>Upcoming Events:</strong> {org.events.length > 0 ? "Yes" : "No"}</p>
+                </div>
+              </div>
+            </Link>
+          </div>
+        ))}
+      </div>
+      */}
+      {/* Nonprofit Cards */}
+      <div className="row">
+        {filteredNonprofits.map((org) => (
+          <div className="col-md-4 mb-4" key={org.ein}>
+            <Link to={`/nonprofit/${org.slug}`} className="text-decoration-none">
+              <div className="card h-100 shadow-sm">
+                <div className="card-body">
+                  <h5 className="card-title text-primary">{org.name}</h5>
+                  <p><strong>Description:</strong> {org.description}</p>
+                  <p><strong>Location:</strong> {org.location}</p>
+                  <p><strong>Focus Area:</strong> {org.tags?.join(", ") || "N/A"}</p>
+                  <p><strong>Upcoming Events:</strong> {org.hasAdmin ? "Yes" : "No"}</p>
+                  <a href={org.profileUrl} target="_blank" rel="noopener noreferrer">View Profile</a>
                 </div>
               </div>
             </Link>

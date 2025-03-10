@@ -9,41 +9,47 @@ app = Flask(__name__)
 CORS(app)
 api = Api(app)
 
-EVERY_ORG_API_URL = "https://partners.every.org/v0.2/search/pets"
-EVERY_ORG_API_KEY='pk_live_872ce5faee7e7480cbae19428ede3856'
+EVERY_ORG_API_URL = "https://partners.every.org/v0.2/browse/health"
+EVERY_ORG_API_KEY = 'pk_live_872ce5faee7e7480cbae19428ede3856'
 
 
 def fetch_every_org_nonprofits():
     """Fetch nonprofits related to pets from Every.org API."""
-    params = {"apiKey": EVERY_ORG_API_KEY}  # Add API key as query parameter
+    params = {"apiKey": EVERY_ORG_API_KEY,
+              "take": 100}  # Add API key as query parameter
     try:
-        response = requests.get(EVERY_ORG_API_URL, params=params)  # Pass parameters as a query string
+        # Pass parameters as a query string
+        response = requests.get(EVERY_ORG_API_URL, params=params)
         if response.status_code == 200:
             data = response.json()  # Get the JSON response
-            nonprofits = data.get("nonprofits", [])  # Extract the 'nonprofits' list
+            # Extract the 'nonprofits' list
+            nonprofits = data.get("nonprofits", [])
             return nonprofits
         else:
             return {"error": f"Failed to fetch data. Status code: {response.status_code}"}
     except requests.exceptions.RequestException as e:
         return {"error": str(e)}
-    
-@app.route('/')
+
+
+@app.route('/nonprofits')
 def home():
     nonprofits = fetch_every_org_nonprofits()
     return jsonify({"nonprofits": nonprofits})
+
 
 class NonprofitList(Resource):
     def get(self):
         nonprofits = Nonprofit.query.all()
         # Assuming each model has a serialize method to return JSON-friendly dict
         nonprofit_data = [n.serialize() for n in nonprofits]
-    
+
         every_org_data = fetch_every_org_nonprofits()
 
         return jsonify({
-            "nonprofits": nonprofit_data, 
+            "nonprofits": nonprofit_data,
             "every_org": every_org_data
         })
+
 
 api.add_resource(NonprofitList, '/api/nonprofits')
 
