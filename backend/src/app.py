@@ -172,6 +172,7 @@ class FoodBanks(db.Model):
         }
 
 
+
 class NonprofitList(Resource):
     def get(self):
         nonprofits = APHNonprofits.query.all()  # Fixed incorrect model reference
