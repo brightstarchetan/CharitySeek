@@ -20,6 +20,7 @@ app = Flask(__name__)
 # Configure database URI
 app.config['SQLALCHEMY_DATABASE_URI'] = "postgresql://postgres:charityseekpwd@charityseek.c5ecmwi66ixs.us-east-2.rds.amazonaws.com:5432/postgres"
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config['SERVER_NAME'] = 'https://main.d16mjo4y9tyj7s.amplifyapp.com/'
 
 CORS(app)
 api = Api(app)
@@ -294,8 +295,8 @@ if __name__ == '__main__':
     with app.app_context():
         db.create_all()  # Ensure tables are created
     
-    # api.add_resource(NonprofitList, '/api/nonprofits')
-    result = add_nonprofit_to_db()
-    print(result) # Checking if this is working or correct
+    # # api.add_resource(NonprofitList, '/api/nonprofits')
+    # result = add_nonprofit_to_db()
+    # print(result) # Checking if this is working or correct
 
     app.run(host='0.0.0.0', port=5000, debug=True)
