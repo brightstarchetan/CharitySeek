@@ -28,3 +28,7 @@ yarn-error.log*
 .amplify
 amplify_outputs*
 amplifyconfiguration*
+
+frontend/node_modules/
+node_modules/
+
