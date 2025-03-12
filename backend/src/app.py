@@ -2,8 +2,15 @@ from flask import Flask, jsonify
 from flask_cors import CORS
 from flask_restful import Resource, Api
 import requests
+import psycopg2
 from flask_sqlalchemy import SQLAlchemy
 
+db_config = {
+    'host': 'charityseek.c5ecmwi66ixs.us-east-2.rds.amazonaws.com',    # Adjust if necessary
+    'database': 'charityseek',
+    'user': 'postgres',
+    'password': 'charityseekpwd',
+}
 
 EVERY_ORG_API_URL = "https://partners.every.org/v0.2/browse/health"
 EVERY_ORG_API_KEY = 'pk_live_872ce5faee7e7480cbae19428ede3856'
@@ -21,7 +28,7 @@ db = SQLAlchemy(app)
 @app.route('/testing')
 def fetch_every_org_nonprofits():
     """Fetch nonprofits from Every.org API."""
-    params = {"apiKey": EVERY_ORG_API_KEY}
+    params = {"apiKey": EVERY_ORG_API_KEY, "take": 100}
     try:
         response = requests.get(EVERY_ORG_API_URL, params=params)
         if response.status_code == 200:
@@ -53,7 +60,7 @@ def add_nonprofit_to_db():
 
         if not existing_entry:
             new_nonprofit = Nonprofits(
-
+                id=added_count,
                 ein=nonprofit.get("ein"),
                 name=nonprofit.get("name"),
                 description=nonprofit.get("description"),
@@ -77,8 +84,8 @@ def add_nonprofit_to_db():
 
 class Nonprofits(db.Model):
     __tablename__ = "everynonprofit"
-
-    ein = db.Column(db.String(15), primary_key=True)
+    id = db.Column(db.Integer, primary_key=True)
+    ein = db.Column(db.String(15), nullable=True)
     name = db.Column(db.String(255), nullable=False)
     description = db.Column(db.Text, nullable=True)
     profile_url = db.Column(db.String(500), nullable=True)
@@ -105,10 +112,107 @@ class Nonprofits(db.Model):
     
 
 # Website URL, location, description, name, cause, Image URL
-@app.route('/nonprofits')
-def home():
-    nonprofits = fetch_every_org_nonprofits()
-    return jsonify({"nonprofits": nonprofits})
+@app.get('/api/nonprofits')
+def get_nonprofits():
+    connection = psycopg2.connect(
+        host=db_config['host'],
+        # database=db_config['database'],
+        user=db_config['user'],
+        password=db_config['password']
+    )
+        
+    cursor = connection.cursor()
+    cursor.execute('SELECT * FROM everynonprofit;')
+    nonprofits = cursor.fetchall()
+    cursor.close()
+    connection.close()
+
+    return jsonify ({"nonprofits:": nonprofits})
+
+@app.get('/api/nonprofits/<int:id>')
+def get_nonprofits_with_id(id):
+    connection = psycopg2.connect(
+        host=db_config['host'],
+        # database=db_config['database'],
+        user=db_config['user'],
+        password=db_config['password']
+    )
+        
+    cursor = connection.cursor()
+    cursor.execute('SELECT * FROM everynonprofit WHERE id = (%s);', (id,))
+    nonprofits = cursor.fetchall()
+    cursor.close()
+    connection.close()
+
+    return jsonify ({"nonprofits:": nonprofits})
+
+@app.get('/api/foodbank')
+def get_foodbank():
+    connection = psycopg2.connect(
+        host=db_config['host'],
+        # database=db_config['database'],
+        user=db_config['user'],
+        password=db_config['password']
+    )
+        
+    cursor = connection.cursor()
+    cursor.execute('SELECT * FROM foodbank;')
+    nonprofits = cursor.fetchall()
+    cursor.close()
+    connection.close()
+
+    return jsonify ({"foodbank:": nonprofits})
+
+@app.get('/api/foodbank/<int:id>')
+def get_foodbank_with_id(id):
+    connection = psycopg2.connect(
+        host=db_config['host'],
+        # database=db_config['database'],
+        user=db_config['user'],
+        password=db_config['password']
+    )
+        
+    cursor = connection.cursor()
+    cursor.execute('SELECT * FROM foodbank WHERE id = (%s);', (id,))
+    foodbank = cursor.fetchall()
+    cursor.close()
+    connection.close()
+
+    return jsonify ({"foodbank:": foodbank})
+
+@app.get('/api/volunteer')
+def get_volunteer():
+    connection = psycopg2.connect(
+        host=db_config['host'],
+        # database=db_config['database'],
+        user=db_config['user'],
+        password=db_config['password']
+    )
+        
+    cursor = connection.cursor()
+    cursor.execute('SELECT * FROM volunteer;')
+    volunteer = cursor.fetchall()
+    cursor.close()
+    connection.close()
+
+    return jsonify ({"volunteer:": volunteer})
+
+@app.get('/api/volunteer/<int:id>')
+def get_volunteer_with_id(id):
+    connection = psycopg2.connect(
+        host=db_config['host'],
+        # database=db_config['database'],
+        user=db_config['user'],
+        password=db_config['password']
+    )
+        
+    cursor = connection.cursor()
+    cursor.execute('SELECT * FROM volunteer WHERE id = (%s);', (id,))
+    volunteer = cursor.fetchall()
+    cursor.close()
+    connection.close()
+
+    return jsonify ({"volunteer:": volunteer})
 
 
 # Define Models

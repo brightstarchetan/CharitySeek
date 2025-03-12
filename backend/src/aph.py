@@ -9,6 +9,7 @@ db_config = {
     'password': 'charityseekpwd',
 }
 
+#gonna be unused for now, will try to integrate the data next phase
 def csv_to_postgresql_nonprofits():
     """
     Read data from a CSV file and insert each row into the 'nonprofits' PostgreSQL table.
@@ -30,12 +31,14 @@ def csv_to_postgresql_nonprofits():
 
         with open(csv_file_path, mode="r", encoding="utf-8") as csvfile:
             reader = csv.DictReader(csvfile)
+            id = 3000 # temp offset
             for row in reader:
                 cursor.execute("""
                     INSERT INTO nonprofits 
-                    (agency_name, alias, location_address, location_city, location_state, location_zip, website, main_phone, vendor_code, location_details)
-                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    (id, agency_name, alias, location_address, location_city, location_state, location_zip, website, main_phone, vendor_code, location_details)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 """, (
+                    id,
                     row.get("Agency Name"),
                     row.get("Alias"), #filterable 1: boolean hasAttribute
                     row.get("Location Address"), #5
@@ -47,6 +50,7 @@ def csv_to_postgresql_nonprofits():
                     row.get("Vendor Code"),
                     row.get("Location 1")
                 ))
+                id += 1
         connection.commit()
         cursor.close()
         connection.close()

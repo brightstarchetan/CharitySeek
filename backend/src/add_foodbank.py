@@ -55,6 +55,6 @@ def json_to_postgres_foodbank():
         return {"error": str(e)}
 
 if __name__ == "__main__":
-    result = json_to_postgres_volunteer()
+    result = json_to_postgres_foodbank()
     print(result)
 
