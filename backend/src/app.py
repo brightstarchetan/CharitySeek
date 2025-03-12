@@ -12,15 +12,19 @@ db_config = {
     'password': 'charityseekpwd',
 }
 
+
+
+
 EVERY_ORG_API_URL = "https://partners.every.org/v0.2/browse/health"
 EVERY_ORG_API_KEY = 'pk_live_872ce5faee7e7480cbae19428ede3856'
 
 app = Flask(__name__)
+CORS(app, resources={r"*": {"origins": ["https://main.d16mjo4y9tyj7s.amplifyapp.com", "*"]}})
 
 # Configure database URI
 app.config['SQLALCHEMY_DATABASE_URI'] = "postgresql://postgres:charityseekpwd@charityseek.c5ecmwi66ixs.us-east-2.rds.amazonaws.com:5432/postgres"
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-app.config['SERVER_NAME'] = 'https://main.d16mjo4y9tyj7s.amplifyapp.com/'
+# app.config['SERVER_NAME'] = 'https://main.d16mjo4y9tyj7s.amplifyapp.com/'
 
 CORS(app)
 api = Api(app)
@@ -299,4 +303,4 @@ if __name__ == '__main__':
     # result = add_nonprofit_to_db()
     # print(result) # Checking if this is working or correct
 
-    app.run(port=5000, debug=True)
+    app.run(host='0.0.0.0', port=5000, debug=True)
