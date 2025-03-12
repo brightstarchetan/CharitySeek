@@ -1,0 +1,7 @@
+Flask
+gunicorn
+Flask-Cors
+Flask-Restful
+selenium
+requests
+Flask-SQLAlchemy
