@@ -299,4 +299,4 @@ if __name__ == '__main__':
     # result = add_nonprofit_to_db()
     # print(result) # Checking if this is working or correct
 
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(port=5000, debug=True)
