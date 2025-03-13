@@ -1,30 +1,25 @@
-stages:
-  - build
-  - test
-
-build:
-  stage: build
-  image: node:latest
-  script:
-    - cd frontend
-    - npm install
-    - npm run build
-
 postman_tests:
   stage: test
-  image: python:3.10-alpine
+  image:
+    name: python:3.10-alpine
+    entrypoint: [""]
   script:
-    # Install Node.js and npm in the container
-    - apk add --no-cache nodejs npm
-    # Install backend dependencies from requirements.txt
+    # Install Node.js, npm, and curl in the container.
+    - apk add --no-cache nodejs npm curl
+    # Install Python backend dependencies.
     - pip install -r backend/requirements.txt
-    # Change to the backend source folder and start the backend server in the background
+    # Change directory to the backend source folder.
     - cd backend/src
-    - nohup python app.py &
-    - sleep 10
-    # Go back to the repository root to access the collection file
+    # Start the backend server in the background, redirect output to server.log.
+    - nohup python app.py > server.log 2>&1 &
+    # Wait a bit longer to ensure the backend has time to start.
+    - echo "Waiting for the backend server to start..."
+    - sleep 20
+    # (Optional) Check if the backend server is up.
+    - curl -v http://127.0.0.1:5000/testing || (echo "Backend server is not reachable" && exit 1)
+    # Return to the repository root.
     - cd ../../
-    # Install Newman globally
+    # Install Newman globally.
     - npm install -g newman
-    # Run the Postman collection using Newman
+    # Run the Postman collection using Newman.
     - newman run postman/Project-2-IDB1_API_Tests.postman_collection.json
