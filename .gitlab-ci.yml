@@ -12,8 +12,19 @@ build:
 
 postman_tests:
   stage: test
-  image:
-    name: postman/newman:alpine
-    entrypoint: [""]
+  image: python:3.10-alpine
   script:
+    # Install Node.js and npm in the container
+    - apk add --no-cache nodejs npm
+    # Install backend dependencies from requirements.txt
+    - pip install -r backend/requirements.txt
+    # Change to the backend source folder and start the backend server in the background
+    - cd backend/src
+    - nohup python app.py &
+    - sleep 10
+    # Go back to the repository root to access the collection file
+    - cd ../../
+    # Install Newman globally
+    - npm install -g newman
+    # Run the Postman collection using Newman
     - newman run postman/Project-2-IDB1_API_Tests.postman_collection.json
