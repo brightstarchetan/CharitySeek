@@ -1,26 +1,40 @@
+stages:
+  - build
+  - test
+
+build:
+  stage: build
+  image: node:latest
+  script:
+    - cd frontend
+    - npm install
+    - npm run build
+
 postman_tests:
   stage: test
   image:
     name: python:3.10
     entrypoint: [""]
   script:
-    # Update package lists and install Node.js, npm, and curl.
+    # Install Node.js, npm, and curl using apt-get.
     - apt-get update && apt-get install -y nodejs npm curl
     # Install backend dependencies.
     - pip install -r backend/requirements.txt
-    # Change directory to backend/src.
+    # Install psycopg2-binary so that 'import psycopg2' succeeds.
+    - pip install psycopg2-binary
+    # Change directory to the backend source folder.
     - cd backend/src
-    # Start the backend server in the background and log output.
+    # Start the Flask backend server in the background and log output.
     - nohup python app.py > server.log 2>&1 &
     - echo "Waiting for the backend server to start..."
     - sleep 30
-    # Output the server log for debugging.
+    # Output the server log for debugging purposes.
     - cat server.log || true
-    # Check if the server is reachable.
+    # Check if the backend is reachable.
     - curl -v http://127.0.0.1:5000/testing || (echo "Backend server is not reachable" && exit 1)
-    # Go back to the repository root.
+    # Return to the repository root.
     - cd ../../
     # Install Newman globally.
     - npm install -g newman
-    # Run the Postman collection using Newman.
+    # Run the Postman collection.
     - newman run postman/Project-2-IDB1_API_Tests.postman_collection.json
