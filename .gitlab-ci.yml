@@ -1,5 +1,6 @@
 stages:
   - build
+  - test
 
 build:
   stage: build
@@ -7,3 +8,11 @@ build:
   script:
     - npm install
     - npm run build
+
+postman_tests:
+  stage: test
+  image:
+    name: postman/newman:alpine
+    entrypoint: [""]
+  script:
+    - newman run postman/Project-2-IDB1_API_Tests.postman_collection.json
