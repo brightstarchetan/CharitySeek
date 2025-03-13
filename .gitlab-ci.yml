@@ -1,23 +1,24 @@
 postman_tests:
   stage: test
   image:
-    name: python:3.10-alpine
+    name: python:3.10
     entrypoint: [""]
   script:
-    # Install Node.js, npm, and curl in the container.
-    - apk add --no-cache nodejs npm curl
-    # Install Python backend dependencies.
+    # Update package lists and install Node.js, npm, and curl.
+    - apt-get update && apt-get install -y nodejs npm curl
+    # Install backend dependencies.
     - pip install -r backend/requirements.txt
-    # Change directory to the backend source folder.
+    # Change directory to backend/src.
     - cd backend/src
-    # Start the backend server in the background, redirect output to server.log.
+    # Start the backend server in the background and log output.
     - nohup python app.py > server.log 2>&1 &
-    # Wait a bit longer to ensure the backend has time to start.
     - echo "Waiting for the backend server to start..."
-    - sleep 20
-    # (Optional) Check if the backend server is up.
+    - sleep 30
+    # Output the server log for debugging.
+    - cat server.log || true
+    # Check if the server is reachable.
     - curl -v http://127.0.0.1:5000/testing || (echo "Backend server is not reachable" && exit 1)
-    # Return to the repository root.
+    # Go back to the repository root.
     - cd ../../
     # Install Newman globally.
     - npm install -g newman
