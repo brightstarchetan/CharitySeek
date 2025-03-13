@@ -6,6 +6,7 @@ build:
   stage: build
   image: node:latest
   script:
+    - cd frontend
     - npm install
     - npm run build
 
