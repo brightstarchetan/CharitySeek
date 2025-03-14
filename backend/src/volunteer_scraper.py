@@ -1,85 +1,98 @@
+import json
+import time
+import re
+
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-import json
-import time
 
-def scrape_list_page_with_selenium(driver, page_url):
+def scrape_images_for_events(driver, page_url):
+    """
+    Scrapes only the image information from the listing page.
+    Returns a list of dicts with 'link' and 'image' keys.
+    """
     driver.get(page_url)
     
-    # Increase wait time to 30 seconds for slower-loading pages
     wait = WebDriverWait(driver, 30)
-    try:
-        wait.until(
-            EC.presence_of_element_located((By.CSS_SELECTOR, "div#event-list.list-view div.items"))
-        )
-    except Exception as e:
-        # Take a screenshot for debugging
-        driver.save_screenshot("error_screenshot.png")
-        print("Error encountered:", e)
-        raise e
-
-    # Continue with scraping as before...
+    wait.until(EC.presence_of_element_located(
+        (By.CSS_SELECTOR, "div#event-list.list-view div.items"))
+    )
+    
+    # Locate all anchor elements in the list
     link_elems = driver.find_elements(By.CSS_SELECTOR, "div#event-list.list-view div.items a.item-link.event-list-mobile")
     
     events_on_page = []
     for link in link_elems:
         detail_url = link.get_attribute("href")
-        title = link.get_attribute("title")
+
+        # Attempt to get the background image style
+        # (Adjust the CSS selector if your structure is different)
         try:
-            date_text = link.find_element(By.CSS_SELECTOR, ".dates .datedk").text.strip()
+            image_style = link.find_element(By.CSS_SELECTOR, ".thumbnail-img").get_attribute("style")
+            # Parse out the actual URL from the style string, e.g. 'background-image: url(...)'
+            match = re.search(r'url\(([^)]+)\)', image_style)
+            if match:
+                image_url = match.group(1).strip('"').strip("'")
+            else:
+                image_url = None
         except:
-            date_text = ""
-        try:
-            hours_text = link.find_element(By.CSS_SELECTOR, ".dates .date").text.strip()
-        except:
-            hours_text = ""
+            image_url = None
         
         events_on_page.append({
             "link": detail_url,
-            "title": title,
-            "date": date_text,
-            "hours": hours_text
+            "image": image_url
         })
     
     return events_on_page
 
-
 def main():
-    base_url = "https://www.givepulse.com/city/austin"
+    # Load existing JSON data
+    with open("volunteer_opportunities_with_details_processed.json", "r", encoding="utf-8") as f:
+        existing_data = json.load(f)
     
-    # Set up headless Chrome
+    # Create a quick lookup from link -> current record
+    # so we can merge new "image" data by matching on link
+    existing_data_by_link = { item["link"]: item for item in existing_data }
+    
+    base_url = "https://www.givepulse.com/city/austin"
+    total_pages = 10  # or however many pages you need to re-scrape
+
     options = Options()
-    #options.add_argument("--headless")
+    # options.add_argument("--headless")  # if you want to run headless
     driver = webdriver.Chrome(options=options)
     
-    all_events = []
-    total_pages = 10  # for example, if you know there are 5 pages
-
     try:
         for page in range(1, total_pages + 1):
-            # For page 1, use the base URL; for others, append the query parameter.
+            # For page 1, we use the base URL; for others, append ?Event_page=page
             if page == 1:
                 url = base_url
             else:
                 url = f"{base_url}?Event_page={page}"
             
-            events_this_page = scrape_list_page_with_selenium(driver, url)
-            all_events.extend(events_this_page)
+            new_images = scrape_images_for_events(driver, url)
             
-            # Optionally, add a delay between requests if needed
-            time.sleep(2)
+            # Merge newly found "image" URL with our existing_data
+            for record in new_images:
+                link = record["link"]
+                image_url = record["image"]
+                
+                if link in existing_data_by_link and image_url is not None:
+                    existing_data_by_link[link]["image"] = image_url
             
+            time.sleep(2)  # optional delay
     finally:
         driver.quit()
-    
-    with open("volunteer_opportunities.json", "w", encoding="utf-8") as f:
-        json.dump(all_events, f, indent=2, ensure_ascii=False)
-    
-    print(f"Scraped {len(all_events)} opportunities and saved to volunteer_opportunities.json")
 
+    # Convert dictionary back to a list
+    updated_data = list(existing_data_by_link.values())
+
+    # Write the updated JSON with new "image" fields
+    with open("volunteer_opportunities_with_details_processed.json", "w", encoding="utf-8") as f:
+        json.dump(updated_data, f, indent=2, ensure_ascii=False)
+    
+    print("Done. Updated volunteer_opportunities_with_details_processed.json with any new 'image' URLs.")
 
 if __name__ == "__main__":
     main()
