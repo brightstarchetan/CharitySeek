@@ -19,8 +19,13 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "test": "react-scripts test",
+    "test": "mocha --require ./test/setup.js --require @babel/register \"src/**/*.test.js\"",
     "eject": "react-scripts eject"
+  },
+  "jest": {
+    "moduleNameMapper": {
+      "^react-router-dom$": "<rootDir>/node_modules/react-router-dom"
+    }
   },
   "browserslist": {
     "production": [
@@ -37,10 +42,18 @@
   "devDependencies": {
     "@aws-amplify/backend": "^1.14.1",
     "@aws-amplify/backend-cli": "^1.4.10",
+    "@babel/core": "^7.26.10",
+    "@babel/preset-env": "^7.26.9",
+    "@babel/preset-react": "^7.26.3",
+    "@babel/register": "^7.25.9",
     "aws-cdk": "^2.1000.2",
     "aws-cdk-lib": "^2.179.0",
+    "chai": "^4.3.7",
     "constructs": "^10.4.2",
     "esbuild": "^0.25.0",
+    "ignore-styles": "^5.0.1",
+    "jsdom": "^21.1.0",
+    "mocha": "^11.1.0",
     "tsx": "^4.19.3",
     "typescript": "^4.9.5"
   }
