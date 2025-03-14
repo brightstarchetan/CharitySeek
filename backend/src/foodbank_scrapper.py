@@ -35,6 +35,15 @@ try:
             except:
                 title = ""
 
+            #extract link
+            try:
+                link = item.find_element(
+                    By.CSS_SELECTOR, 
+                    "h2.sidebar-item__title a.sidebar-item__title-link"
+                ).get_attribute("href")
+            except:
+                link = ""
+
             try:
                 distance = item.find_element(By.CSS_SELECTOR, "div.sidebar-item__distance").text.strip()
             except:
@@ -52,6 +61,7 @@ try:
 
             record = {
                 "title": title,
+                "link": link,
                 "distance": distance,
                 "street": street,
                 "city_state": city_state,
@@ -87,7 +97,7 @@ try:
     print(f"Scraped {len(all_data)} items total, across {page_count} pages.")
 
     # Write all data to JSON
-    with open("ctfb_sidebar_items.json", "w", encoding="utf-8") as f:
+    with open("food_bank_unclean.json", "w", encoding="utf-8") as f:
         json.dump(all_data, f, indent=2)
 
 finally:

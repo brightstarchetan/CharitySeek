@@ -20,7 +20,7 @@ def split_city_state(city_state):
     return city, state, zip_code
 
 # Load the original JSON file.
-with open("food_banks.json", "r") as f:
+with open("food_bank_unclean.json", "r") as f:
     data = json.load(f)
 
 cleaned_data = []
