@@ -94,7 +94,6 @@ def parse_age_limit(age_str):
         return {"age_category": "All Ages", "min_age": None}
     if "family friendly" in age_str_lower:
         return {"age_category": "Family Friendly", "min_age": None}
-    # Try to extract a number like "16 and up" or "18 and up"
     match = re.search(r"(\d+)", age_str)
     if match:
         return {"age_category": "Restricted", "min_age": int(match.group(1))}
@@ -111,7 +110,6 @@ def compute_duration(hours_info):
     start_total = hours_info["start_hour"] * 60 + hours_info["start_minute"]
     end_total = hours_info["end_hour"] * 60 + hours_info["end_minute"]
     duration = end_total - start_total
-    # If duration is negative, the event might span midnight (not expected here)
     return duration if duration >= 0 else None
 
 def parse_title(title_str):
@@ -133,7 +131,8 @@ def process_record(record):
     """
     Processes a single record from the raw JSON.
     Adds parsed date details, parsed hours details, cleaned positions,
-    parsed age limit, computed duration, and splits the title into event name and location.
+    parsed age limit, computed duration, splits the title into event name and location,
+    and processes the optional image field.
     Leaves other fields unchanged.
     """
     new_record = record.copy()
@@ -158,6 +157,14 @@ def process_record(record):
     # Process title into event name and location
     new_record["title_parsed"] = parse_title(record.get("title", ""))
     
+    # Process optional image field:
+    if "image" in record and record["image"]:
+        new_record["has_image"] = True
+        new_record["image_link"] = record["image"]
+    else:
+        new_record["has_image"] = False
+        new_record["image_link"] = None
+
     return new_record
 
 def clean_json(raw_filename, processed_filename):
