@@ -28,11 +28,11 @@ Responsibilities: Assign and manage project issues, coordinate with team, lead m
 
 | Team Member   | EID | Gitlab ID | Estimated Time | Actual Time |
 |---------------|-----|-----------|----------------|-------------|
-| Chetan Vallepalli | cv23985 | @chetan.vallepalli | 20 hours | 20 hours |
-| Md Rahman | mr62768 | @rahmanmd | 20 hours | 20 hours |
-| Hanyu Wei | hw9546 | @Hanyu-W | 20 hours | 20 hours |
-| Shaan Kumar| sk55838 | @shaan.kumar | 20 hours| 20 hours |
-| Satvik Mahendra | sm75847 | @satvik.mahendra | 20 hours | 20 hours |
+| Chetan Vallepalli | cv23985 | @chetan.vallepalli | 14 hours | 20 hours |
+| Md Rahman | mr62768 | @rahmanmd | 12 hours | 20 hours |
+| Hanyu Wei | hw9546 | @Hanyu-W | 16 hours | 20 hours |
+| Shaan Kumar| sk55838 | @shaan.kumar | 12 hours| 20 hours |
+| Satvik Mahendra | sm75847 | @satvik.mahendra | 12 hours | 20 hours |
 
 ## Phase 1
 
