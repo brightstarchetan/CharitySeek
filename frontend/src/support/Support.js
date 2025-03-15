@@ -16,7 +16,7 @@ function FoodBank() {
   const itemsPerPage = 10;
 
   useEffect(() => {
-    fetch("http://api.charityseek.me/api/foodbank")
+    fetch("https://api.charityseek.me/api/foodbank")
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to fetch data");
