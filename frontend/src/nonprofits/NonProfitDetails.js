@@ -90,7 +90,7 @@ function NonProfitDetails() {
 
     return (
         <div className="container my-4" style={{ paddingTop: "70px" }}>
-            <Link to="/nonprofits" className="btn btn-secondary mb-3">
+            <Link to="/nonprofit" className="btn btn-secondary mb-3">
                 &larr; Back to Nonprofits
             </Link>
 
