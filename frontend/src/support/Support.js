@@ -1,71 +1,122 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import supportPrograms from "../data/supportProgramsData";
 
-function SupportProgram() {
-  // Define filterable attributes
-  const [selectedDelivery, setSelectedDelivery] = useState("All");
-  const [selectedIntensity, setSelectedIntensity] = useState("All");
-  const [selectedType, setSelectedType] = useState("All");
-  const [selectedEligibility, setSelectedEligibility] = useState("All");
-  const [selectedLanguage, setSelectedLanguage] = useState("All");
+function FoodBank() {
+  const [foodBanks, setFoodBanks] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  // Filter function
-  const filteredPrograms = supportPrograms.filter(
-    (program) =>
-      (selectedDelivery === "All" || program.deliveryMethod === selectedDelivery) &&
-      (selectedIntensity === "All" || program.intensityLevel === selectedIntensity) &&
-      (selectedType === "All" || program.type === selectedType) &&
-      (selectedEligibility === "All" || program.eligibility === selectedEligibility) &&
-      (selectedLanguage === "All" || program.languageSupport.includes(selectedLanguage))
-  );
+  const [selectedDistance, setSelectedDistance] = useState("All");
+  const [selectedCity, setSelectedCity] = useState("All");
+  const [selectedAmenity, setSelectedAmenity] = useState("All");
+  const [selectedState, setSelectedState] = useState("All");
+  const [selectedZip, setSelectedZip] = useState("All");
+
+  useEffect(() => {
+    fetch("http://api.charityseek.me/api/foodbank")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to fetch data");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        console.log("API Data:", data);  // Debugging
+        setFoodBanks(data['foodbank:'] || []); // Corrected data extraction
+        setLoading(false);
+      })
+      .catch((err) => {
+        setError(err.message); 
+        setLoading(false);
+      });
+  }, []);
+
+  const filteredFoodBanks = Array.isArray(foodBanks)
+    ? foodBanks.filter(
+        (bank) =>
+          (selectedDistance === "All" || parseFloat(bank[3]) <= parseFloat(selectedDistance)) && 
+          (selectedCity === "All" || bank[6] === selectedCity) &&
+          (selectedAmenity === "All" || bank[10] === selectedAmenity) &&  // Corrected Index for Amenities
+          (selectedState === "All" || bank[7] === selectedState) &&
+          (selectedZip === "All" || bank[8].toString() === selectedZip)
+      )
+    : [];
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error}</p>;
 
   return (
     <div className="container my-4">
-      <h1 className="text-center mb-4">Support Programs</h1>
+      <h1 className="text-center mb-4">Food Banks</h1>
 
       {/* Filtering Section */}
       <div className="row mb-4">
-        <div className="col-md-3">
-          <label className="form-label">Filter by Delivery Method:</label>
-          <select className="form-select" value={selectedDelivery} onChange={(e) => setSelectedDelivery(e.target.value)}>
+        <div className="col-md-2">
+          <label className="form-label">Filter by Distance (Miles):</label>
+          <select className="form-select" value={selectedDistance} onChange={(e) => setSelectedDistance(e.target.value)}>
             <option value="All">All</option>
-            <option value="In-Person">In-Person</option>
-            <option value="Online">Online</option>
+            <option value="1">1 Mile</option>
+            <option value="5">5 Miles</option>
+            <option value="10">10 Miles</option>
+            <option value="20">20 Miles</option>
           </select>
         </div>
 
-        <div className="col-md-3">
-          <label className="form-label">Filter by Intensity:</label>
-          <select className="form-select" value={selectedIntensity} onChange={(e) => setSelectedIntensity(e.target.value)}>
+        <div className="col-md-2">
+          <label className="form-label">Filter by City:</label>
+          <select className="form-select" value={selectedCity} onChange={(e) => setSelectedCity(e.target.value)}>
             <option value="All">All</option>
-            <option value="Low">Low</option>
-            <option value="Medium">Medium</option>
-            <option value="High">High</option>
+            <option value="Austin">Austin</option>
+            <option value="Round Rock">Round Rock</option>
+            <option value="Pflugerville">Pflugerville</option>
+            <option value="Del Valle">Del Valle</option>
+          </select>
+        </div>
+
+        <div className="col-md-2">
+          <label className="form-label">Filter by Amenity:</label>
+          <select className="form-select" value={selectedAmenity} onChange={(e) => setSelectedAmenity(e.target.value)}>
+            <option value="All">All</option>
+            <option value="Groceries">Groceries</option>
+            <option value="Hot Meal">Hot Meal</option>
+          </select>
+        </div>
+
+        <div className="col-md-2">
+          <label className="form-label">Filter by State:</label>
+          <select className="form-select" value={selectedState} onChange={(e) => setSelectedState(e.target.value)}>
+            <option value="All">All</option>
+            <option value="TX">TX</option>
+            <option value="OK">OK</option>
+            <option value="NM">NM</option>
+          </select>
+        </div>
+
+        <div className="col-md-2">
+          <label className="form-label">Filter by Zip:</label>
+          <select className="form-select" value={selectedZip} onChange={(e) => setSelectedZip(e.target.value)}>
+            <option value="All">All</option>
+            <option value="78701">78701</option>
+            <option value="78702">78702</option>
+            <option value="78703">78703</option>
           </select>
         </div>
       </div>
 
-      {/* Support Program Cards */}
+      {/* Food Bank Cards */}
       <div className="row">
-        {filteredPrograms.map((program) => (
-          <div className="col-md-4 mb-4" key={program.id}>
-            <Link to={`/support/${program.id}`} className="text-decoration-none">
+        {filteredFoodBanks.map((bank) => (
+          <div className="col-md-4 mb-4" key={bank[0]}>
+            <Link to={`/foodbank/${bank[0].toString().replace(/\s+/g, "-").toLowerCase()}`} className="text-decoration-none">
               <div className="card h-100 shadow-sm">
-                <img
-                  src={program.image}
-                  alt={program.programName}
-                  className="card-img-top img-fluid"
-                  style={{ height: "200px", objectFit: "cover" }}
-                />
                 <div className="card-body">
-                  <h5 className="card-title text-primary">{program.programName}</h5>
-                  <p><strong>Description:</strong> {program.description}</p>
-                  <p><strong>Delivery Method:</strong> {program.deliveryMethod}</p>
-                  <p><strong>Intensity Level:</strong> {program.intensityLevel}</p>
-                  <p><strong>Type:</strong> {program.type}</p>
-                  <p><strong>Eligibility:</strong> {program.eligibility}</p>
-                  <p><strong>Languages Supported:</strong> {program.languageSupport.join(", ")}</p>
+                  <h5 className="card-title text-primary">{bank[1]}</h5>
+                  <p><strong>Distance from UT:</strong> {bank[3]}</p>
+                  <p><strong>Street:</strong> {bank[4]}</p>
+                  <p><strong>City:</strong> {bank[6]}</p>
+                  <p><strong>State:</strong> {bank[7]}</p>
+                  <p><strong>Zip:</strong> {bank[8]}</p>
+                  <p><strong>Amenities:</strong> {bank[10]}</p>
                 </div>
               </div>
             </Link>
@@ -74,9 +125,9 @@ function SupportProgram() {
       </div>
 
       {/* Static Text */}
-      <p className="text-center mt-4">3 instances</p>
+      <p className="text-center mt-4">Total Results: {filteredFoodBanks.length}</p>
     </div>
   );
 }
 
-export default SupportProgram;
+export default FoodBank;
