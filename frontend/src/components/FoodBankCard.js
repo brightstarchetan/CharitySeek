@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";  // <-- import Link here
 import "bootstrap/dist/css/bootstrap.min.css";
 import {
     FaMapMarkerAlt,
@@ -11,12 +12,13 @@ import {
 function SupportCard({ support }) {
     return (
         <div className="card shadow-sm mb-4">
-            {/* Conditionally render the image if image_link exists */}
-            {support.image_link && (
+            {/* Conditionally render the map if mapUrl exists */}
+            {support.mapUrl && (
                 <img
-                    src={support.image_link}
-                    alt={`${support.name} image`}
+                    src={support.mapUrl}
+                    alt={`Map of ${support.name}`}
                     className="card-img-top"
+                    style={{ height: "200px", objectFit: "cover" }}
                 />
             )}
             <div className="card-header bg-success text-white">
@@ -27,7 +29,7 @@ function SupportCard({ support }) {
             <div className="card-body" style={{ minHeight: "15rem" }}>
                 <p className="card-text">
                     <FaRuler className="me-2 text-primary" />
-                    <strong>Distance From UT:</strong> {support.distance} Miles 
+                    <strong>Distance From UT:</strong> {support.distance} Miles
                 </p>
                 <p className="card-text">
                     <FaCity className="me-2 text-info" />
@@ -46,10 +48,12 @@ function SupportCard({ support }) {
                     <strong>Type:</strong> {support.type}
                 </p>
             </div>
+
             <div className="card-footer text-center">
-                <a href="#" className="btn btn-success">
+                {/* Use Link from React Router to navigate internally */}
+                <Link to={`/foodbank/${support.id}`} className="btn btn-success">
                     More Details
-                </a>
+                </Link>
             </div>
         </div>
     );

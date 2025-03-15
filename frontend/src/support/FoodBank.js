@@ -72,12 +72,14 @@ function FoodBank() {
                     <div className="col-md-4 mb-4" key={bank[0]}>
                         <SupportCard
                             support={{
+                                id: bank[0],
                                 name: bank[1],
                                 distance: bank[3],
                                 city: bank[6],
                                 state: bank[7],
                                 zip: bank[8],
-                                type: bank[10]
+                                type: bank[10],
+                                mapUrl: bank[12] // Added map URL
                             }}
                         />
                     </div>
