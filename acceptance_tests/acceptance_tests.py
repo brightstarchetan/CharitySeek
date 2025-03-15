@@ -12,7 +12,7 @@ class AcceptanceTests(unittest.TestCase):
         cls.driver = webdriver.Chrome(options=options)
         cls.driver.implicitly_wait(10)
         # Update base_url to your running site (e.g., "http://localhost:3000")
-        cls.base_url = "http://localhost:3000"
+        cls.base_url = "https://charityseek.me"
 
     @classmethod
     def tearDownClass(cls):
@@ -38,7 +38,7 @@ class AcceptanceTests(unittest.TestCase):
         home_link.click()
         time.sleep(1)
         # Check for an element or URL that confirms home page; adjust as needed.
-        self.assertIn("localhost", self.driver.current_url, "Should be on the home page.")
+        self.assertIn("charityseek.me", self.driver.current_url, "Should be on the home page.")
 
     def test_4_nonprofits_link_navigation(self):
         self.driver.get(self.base_url)
@@ -58,14 +58,14 @@ class AcceptanceTests(unittest.TestCase):
         time.sleep(1)
         self.assertIn("/volunteer", self.driver.current_url, "URL should contain '/volunteer' after clicking Volunteer Opportunities.")
 
-    def test_6_support_link_navigation(self):
+    def test_6_foodbank_link_navigation(self):
         self.driver.get(self.base_url)
         menu_button = self.driver.find_element(By.CSS_SELECTOR, "button.btn.btn-dark")
         menu_button.click()
-        support_link = self.driver.find_element(By.LINK_TEXT, "Support Groups")
-        support_link.click()
+        foodbank_link = self.driver.find_element(By.LINK_TEXT, "Food Banks")
+        foodbank_link.click()
         time.sleep(1)
-        self.assertIn("/support", self.driver.current_url, "URL should contain '/support' after clicking Support Groups.")
+        self.assertIn("/foodbank", self.driver.current_url, "URL should contain '/foodbank' after clicking Food Banks Groups.")
 
     def test_7_about_link_navigation(self):
         self.driver.get(self.base_url)
