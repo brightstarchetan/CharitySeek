@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
+import VolunteerCard from "../components/VolunteerCard"; // Adjust the import path as needed
 
 function NonProfitDetails() {
     const { id } = useParams();
     const [nonprofit, setNonprofit] = useState(null);
+    const [relatedVolunteers, setRelatedVolunteers] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
@@ -29,7 +31,7 @@ function NonProfitDetails() {
                         nteeCode: item[9],
                         imageUrl: item[12],
                         website: item[14],
-                        cause: item[16],
+                        cause: item[item.length - 1],
                     };
                     setNonprofit(formattedNonprofit);
                 } else {
@@ -43,6 +45,44 @@ function NonProfitDetails() {
                 setLoading(false);
             });
     }, [id]);
+
+    useEffect(() => {
+        if (nonprofit && nonprofit.cause) {
+            fetch(
+                `https://api.charityseek.me/api/join-nonprofit/?cause=${nonprofit.cause}`
+            )
+                .then((response) => {
+                    if (!response.ok) {
+                        throw new Error(
+                            "Failed to fetch related volunteer opportunities"
+                        );
+                    }
+                    return response.json();
+                })
+                .then((data) => {
+                    const volunteersData = data["related_volunteer:"].map(
+                        (item) => ({
+                            id: item[0],
+                            url: item[1],
+                            name: item[2],
+                            date: item[3],
+                            positionsRemaining: item[5],
+                            cause: item[7],
+                            location: item[22],
+                            imageUrl: item[23],
+                        })
+                    );
+                    setRelatedVolunteers(volunteersData);
+                })
+                .catch((error) => {
+                    console.error(
+                        "Error fetching related volunteer opportunities:",
+                        error
+                    );
+                    setError(error.message);
+                });
+        }
+    }, [nonprofit]);
 
     if (loading) return <p>Loading...</p>;
     if (error) return <p>Error: {error}</p>;
@@ -105,6 +145,17 @@ function NonProfitDetails() {
                         </a>
                     </p>
                 </div>
+            </div>
+
+            <h2 className="text-center my-4">
+                Related Volunteer Opportunities
+            </h2>
+            <div className="row">
+                {relatedVolunteers.map((volunteer) => (
+                    <div className="col-md-4 mb-4" key={volunteer.id}>
+                        <VolunteerCard volunteer={volunteer} />
+                    </div>
+                ))}
             </div>
         </div>
     );
