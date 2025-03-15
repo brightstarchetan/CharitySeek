@@ -1,0 +1,72 @@
+[
+  {
+    "title": "Hyde Park Baptist Church",
+    "link": "https://www.centraltexasfoodbank.org/location/hyde-park-baptist-church",
+    "distance_from_ut": 0.5,
+    "street": "3810 Speedway,",
+    "page": 1,
+    "city": "Austin",
+    "state": "TX",
+    "zip": "78751",
+    "description": "3810 Speedway\nAustin, TX 78751 (512) 282-2111\n6500 Metropolis Drive\nAustin, TX 78744 Volunteers are essential to the mission\nof the Food Bank.",
+    "clean_distance": 0.5,
+    "amenities": "Groceries",
+    "image_link": "https://static-maps.yandex.ru/1.x/?ll=-97.73308183333334%2C30.301469916666665&size=400%2C300&z=12&l=map&lang=en_US&pt=-97.73308183333334%2C30.301469916666665%2Cpm2rdm"
+  },
+  {
+    "title": "Hope Food Pantry",
+    "link": "https://www.centraltexasfoodbank.org/location/hope-food-pantry",
+    "distance_from_ut": 0.7,
+    "street": "4001 Speedway,",
+    "page": 1,
+    "city": "Austin",
+    "state": "TX",
+    "zip": "78751",
+    "description": "4001 Speedway\nAustin, TX 78751 Also open the 1st Saturday of each month, from 9:00a.m. - 10:30a.m. (512) 282-2111\n6500 Metropolis Drive\nAustin, TX 78744 Volunteers are essential to the mission\nof the Food Bank.",
+    "clean_distance": 0.7,
+    "amenities": "Groceries",
+    "image_link": "https://static-maps.yandex.ru/1.x/?ll=-97.731315%2C30.303221&size=400%2C300&z=12&l=map&lang=en_US&pt=-97.731315%2C30.303221%2Cpm2rdm"
+  },
+  {
+    "title": "Micah 6 at UPC",
+    "link": "https://www.centraltexasfoodbank.org/location/micah-6-upc",
+    "distance_from_ut": 0.8,
+    "street": "2203 San Antonio,",
+    "page": 1,
+    "city": "Austin",
+    "state": "TX",
+    "zip": "78705",
+    "description": "2203 San Antonio\nAustin, TX 78705 (512) 282-2111\n6500 Metropolis Drive\nAustin, TX 78744 Volunteers are essential to the mission\nof the Food Bank.",
+    "clean_distance": 0.8,
+    "amenities": "Groceries",
+    "image_link": null
+  },
+  {
+    "title": "PARD - Alamo Rec Center",
+    "link": "https://www.centraltexasfoodbank.org/location/pard-alamo-rec-center",
+    "distance_from_ut": 1.1,
+    "street": "2100 Alamo Street,",
+    "page": 1,
+    "city": "Austin",
+    "state": "TX",
+    "zip": "78722",
+    "description": "2100 Alamo Street\nAustin, TX 78722 3rd Friday: 11:00 am-12:00 pm (CSFP ONLY) Healthy Option Program for the Elderly (HOPE) serves adults age 55 and older. At any HOPE distribution, clients will receive about 20 pounds of non-perishable food. Exact contents will vary month to month but usually include items such as canned protein, milk, pasta, beans, canned vegetables, and more. Anyone interested in participating but unable to attend a distribution can designate a proxy to pick-up on their behalf. Click here to view our webpage for more detailed information. For HOPE services, no ID or proof of income are required to receive HOPE. Those who qualify for other food assistance programs may qualify for HOPE. Bring bags or something to transport the groceries; most HOPE sites are unable to provide bags or boxes. Click here to view our webpage for more detailed information or call (855) 366-3401. (512) 282-2111\n6500 Metropolis Drive\nAustin, TX 78744 Volunteers are essential to the mission\nof the Food Bank.",
+    "clean_distance": 1.1,
+    "amenities": "Groceries",
+    "image_link": "https://static-maps.yandex.ru/1.x/?ll=-97.719833%2C30.282255&size=400%2C300&z=12&l=map&lang=en_US&pt=-97.719833%2C30.282255%2Cpm2rdm"
+  },
+  {
+    "title": "Blackland Neighborhood Center",
+    "link": "https://www.centraltexasfoodbank.org/location/blackland-neighborhood-center",
+    "distance_from_ut": 1.1,
+    "street": "2005 Salina,",
+    "page": 1,
+    "city": "Austin",
+    "state": "TX",
+    "zip": "78722",
+    "description": "2005 Salina\nAustin, TX 78722 3rd Thursday: 9:00 am-11:30 am (HOPE distribution for Travis County adults age 55 and older. Please call ahead to ensure service.) Appointments are required, please call ahead to ensure service. This Community Center only provides services to residents of Travis County. Assistance with the payment of utilities and other basic needs services are available. Individuals can get assistance from the food pantry once every 30 days and all other assistance once every 12 months. Every 3rd Thursday this site offers a Healthy Option Program for the Elderly (HOPE) distribution for adults age 55 and older. Click here to view our webpage for more detailed information or call (855) 366-3401. If you need help applying for SNAP/food stamps and other State benefits, the Food Bank can help you through the application process over the phone, by computer, or by calling our hotline at 855-366-3401. You can send in your request for a telephone or on-site appointment using this link. Visit the Get Help page to learn more about your right to receive food and what to expect when visiting a Food Pantry, Food Distribution or Mobile Food Pantry. (512) 282-2111\n6500 Metropolis Drive\nAustin, TX 78744 Volunteers are essential to the mission\nof the Food Bank.",
+    "clean_distance": 1.1,
+    "amenities": "Groceries",
+    "image_link": "https://static-maps.yandex.ru/1.x/?ll=-97.7222145266862%2C30.2809375&size=400%2C300&z=12&l=map&lang=en_US&pt=-97.7222145266862%2C30.2809375%2Cpm2rdm"
+  }
+]
