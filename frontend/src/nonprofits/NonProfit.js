@@ -1,156 +1,279 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import nonprofits from "../data/nonprofitsData";
+import NonprofitCard from "../components/NonprofitCard";
+
+const dummyNonprofits = [
+    {
+        id: 1,
+        name: "Nonprofit One",
+        cause: "Education",
+        donationsEnabled: true,
+        city: "Austin",
+        state: "TX",
+        nteeCode: "B20",
+    },
+    {
+        id: 2,
+        name: "Nonprofit Two",
+        cause: "Health",
+        donationsEnabled: false,
+        city: "Dallas",
+        state: "TX",
+        nteeCode: "E30",
+    },
+    {
+        id: 3,
+        name: "Nonprofit Three",
+        cause: "Environment",
+        donationsEnabled: true,
+        city: "Houston",
+        state: "TX",
+        nteeCode: "C40",
+    },
+    {
+        id: 4,
+        name: "Nonprofit Four",
+        cause: "Animal Welfare",
+        donationsEnabled: true,
+        city: "San Antonio",
+        state: "TX",
+        nteeCode: "D20",
+    },
+    {
+        id: 5,
+        name: "Nonprofit Five",
+        cause: "Arts & Culture",
+        donationsEnabled: false,
+        city: "Austin",
+        state: "TX",
+        nteeCode: "A20",
+    },
+    {
+        id: 6,
+        name: "Nonprofit Six",
+        cause: "Human Services",
+        donationsEnabled: true,
+        city: "Dallas",
+        state: "TX",
+        nteeCode: "P20",
+    },
+    {
+        id: 7,
+        name: "Nonprofit Seven",
+        cause: "Public Safety",
+        donationsEnabled: false,
+        city: "Houston",
+        state: "TX",
+        nteeCode: "M20",
+    },
+    {
+        id: 8,
+        name: "Nonprofit Eight",
+        cause: "International",
+        donationsEnabled: true,
+        city: "San Antonio",
+        state: "TX",
+        nteeCode: "Q20",
+    },
+    {
+        id: 9,
+        name: "Nonprofit Nine",
+        cause: "Religion",
+        donationsEnabled: true,
+        city: "Austin",
+        state: "TX",
+        nteeCode: "X20",
+    },
+    {
+        id: 10,
+        name: "Nonprofit Ten",
+        cause: "Mutual & Membership Benefit",
+        donationsEnabled: false,
+        city: "Dallas",
+        state: "TX",
+        nteeCode: "Y20",
+    },
+    // Add more dummy data as needed
+];
 
 function NonProfit() {
-  // Define filterable attributes
-  const [nonprofits, setNonprofits] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+    const [nonprofits, setNonprofits] = useState(dummyNonprofits);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
 
-  const [selectedLocation, setSelectedLocation] = useState("All");
-  const [selectedFocusArea, setSelectedFocusArea] = useState("All");
-  const [selectedDonation, setSelectedDonation] = useState("All");
-  const [selectedServices, setSelectedServices] = useState("All");
-  const [selectedEvents, setSelectedEvents] = useState("All");
+    const [selectedLocation, setSelectedLocation] = useState("All");
+    const [selectedFocusArea, setSelectedFocusArea] = useState("All");
+    const [selectedDonation, setSelectedDonation] = useState("All");
 
+    const [currentPage, setCurrentPage] = useState(1);
+    const itemsPerPage = 9;
 
-  useEffect(() => {
-    fetch("http://localhost:5000/nonprofits")
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Failed to fetch data");
-        }
-        return response.json();
-      })
-      .then((data) => {
-        setNonprofits(data.nonprofits);
-        console.log(data.nonprofits)
-        setLoading(false);
-      })
-      .catch((err) => {
-        setError(err.message);
-        setLoading(false);
-      });
-  }, []);
+    const filteredNonprofits = nonprofits.filter(
+        (org) =>
+            (selectedLocation === "All" || org.city === selectedLocation) &&
+            (selectedFocusArea === "All" || org.cause === selectedFocusArea) &&
+            (selectedDonation === "All" ||
+                (org.donationsEnabled ? "Yes" : "No") === selectedDonation)
+    );
 
+    const totalPages = Math.ceil(filteredNonprofits.length / itemsPerPage);
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const currentItems = filteredNonprofits.slice(
+        startIndex,
+        startIndex + itemsPerPage
+    );
 
-  // Filter function
-  const filteredNonprofits = nonprofits.filter(
-    (org) =>
-      (selectedLocation === "All" || org.location === selectedLocation) &&
-      (selectedFocusArea === "All" || org.focusArea === selectedFocusArea) &&
-      (selectedDonation === "All" || org.donation === selectedDonation) &&
-      (selectedServices === "All" || org.services.includes(selectedServices)) &&
-      (selectedEvents === "All" || (org.events.length > 0 && selectedEvents === "Has Events"))
-  );
+    const handlePageChange = (page) => {
+        setCurrentPage(page);
+    };
 
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>Error: {error}</p>;
+    if (loading) return <p>Loading...</p>;
+    if (error) return <p>Error: {error}</p>;
 
-  return (
-    <div className="container my-4">
-      <h1 className="text-center mb-4">Nonprofit Organizations</h1>
+    return (
+        <div className="container my-4" style={{ paddingTop: "70px" }}>
+            <h1 className="text-center mb-4">Nonprofit Organizations</h1>
 
-      {/* Filtering Section */}
-      <div className="row mb-4">
-        <div className="col-md-2">
-          <label className="form-label">Filter by Location:</label>
-          <select className="form-select" value={selectedLocation} onChange={(e) => setSelectedLocation(e.target.value)}>
-            <option value="All">All</option>
-            <option value="Austin">Austin</option>
-            <option value="Round Rock">Round Rock</option>
-          </select>
-        </div>
-
-        <div className="col-md-2">
-          <label className="form-label">Filter by Focus Area:</label>
-          <select className="form-select" value={selectedFocusArea} onChange={(e) => setSelectedFocusArea(e.target.value)}>
-            <option value="All">All</option>
-            <option value="Food Security">Food Security</option>
-            <option value="Education">Education</option>
-          </select>
-        </div>
-
-        <div className="col-md-2">
-          <label className="form-label">Filter by Donation Support:</label>
-          <select className="form-select" value={selectedDonation} onChange={(e) => setSelectedDonation(e.target.value)}>
-            <option value="All">All</option>
-            <option value="Yes">Yes</option>
-            <option value="No">No</option>
-          </select>
-        </div>
-
-        <div className="col-md-2">
-          <label className="form-label">Filter by Services Offered:</label>
-          <select className="form-select" value={selectedServices} onChange={(e) => setSelectedServices(e.target.value)}>
-            <option value="All">All</option>
-            <option value="Food Assistance">Food Assistance</option>
-            <option value="Shelter">Shelter</option>
-            <option value="Education Support">Education Support</option>
-          </select>
-        </div>
-
-        <div className="col-md-2">
-          <label className="form-label">Filter by Events:</label>
-          <select className="form-select" value={selectedEvents} onChange={(e) => setSelectedEvents(e.target.value)}>
-            <option value="All">All</option>
-            <option value="Has Events">Has Events</option>
-          </select>
-        </div>
-      </div>
-
-      {/* Nonprofit Cards 
-      <div className="row">
-        {filteredNonprofits.map((org) => (
-          <div className="col-md-4 mb-4" key={org.id}>
-            <Link to={`/nonprofit/${org.id}`} className="text-decoration-none">
-              <div className="card h-100 shadow-sm">
-                <img
-                  src={org.image}
-                  alt={org.name}
-                  className="card-img-top img-fluid"
-                  style={{ height: "200px", objectFit: "cover" }}
-                />
-                <div className="card-body">
-                  <h5 className="card-title text-primary">{org.name}</h5>
-                  <p><strong>Mission:</strong> {org.mission}</p>
-                  <p><strong>Location:</strong> {org.location}</p>
-                  <p><strong>Focus Area:</strong> {org.focusArea}</p>
-                  <p><strong>Donation Support:</strong> {org.donation}</p>
-                  <p><strong>Services Offered:</strong> {org.services.join(", ")}</p>
-                  <p><strong>Upcoming Events:</strong> {org.events.length > 0 ? "Yes" : "No"}</p>
+            {/* Filtering Section */}
+            <div className="row mb-4">
+                <div className="col-md-2">
+                    <label className="form-label text-nowrap">Filter by Location:</label>
+                    <select
+                        className="form-select"
+                        value={selectedLocation}
+                        onChange={(e) => setSelectedLocation(e.target.value)}
+                    >
+                        <option value="All">All</option>
+                        <option value="Austin">Austin</option>
+                        <option value="Dallas">Dallas</option>
+                        <option value="Houston">Houston</option>
+                        <option value="San Antonio">San Antonio</option>
+                    </select>
                 </div>
-              </div>
-            </Link>
-          </div>
-        ))}
-      </div>
-      */}
-      {/* Nonprofit Cards */}
-      <div className="row">
-        {filteredNonprofits.map((org) => (
-          <div className="col-md-4 mb-4" key={org.ein}>
-            <Link to={`/nonprofit/${org.slug}`} className="text-decoration-none">
-              <div className="card h-100 shadow-sm">
-                <div className="card-body">
-                  <h5 className="card-title text-primary">{org.name}</h5>
-                  <p><strong>Description:</strong> {org.description}</p>
-                  <p><strong>Location:</strong> {org.location}</p>
-                  <p><strong>Focus Area:</strong> {org.tags?.join(", ") || "N/A"}</p>
-                  <p><strong>Upcoming Events:</strong> {org.hasAdmin ? "Yes" : "No"}</p>
-                  <a href={org.profileUrl} target="_blank" rel="noopener noreferrer">View Profile</a>
-                </div>
-              </div>
-            </Link>
-          </div>
-        ))}
-      </div>
 
-      {/* Static Text */}
-      <p className="text-center mt-4">3 instances</p>
-    </div>
-  );
+                <div className="col-md-2">
+                    <label className="form-label text-nowrap">Filter by Focus Area:</label>
+                    <select
+                        className="form-select"
+                        value={selectedFocusArea}
+                        onChange={(e) => setSelectedFocusArea(e.target.value)}
+                    >
+                        <option value="All">All</option>
+                        <option value="Education">Education</option>
+                        <option value="Health">Health</option>
+                        <option value="Environment">Environment</option>
+                        <option value="Animal Welfare">Animal Welfare</option>
+                        <option value="Arts & Culture">Arts & Culture</option>
+                        <option value="Human Services">Human Services</option>
+                        <option value="Public Safety">Public Safety</option>
+                        <option value="International">International</option>
+                        <option value="Religion">Religion</option>
+                        <option value="Mutual & Membership Benefit">
+                            Mutual & Membership Benefit
+                        </option>
+                    </select>
+                </div>
+
+                <div className="col-md-2">
+                    <label className="form-label text-nowrap">
+                        Filter by Donation Support:
+                    </label>
+                    <select
+                        className="form-select"
+                        value={selectedDonation}
+                        onChange={(e) => setSelectedDonation(e.target.value)}
+                    >
+                        <option value="All">All</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+            </div>
+
+            {/* Nonprofit Cards */}
+            <div className="row">
+                {currentItems.map((org) => (
+                    <div className="col-md-4 mb-4" key={org.id}>
+                        <NonprofitCard nonprofit={org} />
+                    </div>
+                ))}
+            </div>
+
+            {/* Pagination Controls */}
+            <nav>
+                <ul className="pagination justify-content-center">
+                    <li
+                        className={`page-item ${
+                            currentPage === 1 ? "disabled" : ""
+                        }`}
+                    >
+                        <button
+                            className="page-link"
+                            onClick={() => handlePageChange(1)}
+                        >
+                            First
+                        </button>
+                    </li>
+                    <li
+                        className={`page-item ${
+                            currentPage === 1 ? "disabled" : ""
+                        }`}
+                    >
+                        <button
+                            className="page-link"
+                            onClick={() => handlePageChange(currentPage - 1)}
+                        >
+                            Previous
+                        </button>
+                    </li>
+                    {[...Array(totalPages)].map((_, index) => (
+                        <li
+                            key={index}
+                            className={`page-item ${
+                                currentPage === index + 1 ? "active" : ""
+                            }`}
+                        >
+                            <button
+                                className="page-link"
+                                onClick={() => handlePageChange(index + 1)}
+                            >
+                                {index + 1}
+                            </button>
+                        </li>
+                    ))}
+                    <li
+                        className={`page-item ${
+                            currentPage === totalPages ? "disabled" : ""
+                        }`}
+                    >
+                        <button
+                            className="page-link"
+                            onClick={() => handlePageChange(currentPage + 1)}
+                        >
+                            Next
+                        </button>
+                    </li>
+                    <li
+                        className={`page-item ${
+                            currentPage === totalPages ? "disabled" : ""
+                        }`}
+                    >
+                        <button
+                            className="page-link"
+                            onClick={() => handlePageChange(totalPages)}
+                        >
+                            Last
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+
+            {/* Static Text */}
+            <p className="text-center mt-4">
+                {filteredNonprofits.length} instances
+            </p>
+        </div>
+    );
 }
 
 export default NonProfit;

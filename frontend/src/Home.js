@@ -15,8 +15,8 @@ function Home() {
     },
     {
       image: "/media/support_image_home.jpg",
-      path: "/support",
-      name: "Support Groups",
+      path: "/foodbank",
+      name: "Food Banks",
     },
   ];
 

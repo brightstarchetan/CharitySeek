@@ -6,11 +6,11 @@ import Home from './Home';
 import About from './About';
 import NonProfit from './nonprofits/NonProfit';
 import Volunteer from './volunteer/Volunteer';
-import Support from './support/Support';
+import FoodBank from './support/FoodBank';
 import NonProfitDetails from './nonprofits/NonProfitDetails';
 import VolunteerDetails from './volunteer/VolunteerDetails';
-import SupportDetails from './support/SupportDetails';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import FoodBankDetails from './support/FoodBankDetails';
 
 function App() {
   return (
@@ -23,8 +23,8 @@ function App() {
         <Route path="/nonprofit/:id" element={<NonProfitDetails />} />
         <Route path="/volunteer/*" element={<Volunteer />} />
         <Route path="/volunteer/:id" element={<VolunteerDetails />} />
-        <Route path="/support/*" element={<Support />} />
-        <Route path="/support/:id" element={<SupportDetails />} />
+        <Route path="/foodbank/*" element={<FoodBank />} />
+        <Route path="/foodbank/:id" element={<FoodBankDetails />} />
       </Routes>
     </Router>
   );
