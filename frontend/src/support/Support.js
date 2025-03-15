@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import SupportCard from "../components/SupportCard";
 
 function FoodBank() {
   const [foodBanks, setFoodBanks] = useState([]);
@@ -58,13 +59,13 @@ function FoodBank() {
   if (error) return <p>Error: {error}</p>;
 
   return (
-    <div className="container my-4">
+    <div className="container my-4" style={{ paddingTop: "70px" }}>
       <h1 className="text-center mb-4">Food Banks</h1>
 
       {/* Filtering Section */}
       <div className="row mb-4">
         <div className="col-md-2">
-          <label className="form-label">Filter by Distance (Miles):</label>
+          <label className="form-label text-nowrap">Filter by Distance:</label>
           <select className="form-select" value={selectedDistance} onChange={(e) => setSelectedDistance(e.target.value)}>
             <option value="All">All</option>
             <option value="1">1 Mile</option>
@@ -75,7 +76,7 @@ function FoodBank() {
         </div>
 
         <div className="col-md-2">
-          <label className="form-label">Filter by City:</label>
+          <label className="form-label text-nowrap">Filter by City:</label>
           <select className="form-select" value={selectedCity} onChange={(e) => setSelectedCity(e.target.value)}>
             <option value="All">All</option>
             <option value="Austin">Austin</option>
@@ -86,7 +87,7 @@ function FoodBank() {
         </div>
 
         <div className="col-md-2">
-          <label className="form-label">Filter by Amenity:</label>
+          <label className="form-label text-nowrap">Filter by Amenity:</label>
           <select className="form-select" value={selectedAmenity} onChange={(e) => setSelectedAmenity(e.target.value)}>
             <option value="All">All</option>
             <option value="Groceries">Groceries</option>
@@ -95,7 +96,7 @@ function FoodBank() {
         </div>
 
         <div className="col-md-2">
-          <label className="form-label">Filter by State:</label>
+          <label className="form-label text-nowrap">Filter by State:</label>
           <select className="form-select" value={selectedState} onChange={(e) => setSelectedState(e.target.value)}>
             <option value="All">All</option>
             <option value="TX">TX</option>
@@ -105,7 +106,7 @@ function FoodBank() {
         </div>
 
         <div className="col-md-2">
-          <label className="form-label">Filter by Zip:</label>
+          <label className="form-label text-nowrap">Filter by Zip:</label>
           <select className="form-select" value={selectedZip} onChange={(e) => setSelectedZip(e.target.value)}>
             <option value="All">All</option>
             <option value="78701">78701</option>
@@ -119,46 +120,40 @@ function FoodBank() {
       <div className="row">
         {currentFoodBanks.map((bank) => (
           <div className="col-md-4 mb-4" key={bank[0]}>
-            <Link to={`/foodbank/${bank[0].toString().replace(/\s+/g, "-").toLowerCase()}`} className="text-decoration-none">
-              <div className="card h-100 shadow-sm">
-                <div className="card-body">
-                  <h5 className="card-title text-primary">{bank[1]}</h5>
-                  <p><strong>Distance from UT:</strong> {bank[3]}</p>
-                  <p><strong>Street:</strong> {bank[4]}</p>
-                  <p><strong>City:</strong> {bank[6]}</p>
-                  <p><strong>State:</strong> {bank[7]}</p>
-                  <p><strong>Zip:</strong> {bank[8]}</p>
-                  <p><strong>Amenities:</strong> {bank[10]}</p>
-
-                  {/* Map Image */}
-                  {bank[12] && (
-                    <div className="mt-3">
-                      <img 
-                        src={bank[12]} 
-                        alt={`Map of ${bank[1]}`} 
-                        className="img-fluid rounded"
-                      />
-                    </div>
-                  )}
-                </div>
-              </div>
-            </Link>
+            <SupportCard support={{
+              name: bank[1],
+              distance: bank[3],
+              city: bank[6],
+              state: bank[7],
+              zip: bank[8],
+              type: bank[10]
+            }} />
           </div>
         ))}
       </div>
 
       {/* Pagination Controls */}
-      <div className="pagination d-flex justify-content-center mt-4">
-        {Array.from({ length: totalPages }, (_, index) => (
-          <button
-            key={index + 1}
-            onClick={() => handlePageChange(index + 1)}
-            className={`btn btn-primary mx-1 ${currentPage === index + 1 ? "active" : ""}`}
-          >
-            {index + 1}
-          </button>
-        ))}
-      </div>
+      <nav>
+        <ul className="pagination justify-content-center">
+          <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
+            <button className="page-link" onClick={() => handlePageChange(1)}>First</button>
+          </li>
+          <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
+            <button className="page-link" onClick={() => handlePageChange(currentPage - 1)}>Previous</button>
+          </li>
+          {[...Array(totalPages)].map((_, index) => (
+            <li key={index} className={`page-item ${currentPage === index + 1 ? "active" : ""}`}>
+              <button className="page-link" onClick={() => handlePageChange(index + 1)}>{index + 1}</button>
+            </li>
+          ))}
+          <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
+            <button className="page-link" onClick={() => handlePageChange(currentPage + 1)}>Next</button>
+          </li>
+          <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
+            <button className="page-link" onClick={() => handlePageChange(totalPages)}>Last</button>
+          </li>
+        </ul>
+      </nav>
 
       {/* Results Counter */}
       <p className="text-center mt-4">
