@@ -21,6 +21,7 @@ Users will be able to search for Austin-area nonprofits based on cause, location
 
 ---
 ## Phase 2
+Phase II involved integrating our website with a backend database to get information about nonprofits, volunteer opportunities, and food banks. We used publicly available REST APIs as well as web scraping to acquire the data we needed. On the frontend, we displayed this information and implemented pagination for the model pages.
 
 Phase Leader: **Shaan Kumar**
 Responsibilities: Assign and manage project issues, coordinate with team, lead meetings
