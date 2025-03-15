@@ -1,104 +1,9 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
 import NonprofitCard from "../components/NonprofitCard";
 
-const dummyNonprofits = [
-    {
-        id: 1,
-        name: "Nonprofit One",
-        cause: "Education",
-        donationsEnabled: true,
-        city: "Austin",
-        state: "TX",
-        nteeCode: "B20",
-    },
-    {
-        id: 2,
-        name: "Nonprofit Two",
-        cause: "Health",
-        donationsEnabled: false,
-        city: "Dallas",
-        state: "TX",
-        nteeCode: "E30",
-    },
-    {
-        id: 3,
-        name: "Nonprofit Three",
-        cause: "Environment",
-        donationsEnabled: true,
-        city: "Houston",
-        state: "TX",
-        nteeCode: "C40",
-    },
-    {
-        id: 4,
-        name: "Nonprofit Four",
-        cause: "Animal Welfare",
-        donationsEnabled: true,
-        city: "San Antonio",
-        state: "TX",
-        nteeCode: "D20",
-    },
-    {
-        id: 5,
-        name: "Nonprofit Five",
-        cause: "Arts & Culture",
-        donationsEnabled: false,
-        city: "Austin",
-        state: "TX",
-        nteeCode: "A20",
-    },
-    {
-        id: 6,
-        name: "Nonprofit Six",
-        cause: "Human Services",
-        donationsEnabled: true,
-        city: "Dallas",
-        state: "TX",
-        nteeCode: "P20",
-    },
-    {
-        id: 7,
-        name: "Nonprofit Seven",
-        cause: "Public Safety",
-        donationsEnabled: false,
-        city: "Houston",
-        state: "TX",
-        nteeCode: "M20",
-    },
-    {
-        id: 8,
-        name: "Nonprofit Eight",
-        cause: "International",
-        donationsEnabled: true,
-        city: "San Antonio",
-        state: "TX",
-        nteeCode: "Q20",
-    },
-    {
-        id: 9,
-        name: "Nonprofit Nine",
-        cause: "Religion",
-        donationsEnabled: true,
-        city: "Austin",
-        state: "TX",
-        nteeCode: "X20",
-    },
-    {
-        id: 10,
-        name: "Nonprofit Ten",
-        cause: "Mutual & Membership Benefit",
-        donationsEnabled: false,
-        city: "Dallas",
-        state: "TX",
-        nteeCode: "Y20",
-    },
-    // Add more dummy data as needed
-];
-
 function NonProfit() {
-    const [nonprofits, setNonprofits] = useState(dummyNonprofits);
-    const [loading, setLoading] = useState(false);
+    const [nonprofits, setNonprofits] = useState([]);
+    const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
     const [selectedLocation, setSelectedLocation] = useState("All");
@@ -107,6 +12,46 @@ function NonProfit() {
 
     const [currentPage, setCurrentPage] = useState(1);
     const itemsPerPage = 9;
+
+    useEffect(() => {
+        fetch("https://api.charityseek.me/api/nonprofits")
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error("Failed to fetch data");
+                }
+                return response.json();
+            })
+            .then((data) => {
+                const nonprofitsData = data["nonprofits:"].map((item) => {
+                    const locationParts = item[8]
+                        ? item[8].split(",")
+                        : ["Unknown", "Unknown"];
+                    const city = locationParts[0];
+                    const state = locationParts[1]
+                        ? locationParts[1].trim().split(" ")[0]
+                        : "Unknown";
+                    return {
+                        id: item[0],
+                        name: item[2],
+                        cause: item[item.length - 1], // Correctly map the cause
+                        donationsEnabled: item[5],
+                        city: city,
+                        state: state,
+                        nteeCode: item[9],
+                        description: item[6],
+                        imageUrl: item[12],
+                        website: item[14],
+                    };
+                });
+                setNonprofits(nonprofitsData);
+                setLoading(false);
+            })
+            .catch((error) => {
+                console.error("Error fetching nonprofits:", error);
+                setError(error.message);
+                setLoading(false);
+            });
+    }, []);
 
     const filteredNonprofits = nonprofits.filter(
         (org) =>
@@ -137,7 +82,9 @@ function NonProfit() {
             {/* Filtering Section */}
             <div className="row mb-4">
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Filter by Location:</label>
+                    <label className="form-label text-nowrap">
+                        Filter by Location:
+                    </label>
                     <select
                         className="form-select"
                         value={selectedLocation}
@@ -152,7 +99,9 @@ function NonProfit() {
                 </div>
 
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Filter by Focus Area:</label>
+                    <label className="form-label text-nowrap">
+                        Filter by Focus Area:
+                    </label>
                     <select
                         className="form-select"
                         value={selectedFocusArea}
