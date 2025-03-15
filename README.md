@@ -34,6 +34,8 @@ Responsibilities: Assign and manage project issues, coordinate with team, lead m
 | Shaan Kumar| sk55838 | @shaan.kumar | 12 hours| 20 hours |
 | Satvik Mahendra | sm75847 | @satvik.mahendra | 12 hours | 20 hours |
 
+Git SHA: 5a4b2ed0d6db2e1ecd1224ffec4578aaf418b421
+
 ## Phase 1
 
 [Visit CharitySeek Website](https://charityseek.me/)
