@@ -106,7 +106,7 @@ function NonProfit() {
     const [selectedDonation, setSelectedDonation] = useState("All");
 
     const [currentPage, setCurrentPage] = useState(1);
-    const itemsPerPage = 3;
+    const itemsPerPage = 9;
 
     const filteredNonprofits = nonprofits.filter(
         (org) =>
@@ -137,7 +137,7 @@ function NonProfit() {
             {/* Filtering Section */}
             <div className="row mb-4">
                 <div className="col-md-2">
-                    <label className="form-label">Filter by Location:</label>
+                    <label className="form-label text-nowrap">Filter by Location:</label>
                     <select
                         className="form-select"
                         value={selectedLocation}
@@ -152,7 +152,7 @@ function NonProfit() {
                 </div>
 
                 <div className="col-md-2">
-                    <label className="form-label">Filter by Focus Area:</label>
+                    <label className="form-label text-nowrap">Filter by Focus Area:</label>
                     <select
                         className="form-select"
                         value={selectedFocusArea}
@@ -175,7 +175,7 @@ function NonProfit() {
                 </div>
 
                 <div className="col-md-2">
-                    <label className="form-label">
+                    <label className="form-label text-nowrap">
                         Filter by Donation Support:
                     </label>
                     <select

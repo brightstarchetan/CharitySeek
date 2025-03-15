@@ -12,11 +12,11 @@ function SupportCard({ support }) {
     return (
         <div className="card shadow-sm mb-4">
             <div className="card-header bg-success text-white">
-                <h5 className="card-title mb-0" style={{ minHeight: "3rem" }}>
+                <h5 className="card-title mb-0" style={{ minHeight: "5rem" }}>
                     {support.name}
                 </h5>
             </div>
-            <div className="card-body" style={{ minHeight: "12rem" }}>
+            <div className="card-body" style={{ minHeight: "15rem" }}>
                 <p className="card-text">
                     <FaRuler className="me-2 text-primary" />
                     <strong>Distance:</strong> {support.distance}

@@ -35,7 +35,7 @@ function Navbar() {
             <Link to="/" className="dropdown-item" onClick={() => setDropdownOpen(false)}>Home</Link>
             <Link to="/nonprofit" className="dropdown-item" onClick={() => setDropdownOpen(false)}>Nonprofits</Link>
             <Link to="/volunteer" className="dropdown-item" onClick={() => setDropdownOpen(false)}>Volunteer Opportunities</Link>
-            <Link to="/support" className="dropdown-item" onClick={() => setDropdownOpen(false)}>Food Banks</Link>
+            <Link to="/foodbank" className="dropdown-item" onClick={() => setDropdownOpen(false)}>Food Banks</Link>
             <Link to="/about" className="dropdown-item" onClick={() => setDropdownOpen(false)}>About</Link>
           </div>
         )}

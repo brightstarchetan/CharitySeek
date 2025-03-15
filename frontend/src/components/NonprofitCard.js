@@ -11,10 +11,10 @@ import {
 function NonprofitCard({ nonprofit }) {
     return (
         <div className="card shadow-sm mb-4">
-            <div className="card-header bg-primary text-white">
-                <h5 className="card-title mb-0">{nonprofit.name}</h5>
+            <div className="card-header bg-warning text-white">
+                <h5 className="card-title mb-0" style={{ minHeight: "5rem" }}>{nonprofit.name}</h5>
             </div>
-            <div className="card-body">
+            <div className="card-body" style={{ minHeight: "15rem" }}>
                 <p className="card-text">
                     <FaHeart className="me-2 text-danger" />
                     <strong>Cause:</strong> {nonprofit.cause}
