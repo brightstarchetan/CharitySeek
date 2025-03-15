@@ -148,7 +148,7 @@ function NonProfit() {
                 ))}
             </div>
 
-            {/* Pagination Controls */}
+            {/* Pagination Controls */3
             <nav>
                 <ul className="pagination justify-content-center">
                     <li

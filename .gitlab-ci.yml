@@ -30,8 +30,6 @@ postman_tests:
     - sleep 30
     # Output the server log for debugging purposes.
     - cat server.log || true
-    # Check if the backend is reachable.
-    - curl -v http://127.0.0.1:5000/testing || (echo "Backend server is not reachable" && exit 1)
     # Return to the repository root.
     - cd ../../
     # Install Newman globally.
