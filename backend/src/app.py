@@ -1,4 +1,4 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 from flask_cors import CORS
 from flask_restful import Resource, Api
 import requests
@@ -214,6 +214,31 @@ def get_nonprofits_with_id(id):
 
     return jsonify ({"nonprofits:": nonprofits})
 
+@app.route('/api/join-nonprofit/')
+def get_volunteer_related_to_nonprofit():
+    cause = request.args.get('cause')
+    if not cause:
+        return {"error": "fake input"}
+    connection = psycopg2.connect(
+        host=db_config['host'],
+        # database=db_config['database'],
+        user=db_config['user'],
+        password=db_config['password']
+    )
+        
+    cursor = connection.cursor()
+    cursor.execute('SELECT * FROM volunteer WHERE cause ILIKE %s;', (cause,))
+    related_volunteering = cursor.fetchall()
+
+    if not related_volunteering:
+        cursor.execute('SELECT * FROM volunteer WHERE cause ILIKE %s;', ("general",))
+        related_volunteering = cursor.fetchall()
+    cursor.close()
+    connection.close()
+
+
+    return jsonify ({"related_volunteer:": related_volunteering})
+
 @app.get('/api/foodbank')
 def get_foodbank():
     connection = psycopg2.connect(
@@ -248,6 +273,27 @@ def get_foodbank_with_id(id):
 
     return jsonify ({"foodbank:": foodbank})
 
+@app.route('/api/join-foodbank/')
+def get_related_to_food_bank():
+    connection = psycopg2.connect(
+        host=db_config['host'],
+        # database=db_config['database'],
+        user=db_config['user'],
+        password=db_config['password']
+    )
+        
+    cursor = connection.cursor()
+    cursor.execute('SELECT * FROM volunteer WHERE cause ILIKE %s;', ("hunger",))
+    related_volunteering = cursor.fetchall()
+
+    if not related_volunteering:
+        cursor.execute('SELECT * FROM volunteer WHERE cause ILIKE %s;', ("general",))
+        related_volunteering = cursor.fetchall()
+    cursor.close()
+    connection.close()
+
+    return jsonify ({"related_volunteer:": related_volunteering})
+
 @app.get('/api/volunteer')
 def get_volunteer():
     connection = psycopg2.connect(
@@ -281,6 +327,30 @@ def get_volunteer_with_id(id):
     connection.close()
 
     return jsonify ({"volunteer:": volunteer})
+
+@app.route('/api/join-volunteer/')
+def get_nonprofit_related_to_volunteer():
+    cause = request.args.get('cause')
+    if not cause:
+        return {"error": "fake input"}
+    connection = psycopg2.connect(
+        host=db_config['host'],
+        # database=db_config['database'],
+        user=db_config['user'],
+        password=db_config['password']
+    )
+        
+    cursor = connection.cursor()
+    cursor.execute('SELECT * FROM everynonprofit WHERE cause ILIKE %s;', (cause,))
+    related_nonprofit = cursor.fetchall()
+
+    if not related_nonprofit:
+        cursor.execute('SELECT * FROM everynonprofit WHERE cause ILIKE %s;', ("general",))
+        related_nonprofit = cursor.fetchall()
+    cursor.close()
+    connection.close()
+
+    return jsonify ({"related_nonprofit:": related_nonprofit})
 
 
 # Define Models

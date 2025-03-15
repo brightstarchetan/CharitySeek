@@ -62,7 +62,7 @@ def json_to_postgres_volunteer():
                 if row.get("causes"):
                     for cause in row.get("causes"):
                         if cause in conversion_dict.keys():
-                            input_cause = cause
+                            input_cause = conversion_dict[cause]
                             break
                 
                 day_abbr = row.get("date_parsed")["day_abbr"]
