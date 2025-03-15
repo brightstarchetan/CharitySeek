@@ -12,27 +12,9 @@ build:
 
 postman_tests:
   stage: test
-  image:
-    name: python:3.10
-    entrypoint: [""]
+  image: node:latest
   script:
-    # Install Node.js, npm, and curl using apt-get.
-    - apt-get update && apt-get install -y nodejs npm curl
-    # Install backend dependencies.
-    - pip install -r backend/requirements.txt
-    # Install psycopg2-binary so that 'import psycopg2' succeeds.
-    - pip install psycopg2-binary
-    # Change directory to the backend source folder.
-    - cd backend/src
-    # Start the Flask backend server in the background and log output.
-    - nohup python app.py > server.log 2>&1 &
-    - echo "Waiting for the backend server to start..."
-    - sleep 30
-    # Output the server log for debugging purposes.
-    - cat server.log || true
-    # Return to the repository root.
-    - cd ../../
     # Install Newman globally.
     - npm install -g newman
-    # Run the Postman collection.
-    - newman run postman/Project-2-IDB1_API_Tests.postman_collection.json
+    # Run the Postman collection using the production base URL with the '/api' segment.
+    - newman run postman/Project-2-IDB1_API_Tests.postman_collection.json --global-var "base_url=https://api.charityseek.me/api"

@@ -1,301 +1,242 @@
 {
-    "info": {
-      "_postman_id": "12345678-1234-1234-1234-123456789abc",
-      "name": "Project-2-IDB1 API Tests",
-      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  "info": {
+    "_postman_id": "12345678-1234-1234-1234-123456789abc",
+    "name": "Project-2-IDB1 API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://api.charityseek.me/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /nonprofits",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/nonprofits"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains nonprofits key\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('nonprofits:');",
+              "});"
+            ]
+          }
+        }
+      ]
     },
-    "item": [
-      {
-        "name": "GET /testing",
-        "request": {
-          "method": "GET",
-          "header": [],
-          "url": {
-            "raw": "http://127.0.0.1:5000/testing",
-            "protocol": "http",
-            "host": [
-              "127.0.0.1"
-            ],
-            "port": "5000",
-            "path": [
-              "testing"
-            ]
-          }
-        },
-        "event": [
-          {
-            "listen": "test",
-            "script": {
-              "type": "text/javascript",
-              "exec": [
-                "pm.test(\"Status code is 200\", function () {",
-                "    pm.response.to.have.status(200);",
-                "});",
-                "",
-                "pm.test(\"Response is JSON\", function () {",
-                "    pm.response.to.be.json;",
-                "});"
-              ]
-            }
-          }
-        ]
+    {
+      "name": "GET /nonprofits/1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/nonprofits/1"
       },
-      {
-        "name": "GET /everynonprofit",
-        "request": {
-          "method": "GET",
-          "header": [],
-          "url": {
-            "raw": "http://127.0.0.1:5000/everynonprofit",
-            "protocol": "http",
-            "host": [
-              "127.0.0.1"
-            ],
-            "port": "5000",
-            "path": [
-              "everynonprofit"
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is JSON\", function () {",
+              "    pm.response.to.be.json;",
+              "});"
             ]
           }
-        },
-        "event": [
-          {
-            "listen": "test",
-            "script": {
-              "type": "text/javascript",
-              "exec": [
-                "pm.test(\"Status code is 200\", function () {",
-                "    pm.response.to.have.status(200);",
-                "});",
-                "",
-                "pm.test(\"Response is JSON\", function () {",
-                "    pm.response.to.be.json;",
-                "});"
-              ]
-            }
-          }
-        ]
+        }
+      ]
+    },
+    {
+      "name": "GET /foodbank",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/foodbank"
       },
-      {
-        "name": "GET /api/nonprofits",
-        "request": {
-          "method": "GET",
-          "header": [],
-          "url": {
-            "raw": "http://127.0.0.1:5000/api/nonprofits",
-            "protocol": "http",
-            "host": [
-              "127.0.0.1"
-            ],
-            "port": "5000",
-            "path": [
-              "api",
-              "nonprofits"
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains foodbank key\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('foodbank:');",
+              "});"
             ]
           }
-        },
-        "event": [
-          {
-            "listen": "test",
-            "script": {
-              "type": "text/javascript",
-              "exec": [
-                "pm.test(\"Status code is 200\", function () {",
-                "    pm.response.to.have.status(200);",
-                "});",
-                "",
-                "pm.test(\"Response contains nonprofits key\", function () {",
-                "    var jsonData = pm.response.json();",
-                "    pm.expect(jsonData).to.have.property('nonprofits:');",
-                "});"
-              ]
-            }
-          }
-        ]
+        }
+      ]
+    },
+    {
+      "name": "GET /foodbank/2000",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/foodbank/2000"
       },
-      {
-        "name": "GET /api/nonprofits/1",
-        "request": {
-          "method": "GET",
-          "header": [],
-          "url": {
-            "raw": "http://127.0.0.1:5000/api/nonprofits/1",
-            "protocol": "http",
-            "host": [
-              "127.0.0.1"
-            ],
-            "port": "5000",
-            "path": [
-              "api",
-              "nonprofits",
-              "1"
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is JSON\", function () {",
+              "    pm.response.to.be.json;",
+              "});"
             ]
           }
-        },
-        "event": [
-          {
-            "listen": "test",
-            "script": {
-              "type": "text/javascript",
-              "exec": [
-                "pm.test(\"Status code is 200\", function () {",
-                "    pm.response.to.have.status(200);",
-                "});",
-                "",
-                "pm.test(\"Response is JSON\", function () {",
-                "    pm.response.to.be.json;",
-                "});"
-              ]
-            }
-          }
-        ]
+        }
+      ]
+    },
+    {
+      "name": "GET /volunteer",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/volunteer"
       },
-      {
-        "name": "GET /api/foodbank",
-        "request": {
-          "method": "GET",
-          "header": [],
-          "url": {
-            "raw": "http://127.0.0.1:5000/api/foodbank",
-            "protocol": "http",
-            "host": [
-              "127.0.0.1"
-            ],
-            "port": "5000",
-            "path": [
-              "api",
-              "foodbank"
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is JSON\", function () {",
+              "    pm.response.to.be.json;",
+              "});"
             ]
           }
-        },
-        "event": [
-          {
-            "listen": "test",
-            "script": {
-              "type": "text/javascript",
-              "exec": [
-                "pm.test(\"Status code is 200\", function () {",
-                "    pm.response.to.have.status(200);",
-                "});",
-                "",
-                "pm.test(\"Response contains foodbank key\", function () {",
-                "    var jsonData = pm.response.json();",
-                "    pm.expect(jsonData).to.have.property('foodbank:');",
-                "});"
-              ]
-            }
-          }
-        ]
+        }
+      ]
+    },
+    {
+      "name": "GET /volunteer/1000",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/volunteer/1000"
       },
-      {
-        "name": "GET /api/foodbank/2000",
-        "request": {
-          "method": "GET",
-          "header": [],
-          "url": {
-            "raw": "http://127.0.0.1:5000/api/foodbank/2000",
-            "protocol": "http",
-            "host": [
-              "127.0.0.1"
-            ],
-            "port": "5000",
-            "path": [
-              "api",
-              "foodbank",
-              "2000"
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is JSON\", function () {",
+              "    pm.response.to.be.json;",
+              "});"
             ]
           }
-        },
-        "event": [
-          {
-            "listen": "test",
-            "script": {
-              "type": "text/javascript",
-              "exec": [
-                "pm.test(\"Status code is 200\", function () {",
-                "    pm.response.to.have.status(200);",
-                "});",
-                "",
-                "pm.test(\"Response is JSON\", function () {",
-                "    pm.response.to.be.json;",
-                "});"
-              ]
-            }
-          }
-        ]
+        }
+      ]
+    },
+    {
+      "name": "GET /join-volunteer",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/join-volunteer"
       },
-      {
-        "name": "GET /api/volunteer",
-        "request": {
-          "method": "GET",
-          "header": [],
-          "url": {
-            "raw": "http://127.0.0.1:5000/api/volunteer",
-            "protocol": "http",
-            "host": [
-              "127.0.0.1"
-            ],
-            "port": "5000",
-            "path": [
-              "api",
-              "volunteer"
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 for join-volunteer\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is JSON for join-volunteer\", function () {",
+              "    pm.response.to.be.json;",
+              "});"
             ]
           }
-        },
-        "event": [
-          {
-            "listen": "test",
-            "script": {
-              "type": "text/javascript",
-              "exec": [
-                "pm.test(\"Status code is 200\", function () {",
-                "    pm.response.to.have.status(200);",
-                "});",
-                "",
-                "pm.test(\"Response is JSON\", function () {",
-                "    pm.response.to.be.json;",
-                "});"
-              ]
-            }
-          }
-        ]
+        }
+      ]
+    },
+    {
+      "name": "GET /join-foodbank",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/join-foodbank"
       },
-      {
-        "name": "GET /api/volunteer/1000",
-        "request": {
-          "method": "GET",
-          "header": [],
-          "url": {
-            "raw": "http://127.0.0.1:5000/api/volunteer/1000",
-            "protocol": "http",
-            "host": [
-              "127.0.0.1"
-            ],
-            "port": "5000",
-            "path": [
-              "api",
-              "volunteer",
-              "1000"
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 for join-foodbank\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is JSON for join-foodbank\", function () {",
+              "    pm.response.to.be.json;",
+              "});"
             ]
           }
-        },
-        "event": [
-          {
-            "listen": "test",
-            "script": {
-              "type": "text/javascript",
-              "exec": [
-                "pm.test(\"Status code is 200\", function () {",
-                "    pm.response.to.have.status(200);",
-                "});",
-                "",
-                "pm.test(\"Response is JSON\", function () {",
-                "    pm.response.to.be.json;",
-                "});"
-              ]
-            }
+        }
+      ]
+    },
+    {
+      "name": "GET /join-nonprofit",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/join-nonprofit"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 for join-nonprofit\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is JSON for join-nonprofit\", function () {",
+              "    pm.response.to.be.json;",
+              "});"
+            ]
           }
-        ]
-      }
-    ]
-  }
-  
+        }
+      ]
+    }
+  ]
+}
