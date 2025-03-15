@@ -7,12 +7,23 @@ import {
     FaDonate,
     FaCodeBranch,
 } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 function NonprofitCard({ nonprofit }) {
     return (
         <div className="card shadow-sm mb-4">
             <div className="card-header bg-warning text-white">
-                <h5 className="card-title mb-0" style={{ minHeight: "5rem" }}>{nonprofit.name}</h5>
+                <Link
+                    to={`/nonprofit/${nonprofit.id}`}
+                    className="text-white text-decoration-none"
+                >
+                    <h5
+                        className="card-title mb-0"
+                        style={{ minHeight: "5rem" }}
+                    >
+                        {nonprofit.name}
+                    </h5>
+                </Link>
             </div>
             <div className="card-body" style={{ minHeight: "15rem" }}>
                 <p className="card-text">
@@ -38,7 +49,12 @@ function NonprofitCard({ nonprofit }) {
                 </p>
             </div>
             <div className="card-footer text-center">
-                <a href="#" className="btn btn-primary">
+                <a
+                    href={nonprofit.website}
+                    className="btn btn-primary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
                     More Details
                 </a>
             </div>
