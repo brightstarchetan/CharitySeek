@@ -11,6 +11,14 @@ import {
 function SupportCard({ support }) {
     return (
         <div className="card shadow-sm mb-4">
+            {/* Conditionally render the image if image_link exists */}
+            {support.image_link && (
+                <img
+                    src={support.image_link}
+                    alt={`${support.name} image`}
+                    className="card-img-top"
+                />
+            )}
             <div className="card-header bg-success text-white">
                 <h5 className="card-title mb-0" style={{ minHeight: "5rem" }}>
                     {support.name}
@@ -19,7 +27,7 @@ function SupportCard({ support }) {
             <div className="card-body" style={{ minHeight: "15rem" }}>
                 <p className="card-text">
                     <FaRuler className="me-2 text-primary" />
-                    <strong>Distance:</strong> {support.distance}
+                    <strong>Distance From UT:</strong> {support.distance} Miles 
                 </p>
                 <p className="card-text">
                     <FaCity className="me-2 text-info" />

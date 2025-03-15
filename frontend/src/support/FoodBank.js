@@ -66,90 +66,6 @@ function FoodBank() {
         <div className="container my-4" style={{ paddingTop: "70px" }}>
             <h1 className="text-center mb-4">Food Banks</h1>
 
-            {/* Filtering Section */}
-            <div className="row mb-4">
-                <div className="col-md-2">
-                    <label className="form-label text-nowrap">
-                        Filter by Distance:
-                    </label>
-                    <select
-                        className="form-select"
-                        value={selectedDistance}
-                        onChange={(e) => setSelectedDistance(e.target.value)}
-                    >
-                        <option value="All">All</option>
-                        <option value="1">1 Mile</option>
-                        <option value="5">5 Miles</option>
-                        <option value="10">10 Miles</option>
-                        <option value="20">20 Miles</option>
-                    </select>
-                </div>
-
-                <div className="col-md-2">
-                    <label className="form-label text-nowrap">
-                        Filter by City:
-                    </label>
-                    <select
-                        className="form-select"
-                        value={selectedCity}
-                        onChange={(e) => setSelectedCity(e.target.value)}
-                    >
-                        <option value="All">All</option>
-                        <option value="Austin">Austin</option>
-                        <option value="Round Rock">Round Rock</option>
-                        <option value="Pflugerville">Pflugerville</option>
-                        <option value="Del Valle">Del Valle</option>
-                    </select>
-                </div>
-
-                <div className="col-md-2">
-                    <label className="form-label text-nowrap">
-                        Filter by Amenity:
-                    </label>
-                    <select
-                        className="form-select"
-                        value={selectedAmenity}
-                        onChange={(e) => setSelectedAmenity(e.target.value)}
-                    >
-                        <option value="All">All</option>
-                        <option value="Groceries">Groceries</option>
-                        <option value="Hot Meal">Hot Meal</option>
-                    </select>
-                </div>
-
-                <div className="col-md-2">
-                    <label className="form-label text-nowrap">
-                        Filter by State:
-                    </label>
-                    <select
-                        className="form-select"
-                        value={selectedState}
-                        onChange={(e) => setSelectedState(e.target.value)}
-                    >
-                        <option value="All">All</option>
-                        <option value="TX">TX</option>
-                        <option value="OK">OK</option>
-                        <option value="NM">NM</option>
-                    </select>
-                </div>
-
-                <div className="col-md-2">
-                    <label className="form-label text-nowrap">
-                        Filter by Zip:
-                    </label>
-                    <select
-                        className="form-select"
-                        value={selectedZip}
-                        onChange={(e) => setSelectedZip(e.target.value)}
-                    >
-                        <option value="All">All</option>
-                        <option value="78701">78701</option>
-                        <option value="78702">78702</option>
-                        <option value="78703">78703</option>
-                    </select>
-                </div>
-            </div>
-
             {/* Food Bank Cards */}
             <div className="row">
                 {currentFoodBanks.map((bank) => (
@@ -161,7 +77,7 @@ function FoodBank() {
                                 city: bank[6],
                                 state: bank[7],
                                 zip: bank[8],
-                                type: bank[10],
+                                type: bank[10]
                             }}
                         />
                     </div>
