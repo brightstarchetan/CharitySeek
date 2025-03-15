@@ -20,6 +20,18 @@ CharitySeek is a web application designed to connect individuals in Austin, Texa
 Users will be able to search for Austin-area nonprofits based on cause, location, and services offered. The platform will also provide real-time details on upcoming volunteer events and locally available support programs, enabling users to engage directly with initiatives within the Austin community.
 
 ---
+## Phase 2
+
+Phase Leader: **Shaan Kumar**
+Responsibilities: Assign and manage project issues, coordinate with team, lead meetings
+
+| Team Member   | EID | Gitlab ID | Estimated Time | Actual Time |
+|---------------|-----|-----------|----------------|-------------|
+| Chetan Vallepalli | cv23985 | @chetan.vallepalli | 20 hours | 20 hours |
+| Md Rahman | mr62768 | @rahmanmd | 20 hours | 20 hours |
+| Hanyu Wei | hw9546 | @Hanyu-W | 20 hours | 20 hours |
+| Shaan Kumar| sk55838 | @shaan.kumar | 20 hours| 20 hours |
+| Satvik Mahendra | sm75847 | @satvik.mahendra | 20 hours | 20 hours |
 
 ## Phase 1
 
