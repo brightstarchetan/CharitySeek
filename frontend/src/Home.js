@@ -15,7 +15,7 @@ function Home() {
     },
     {
       image: "/media/support_image_home.jpg",
-      path: "/support",
+      path: "/foodbank",
       name: "Food Banks",
     },
   ];

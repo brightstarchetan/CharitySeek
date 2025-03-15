@@ -7,15 +7,21 @@ import {
     FaChild,
     FaHandsHelping,
 } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 function VolunteerCard({ volunteer }) {
     return (
         <div className="card shadow-sm mb-4">
             <div className="card-header bg-primary text-white">
-                <h5 className="card-title mb-0" style={{ minHeight: "5rem" }}>
-                    {volunteer.name}
-                </h5>
-            </div>
+    <Link to={`/volunteer/${volunteer.id}`} className="text-white text-decoration-none">
+        <h5
+            className="card-title mb-0"
+            style={{ minHeight: "5rem" }}
+        >
+            {volunteer.name}
+        </h5>
+    </Link>
+</div>
             <div className="card-body" style={{ minHeight: "15rem" }}>
                 {[
                     {
@@ -39,7 +45,9 @@ function VolunteerCard({ volunteer }) {
                         value: volunteer.date,
                     },
                     {
-                        icon: <FaHandsHelping className="me-2 text-secondary" />,
+                        icon: (
+                            <FaHandsHelping className="me-2 text-secondary" />
+                        ),
                         label: "Cause:",
                         value: volunteer.cause,
                     },
