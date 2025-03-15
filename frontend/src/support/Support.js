@@ -12,6 +12,9 @@ function FoodBank() {
   const [selectedState, setSelectedState] = useState("All");
   const [selectedZip, setSelectedZip] = useState("All");
 
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
+
   useEffect(() => {
     fetch("http://api.charityseek.me/api/foodbank")
       .then((response) => {
@@ -41,6 +44,15 @@ function FoodBank() {
           (selectedZip === "All" || bank[8].toString() === selectedZip)
       )
     : [];
+
+  // Pagination Logic
+  const totalPages = Math.ceil(filteredFoodBanks.length / itemsPerPage);
+
+  const indexOfLastFoodBank = currentPage * itemsPerPage;
+  const indexOfFirstFoodBank = indexOfLastFoodBank - itemsPerPage;
+  const currentFoodBanks = filteredFoodBanks.slice(indexOfFirstFoodBank, indexOfLastFoodBank);
+
+  const handlePageChange = (pageNumber) => setCurrentPage(pageNumber);
 
   if (loading) return <p>Loading...</p>;
   if (error) return <p>Error: {error}</p>;
@@ -105,7 +117,7 @@ function FoodBank() {
 
       {/* Food Bank Cards */}
       <div className="row">
-        {filteredFoodBanks.map((bank) => (
+        {currentFoodBanks.map((bank) => (
           <div className="col-md-4 mb-4" key={bank[0]}>
             <Link to={`/foodbank/${bank[0].toString().replace(/\s+/g, "-").toLowerCase()}`} className="text-decoration-none">
               <div className="card h-100 shadow-sm">
@@ -135,8 +147,23 @@ function FoodBank() {
         ))}
       </div>
 
-      {/* Static Text */}
-      <p className="text-center mt-4">Total Results: {filteredFoodBanks.length}</p>
+      {/* Pagination Controls */}
+      <div className="pagination d-flex justify-content-center mt-4">
+        {Array.from({ length: totalPages }, (_, index) => (
+          <button
+            key={index + 1}
+            onClick={() => handlePageChange(index + 1)}
+            className={`btn btn-primary mx-1 ${currentPage === index + 1 ? "active" : ""}`}
+          >
+            {index + 1}
+          </button>
+        ))}
+      </div>
+
+      {/* Results Counter */}
+      <p className="text-center mt-4">
+        Showing {indexOfFirstFoodBank + 1} - {Math.min(indexOfLastFoodBank, filteredFoodBanks.length)} of {filteredFoodBanks.length} total results
+      </p>
     </div>
   );
 }
