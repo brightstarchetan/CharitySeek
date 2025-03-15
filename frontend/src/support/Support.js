@@ -36,7 +36,7 @@ function FoodBank() {
         (bank) =>
           (selectedDistance === "All" || parseFloat(bank[3]) <= parseFloat(selectedDistance)) && 
           (selectedCity === "All" || bank[6] === selectedCity) &&
-          (selectedAmenity === "All" || bank[10] === selectedAmenity) &&  // Corrected Index for Amenities
+          (selectedAmenity === "All" || bank[10] === selectedAmenity) &&  
           (selectedState === "All" || bank[7] === selectedState) &&
           (selectedZip === "All" || bank[8].toString() === selectedZip)
       )
@@ -117,6 +117,17 @@ function FoodBank() {
                   <p><strong>State:</strong> {bank[7]}</p>
                   <p><strong>Zip:</strong> {bank[8]}</p>
                   <p><strong>Amenities:</strong> {bank[10]}</p>
+
+                  {/* Map Image */}
+                  {bank[12] && (
+                    <div className="mt-3">
+                      <img 
+                        src={bank[12]} 
+                        alt={`Map of ${bank[1]}`} 
+                        className="img-fluid rounded"
+                      />
+                    </div>
+                  )}
                 </div>
               </div>
             </Link>

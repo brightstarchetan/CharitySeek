@@ -1,6 +1,6 @@
 import React from "react";
 import { useParams } from "react-router-dom";
-import foodBanks from "../data/food_banks.json";
+
 
 const FoodBankDetails = () => {
   const { description } = useParams(); // Changed to fetch description from URL params
