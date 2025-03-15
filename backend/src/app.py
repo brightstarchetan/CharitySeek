@@ -15,7 +15,8 @@ db_config = {
 
 
 
-EVERY_ORG_API_URL = "https://partners.every.org/v0.2/browse/health"
+EVERY_ORG_API_URL = "https://partners.every.org/v0.2/browse/"
+EVERY_ORG_API_SPECIFIC_URL = "https://partners.every.org/v0.2/nonprofit/"
 EVERY_ORG_API_KEY = 'pk_live_872ce5faee7e7480cbae19428ede3856'
 
 app = Flask(__name__)
@@ -30,12 +31,13 @@ CORS(app)
 api = Api(app)
 db = SQLAlchemy(app)
 
-@app.route('/testing')
-def fetch_every_org_nonprofits():
+def fetch_every_org_nonprofits(category):
     """Fetch nonprofits from Every.org API."""
-    params = {"apiKey": EVERY_ORG_API_KEY, "take": 100}
+    #will figure out why increase take causes abort
+    params = {"apiKey": EVERY_ORG_API_KEY}
     try:
-        response = requests.get(EVERY_ORG_API_URL, params=params)
+        url = EVERY_ORG_API_URL + category
+        response = requests.get(url, params=params)
         if response.status_code == 200:
             return response.json().get("nonprofits", [])
         else:
@@ -43,42 +45,91 @@ def fetch_every_org_nonprofits():
     except requests.exceptions.RequestException as e:
         return {"error": str(e)}
 
-# def add_nonprofit_to_db():
-#     nonprofits = fetch_every_org_nonprofits() 
+def fetch_every_org_by_ein(ein):
+    """Fetch nonprofits from Every.org API."""
+    params = {"apiKey": EVERY_ORG_API_KEY}
+    try:
+        url = EVERY_ORG_API_SPECIFIC_URL + ein
+        response = requests.get(url, params=params)
+        if response.status_code == 200:
+            return response.json().get("data").get("nonprofit")
+        else:
+            return {"error": f"Failed to fetch data. Status code: {response.status_code}"}
+    except requests.exceptions.RequestException as e:
+        return {"error": str(e)}
+    
 
-@app.route('/everynonprofit')
+"""
+CREATE TABLE everynonprofit (
+    id int,
+    every_id text,
+    name text,
+    primary_slug text,
+    ein text,
+    is_disbursable boolean,
+    description text,
+    description_long text,
+    location_address text,
+    ntee_code text,
+    logo_cloudinary_id text,
+    cover_image_cloudinary_url text,
+    logo_url text,
+    profile_url text,
+    website_url text, 
+    cause text
+)
+"""
+@app.route('/testing')
+
 def add_nonprofit_to_db():
     """Fetch data from API and insert into the database"""
-    nonprofits = fetch_every_org_nonprofits()
-
-    if 'error' in nonprofits:
-        return {"error": "Failed to fetch data from API."}
-
+    categories = ["hunger", "environment", "community", "health", "youth"]
+    nonprofit_categories = ['food-security', 'environment', 'space', 'health', 'youth']
     added_count = 0
+    for index, category in enumerate(categories): 
 
-    for nonprofit in nonprofits:
-        # Check for duplicates based on EIN or Name
-        if not nonprofit.get("ein"):
-            continue
-        
-        existing_entry = Nonprofits.query.filter_by(ein=nonprofit.get("ein")).first()
+        nonprofits = fetch_every_org_nonprofits(nonprofit_categories[index])
 
-        if not existing_entry:
-            new_nonprofit = Nonprofits(
-                id=added_count,
-                ein=nonprofit.get("ein"),
-                name=nonprofit.get("name"),
-                description=nonprofit.get("description"),
-                profile_url=nonprofit.get("profileUrl"),
-                logo_url=nonprofit.get("logoUrl"),
-                cover_image_url=nonprofit.get("coverImageUrl"),
-                slug=nonprofit.get("slug"),
-                location=nonprofit.get("location"),
-                website_url=nonprofit.get("websiteUrl")
-            )
+        if 'error' in nonprofits:
+            return {"error": "Failed to fetch data from API." + category + str(index)}
+
+
+        for nonprofit in nonprofits:
+            # Check for duplicates based on EIN or Name
+            if not nonprofit.get("ein"):
+                continue
             
-            db.session.add(new_nonprofit)
-            added_count += 1
+            existing_entry = Nonprofits.query.filter_by(ein=nonprofit.get("ein")).first()
+
+            if not existing_entry:
+                detailed_nonprofit = fetch_every_org_by_ein(nonprofit.get("ein"))
+                
+                if 'error' in detailed_nonprofit:
+                    return {"error": "Failed to fetch fetailed data from API." + category + str(index)}
+                
+                
+
+                new_nonprofit = Nonprofits(
+                    id = added_count,
+                    every_id = detailed_nonprofit.get("id"),
+                    name = detailed_nonprofit.get("name"),
+                    primary_slug = detailed_nonprofit.get("primarySlug"),
+                    ein = detailed_nonprofit.get("ein"),
+                    is_disbursable = True,
+                    description = detailed_nonprofit.get("description"),
+                    description_long = detailed_nonprofit.get("descriptionLong"),
+                    location_address = detailed_nonprofit.get("locationAddress"),
+                    ntee_code = detailed_nonprofit.get("nteeCode"),
+                    logo_cloudinary_id = detailed_nonprofit.get("logoCloudinaryId"),
+                    cover_image_cloudinary_url = detailed_nonprofit.get("coverImageCloudinaryId"),
+                    logo_url = detailed_nonprofit.get("logoUrl"),
+                    profile_url = detailed_nonprofit.get("profileUrl"),
+                    website_url = detailed_nonprofit.get("websiteUrl"),   
+                    cause = category
+                )
+                
+                db.session.add(new_nonprofit)
+                added_count += 1
 
     try:
         db.session.commit()
@@ -90,28 +141,40 @@ def add_nonprofit_to_db():
 class Nonprofits(db.Model):
     __tablename__ = "everynonprofit"
     id = db.Column(db.Integer, primary_key=True)
-    ein = db.Column(db.String(15), nullable=True)
+    every_id = db.Column(db.String, nullable=True)
     name = db.Column(db.String(255), nullable=False)
+    primary_slug = db.Column(db.String(500), nullable=True)
+    ein = db.Column(db.String(15), nullable=True)
+    is_disbursable = db.Column(db.Boolean, nullable=True)
     description = db.Column(db.Text, nullable=True)
-    profile_url = db.Column(db.String(500), nullable=True)
+    description_long = db.Column(db.Text, nullable=True)
+    location_address = db.Column(db.Text, nullable=True)
+    ntee_code = db.Column(db.Text, nullable=True)
+    logo_cloudinary_id = db.Column(db.Text, nullable=True)
+    cover_image_cloudinary_url = db.Column(db.String(500), nullable=True)
     logo_url = db.Column(db.String(500), nullable=True)
-    cover_image_url = db.Column(db.String(500), nullable=True)
-    slug = db.Column(db.String(100), nullable=True)
-    location = db.Column(db.String(255), nullable=True)
-    website_url = db.Column(db.String(500), nullable=True)    
+    profile_url = db.Column(db.String(500), nullable=True)
+    website_url = db.Column(db.String(500), nullable=True)   
+    cause = db.Column(db.String(500), nullable=False) 
 
     def serialize(self):
         return {
-            "id": self.id,
-            "name": self.name,
-            "description": self.description,
-            "ein": self.ein,
-            "profile_url": self.profile_url,
-            "logo_url": self.logo_url,
-            "cover_image_url": self.cover_image_url,
-            "slug": self.slug,
-            "location": self.location,
-            "website_url": self.website_url,
+            "id" : self.id,
+            "every_id" : self.every_id,
+            "name" : self.name,
+            "primary_slug" : self.primary_slug,
+            "ein" : self.ein,
+            "is_disbursable" : self.is_disbursable,
+            "description" : self.description,
+            "description_long" : self.description_long,
+            "location_address" : self.location_address,
+            "ntee_code" : self.ntee_code,
+            "logo_cloudinary_id" : self.logo_cloudinary_id,
+            "cover_image_cloudinary_url" : self.cover_image_cloudinary_url,
+            "logo_url" : self.logo_url,
+            "profile_url" : self.profile_url,
+            "website_url" : self.website_url,
+            "cause" : self.cause 
         }
 
     
@@ -299,8 +362,6 @@ if __name__ == '__main__':
     with app.app_context():
         db.create_all()  # Ensure tables are created
     
-    # # api.add_resource(NonprofitList, '/api/nonprofits')
-    # result = add_nonprofit_to_db()
-    # print(result) # Checking if this is working or correct
+    add_nonprofit_to_db()
 
     app.run(host='0.0.0.0', port=5000, debug=True)
