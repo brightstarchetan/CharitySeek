@@ -57,7 +57,7 @@ Responsibilities: Assign and manage project issues, coordinate with team, lead m
 
 ## Data Sources:
 **All of our data sources are RESTful APIs**
-- **Every.org Charity API** – Provides detailed information on nonprofits, including mission statements, locations, and financial details.  
+- **Every.org Charity API** – Provides detailed information on nonprofits 
 - **ProPublica Nonprofit Explorer API** – Offers access to IRS data on nonprofits, including financial information and organizational details.  
 - **City of Austin Open Data Portal** – Contains datasets of nonprofit organizations that have formal agreements with Austin Public Health for the delivery of social services within the city.  
 
@@ -67,61 +67,57 @@ Responsibilities: Assign and manage project issues, coordinate with team, lead m
 
 ### 1. Nonprofit Organization
 **Attributes:**
-- Name  
-- Mission Statement  
-- Location (Austin neighborhood) 
-- Focus Area
-- Donation Support 
-- Website URL  
-- **Estimated Instances:** ~500 (localized to Austin)  
-- **Connections:** Linked to Volunteer Opportunities and Support Programs  
+- Cause  
+- Donations Enabled  
+- City  
+- State  
+- NTEE Code
+- **Estimated Instances:** ~70  
+- **Connections:** Linked to Nonprofit Organizations and Volunteering Program 
 
-**Media Types:**
-- Map  
-- Text Descriptions  
 
 ---
 
 ### 2. Volunteer Opportunity
 **Attributes:**
-- Title  
-- Description  
-- Location (Austin neighborhood)  
-- Date & Time  
-- Physical Demand
-- Skill Required
-- **Estimated Instances:** ~300  
+- Positions Remaining  
+- Age Limit  
+- Duration 
+- Date
+- Cause
+- **Estimated Instances:** ~100  
 - **Connections:** Linked to Nonprofit Organizations and Support Program
 
 **Media Types:**
 - Event image  
 - Text Descriptions 
+- Website link
 
 ---
 
-### 3. Support Program
+### 3. Food Banks
 **Attributes:**
-- Program Name  
-- Description  
-- Type (e.g., food assistance, shelter, education)  
-- Eligibility Requirements  
-- Language Support
-- Intensity Level
+- Distance to UT  
+- City  
+- State  
+- Zip  
+- Type of Support
 - **Estimated Instances:** ~200  
 - **Connections:** Linked to Nonprofit Organizations and Volunteering Program 
 
 **Media Types:**
-- Organization Logos  
-- Event Flyers  
+- Map image  
+- Website link  
+- Text descriptions
 
 ---
 
 ## Site Capabilities:
-- Search for Austin-based nonprofits by name, location, or cause.  
+- Search for nonprofits by name, location, or cause.  
 - Filter and sort organizations based on various attributes.  
 - Discover volunteering opportunities in Austin and their details.  
-- Find local nonprofit-run support programs that directly help underserved communities.  
-- View nonprofit details, including mission statements and program descriptions.  
+- Find local food banks that directly help underserved communities.  
+- View nonprofit details
 
 ---
 
