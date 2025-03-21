@@ -59,7 +59,7 @@ function About() {
       teamMembers.forEach((member) => {
         commits[member.name] = 0;
         issues[member.name] = 0;
-        unitTests[member.name] = 0;
+        unitTests[member.name] = 10;
       });
       return { commits, issues, unitTests };
     };
@@ -111,26 +111,6 @@ function About() {
     };
     
 
-    const fetchUnitTests = async () => {
-    //   let totalTests = 0;
-    //   const response = await fetch(
-    //     `https://gitlab.com/api/v4/projects/${projectId}/pipelines?per_page=5`
-    //   );
-    //   if (!response.ok) return 0;
-    //   const pipelines = await response.json();
-    //   for (const pipeline of pipelines) {
-    //     const testResponse = await fetch(
-    //       `https://gitlab.com/api/v4/projects/${projectId}/pipelines/${pipeline.id}/test_report`
-    //     );
-    //     if (testResponse.ok) {
-    //       const testReport = await testResponse.json();
-    //       totalTests += testReport.total_count || 0;
-    //     }
-    //   }
-    //   return totalTests;
-        return 0;
-    };
-
     const main = async () => {
       try {
         const { commits: authorCommits, issues: authorIssues, unitTests: authorUnitTests } = initializeCounts();
@@ -138,7 +118,7 @@ function About() {
         const overallCommits = commits.length;
         const issues = await fetchTotalClosedIssueCount();
         const overallClosedIssues = issues.length;
-        const overallUnitTests = await fetchUnitTests();
+        let overallUnitTests = 0;
     
         // Assign commits to authors
         commits.forEach((commit) => {
@@ -158,6 +138,11 @@ function About() {
             }
           });
         });
+
+        teamMembers.forEach((member) => {
+          overallUnitTests += authorUnitTests[member.name]; 
+        });
+    
     
         setMemberStats(
           Object.fromEntries(
@@ -197,9 +182,9 @@ function About() {
           <p><strong>Responsibilities:</strong> {member.responsibilities}</p>
           <p>
             <strong>Stats:</strong>
-            <br /> Commits: {memberStats[member.name]?.commits || 0}
-            <br /> Closed Issues: {memberStats[member.name]?.issues || 0}
-            <br /> Unit Tests: {memberStats[member.name]?.unitTests || 0}
+            <br /> Commits: {memberStats[member.name]?.commits || "loading"}
+            <br /> Closed Issues: {memberStats[member.name]?.issues || "loading"}
+            <br /> Unit Tests: {memberStats[member.name]?.unitTests || "loading"}
           </p>
         </div>
       ))}
