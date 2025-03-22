@@ -108,18 +108,12 @@ function NonProfit() {
                         onChange={(e) => setSelectedFocusArea(e.target.value)}
                     >
                         <option value="All">All</option>
-                        <option value="Education">Education</option>
-                        <option value="Health">Health</option>
-                        <option value="Environment">Environment</option>
-                        <option value="Animal Welfare">Animal Welfare</option>
-                        <option value="Arts & Culture">Arts & Culture</option>
-                        <option value="Human Services">Human Services</option>
-                        <option value="Public Safety">Public Safety</option>
-                        <option value="International">International</option>
-                        <option value="Religion">Religion</option>
-                        <option value="Mutual & Membership Benefit">
-                            Mutual & Membership Benefit
-                        </option>
+                        <option value="youth">Youth</option>
+                        <option value="health">Health</option>
+                        <option value="enviornment">Environment</option>
+                        <option value="hunger">Hunger</option>
+                        <option value="community">Community</option>
+                        <option value="general">General</option>
                     </select>
                 </div>
 

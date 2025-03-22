@@ -193,6 +193,8 @@ function About() {
 
       <h1 className="text-center mb-4">About</h1>
 
+      <h3 className="text-center">Meet the team behind CharitySeek!</h3>
+
       <div className="row">
           {teamMembers.map((member) => (
               <div className="col-md-4 mb-4" >
@@ -201,7 +203,7 @@ function About() {
           ))}
       </div>
 
-      <h4 className="text-center">Total Team Stats:</h4>
+      <h3 className="text-center">Total Team Stats:</h3>
       <p className="text-center">Commits: {overallStats?.commits || "loading"} | Closed Issues: {overallStats?.closedIssues || "loading"} | Unit Tests: {overallStats?.unitTests || "loading"}</p>
       <h2 className="text-center">About CharitySeek</h2>
         <p className="text-center">
