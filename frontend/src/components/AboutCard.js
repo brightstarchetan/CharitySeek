@@ -1,80 +1,58 @@
 import React from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import {
-    FaUsers,
-    FaHourglassHalf,
-    FaCalendarDay,
-    FaChild,
-    FaHandsHelping,
+    FaRuler,
+    FaCity,
+    FaMapMarkerAlt,
+    FaMapPin,
+    FaTag,
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
-function AboutCard({ member }) {
+function AboutCard({ member, memberStats}) {
     return (
         <div className="card shadow-sm mb-4">
-            <div className="card-header bg-primary text-white">
-                <Link
-                    to={`/volunteer/${member.id}`}
-                    className="text-white text-decoration-none"
-                >
-                    <h5
-                        className="card-title mb-0"
-                        style={{ minHeight: "5rem" }}
-                    >
-                        {volunteer.name}
-                    </h5>
-                </Link>
+
+            {/* member image*/ }
+            <img
+                src={member.photo}
+                alt={member.name}
+                className="img-fluid rounded-circle mx-auto d-block"
+                style={{ width: "150px", height: "150px", objectFit: "cover" }}
+            />
+
+            {/* member name */}
+            <div className="card-header bg-success text-white text-center">
+                <h5 className="card-title mb-0" style={{ minHeight: "2rem" }}>
+                {member.name}
+                </h5>
             </div>
+
             <div className="card-body" style={{ minHeight: "15rem" }}>
-                {[
-                    {
-                        icon: <FaUsers className="me-2 text-success" />,
-                        label: "Positions Remaining:",
-                        value: volunteer.positionsRemaining,
-                    },
-                    {
-                        icon: <FaChild className="me-2 text-warning" />,
-                        label: "Age Limit:",
-                        value: volunteer.ageLimit || "Not Specified",
-                    },
-                    {
-                        icon: <FaHourglassHalf className="me-2 text-info" />,
-                        label: "Duration:",
-                        value: `${volunteer.duration} minutes`,
-                    },
-                    {
-                        icon: <FaCalendarDay className="me-2 text-danger" />,
-                        label: "Date:",
-                        value: volunteer.date,
-                    },
-                    {
-                        icon: (
-                            <FaHandsHelping className="me-2 text-secondary" />
-                        ),
-                        label: "Cause:",
-                        value: volunteer.cause,
-                    },
-                ].map((item, index) => (
-                    <div key={index} className="d-flex align-items-center mb-2">
-                        {item.icon}
-                        <p className="mb-0 flex-grow-1 text-wrap">
-                            <strong>{item.label}</strong> {item.value}
-                        </p>
-                    </div>
-                ))}
+                <p className="card-text">
+                    <FaRuler className="me-2 text-primary" />
+                    <strong>Bio:</strong> {member.bio} 
+                </p>
+                <p className="card-text">
+                    <FaCity className="me-2 text-info" />
+                    <strong>Responsibilities:</strong> {member.responsibilities}
+                </p>
+                <p className="card-text">
+                    <FaMapMarkerAlt className="me-2 text-warning" />
+                    <strong>Commits:</strong> {memberStats[member.name]?.commits || "loading"}
+                </p>
+                <p className="card-text">
+                    <FaMapPin className="me-2 text-danger" />
+                    <strong>Closed Issues:</strong> {memberStats[member.name]?.issues || "loading"}
+                </p>
+                <p className="card-text">
+                    <FaTag className="me-2 text-secondary" />
+                    <strong>Unit Tests:</strong> {memberStats[member.name]?.unitTests || "loading"}
+                </p>
             </div>
-            <div className="card-footer text-center">
-                <a
-                    href={volunteer.url}
-                    className="btn btn-primary"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Sign Up
-                </a>
-            </div>
+            
         </div>
     );
 }
 
-export default VolunteerCard;
+export default AboutCard;

@@ -1,6 +1,8 @@
 // Credit to Homeless Aid for the gitlab API code 
 
 import React, { useState, useEffect } from "react";
+import AboutCard from "./components/AboutCard"; // Adjust the import path as needed
+
 
 function About() {
   const projectToken = "glpat-CqHb25BGG2CXmp-wej5t";
@@ -167,7 +169,7 @@ function About() {
 
   return (
     <div className="team-container" style={{ paddingTop: "80px" }}>
-      <h2 className="text-center">Team Members</h2>
+      {/* <h2 className="text-center">Team Members</h2>
       {teamMembers.map((member, index) => (
         <div key={index} className="team-member">
           <img
@@ -187,11 +189,22 @@ function About() {
             <br /> Unit Tests: {memberStats[member.name]?.unitTests || "loading"}
           </p>
         </div>
-      ))}
-      <h4>Total Team Stats:</h4>
-      <p>Commits: {overallStats.commits} | Closed Issues: {overallStats.closedIssues} | Unit Tests: {overallStats.unitTests}</p>
+      ))} */}
+
+      <h1 className="text-center mb-4">About</h1>
+
+      <div className="row">
+          {teamMembers.map((member) => (
+              <div className="col-md-4 mb-4" >
+                  <AboutCard member={member} memberStats={memberStats}/>
+              </div>
+          ))}
+      </div>
+
+      <h4 className="text-center">Total Team Stats:</h4>
+      <p className="text-center">Commits: {overallStats?.commits || "loading"} | Closed Issues: {overallStats?.closedIssues || "loading"} | Unit Tests: {overallStats?.unitTests || "loading"}</p>
       <h2 className="text-center">About CharitySeek</h2>
-        <p>
+        <p className="text-center">
           CharitySeek is a web application designed to bridge the gap between individuals who want to contribute to their community 
           and nonprofit organizations that need support. The platform provides a centralized hub for discovering and engaging with 
           nonprofits in Austin, Texas, enabling users to find opportunities for donations, volunteering, and accessing nonprofit-run 
@@ -202,8 +215,8 @@ function About() {
           fostering stronger connections within the Austin community.
         </p>
 
-        <h3>Data Integration and Tools Used</h3>
-        <p>
+        <h3 className="text-center">Data Integration and Tools Used</h3>
+        <p className="text-center"> 
           CharitySeek integrates multiple data sources to provide a comprehensive view of nonprofit activity in Austin. Our platform 
           utilizes the <strong>Every.org Charity API</strong> to access extensive information on nonprofit organizations, including 
           mission statements, financial details, and focus areas. Additionally, we incorporate data from the <strong>ProPublica 
@@ -211,7 +224,7 @@ function About() {
           further localize our dataset, we leverage the <strong>City of Austin Open Data Portal</strong>, which includes nonprofits 
           partnered with city programs to offer essential services such as food banks, housing assistance, and education initiatives.
         </p>
-        <p>
+        <p className="text-center">
           Our application is built using <strong>React.js</strong> for a dynamic user experience, styled with <strong>Bootstrap</strong> to  
           ensure responsiveness, and backed by a <strong>GitLab CI/CD pipeline</strong> for automated testing and deployment. We 
           use <strong>Postman API collections</strong> for API documentation and testing, ensuring seamless data retrieval and 
@@ -219,15 +232,15 @@ function About() {
           experience while maintaining up-to-date nonprofit information.
         </p>
 
-        <h3>Impact of Data Integration</h3>
-        <p>
+        <h3 className="text-center">Impact of Data Integration</h3>
+        <p className="text-center">
           One of the most compelling aspects of CharitySeek is its ability to unify disparate data sources into a single, 
           meaningful ecosystem. Traditionally, information about nonprofits, volunteer opportunities, and support programs is 
           scattered across different platforms, making it difficult for individuals to engage effectively with local organizations. 
           By aggregating data from national, state, and city-level sources, we create a richer, more accessible resource that 
           empowers users to make informed decisions. 
         </p>
-        <p>
+        <p className="text-center">
           A key insight from our integration is the <strong>relationship between nonprofit services and community needs</strong>. 
           For example, by linking volunteer opportunities with specific nonprofit programs, we highlight gaps where additional 
           support is required, such as food distribution initiatives that lack sufficient volunteers. This allows donors and 
