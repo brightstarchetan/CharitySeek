@@ -30,17 +30,17 @@ function VolunteerCard({ volunteer }) {
                     {
                         icon: <FaUsers className="me-2 text-success" />,
                         label: "Positions Remaining:",
-                        value: volunteer.positionsRemaining,
+                        value: volunteer.positions || "No spots remaining - Waitlist only",
                     },
                     {
                         icon: <FaChild className="me-2 text-warning" />,
                         label: "Age Limit:",
-                        value: volunteer.ageLimit || "Not Specified",
+                        value: volunteer.age_limit || "Not Specified",
                     },
                     {
                         icon: <FaHourglassHalf className="me-2 text-info" />,
                         label: "Duration:",
-                        value: `${volunteer.duration} minutes`,
+                        value: `${volunteer.duration_minutes} minutes`,
                     },
                     {
                         icon: <FaCalendarDay className="me-2 text-danger" />,

@@ -6,9 +6,11 @@ function NonProfit() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    const [selectedLocation, setSelectedLocation] = useState("All");
+    const [selectedCity, setSelectedCity] = useState("All");
+    const [selectedState, setSelectedState] = useState("All");
     const [selectedFocusArea, setSelectedFocusArea] = useState("All");
     const [selectedDonation, setSelectedDonation] = useState("All");
+    const [selectedOrder, setSelectedOrder] = useState(1);
 
     const [currentPage, setCurrentPage] = useState(1);
     const itemsPerPage = 9;
@@ -55,11 +57,12 @@ function NonProfit() {
 
     const filteredNonprofits = nonprofits.filter(
         (org) =>
-            (selectedLocation === "All" || org.city === selectedLocation) &&
+            (selectedCity === "All" || selectedCity === "" || org.city.toLowerCase() === selectedCity.toLowerCase()) &&
+            (selectedState === "All" || selectedState === "" || selectedState.toLowerCase() === org.state.toLowerCase()) &&
             (selectedFocusArea === "All" || org.cause === selectedFocusArea) &&
             (selectedDonation === "All" ||
                 (org.donationsEnabled ? "Yes" : "No") === selectedDonation)
-    );
+    ).sort((a, b) => (a.name.localeCompare(b.name)) * selectedOrder);
 
     const totalPages = Math.ceil(filteredNonprofits.length / itemsPerPage);
     const startIndex = (currentPage - 1) * itemsPerPage;
@@ -82,20 +85,29 @@ function NonProfit() {
             {/* Filtering Section */}
             <div className="row mb-4">
                 <div className="col-md-2">
+                        <label className="form-label text-nowrap">
+                            Filter by City:
+                        </label>
+                        <input
+                            className="form-input"
+                            defaultValue={"All"}
+                            value={selectedCity}
+                            onChange={(e) => setSelectedCity(e.target.value)}
+                        >
+                        </input>
+                    </div>
+
+                <div className="col-md-2">
                     <label className="form-label text-nowrap">
-                        Filter by Location:
+                        Filter by State:
                     </label>
-                    <select
-                        className="form-select"
-                        value={selectedLocation}
-                        onChange={(e) => setSelectedLocation(e.target.value)}
+                    <input
+                        className="form-input"
+                        defaultValue={"All"}
+                        value={selectedState}
+                        onChange={(e) => setSelectedState(e.target.value)}
                     >
-                        <option value="All">All</option>
-                        <option value="Austin">Austin</option>
-                        <option value="Dallas">Dallas</option>
-                        <option value="Houston">Houston</option>
-                        <option value="San Antonio">San Antonio</option>
-                    </select>
+                    </input>
                 </div>
 
                 <div className="col-md-2">
@@ -131,6 +143,20 @@ function NonProfit() {
                         <option value="No">No</option>
                     </select>
                 </div>
+
+                <div className="col-md-2">
+                    <label className="form-label text-nowrap">
+                            Sort by Name:
+                    </label>
+                    <select
+                        className="form-select"
+                        value={selectedOrder}
+                        onChange={(e) => setSelectedOrder(e.target.value)}
+                    >
+                        <option value="1">Ascending</option>
+                        <option value="-1">Descending</option>
+                    </select>
+                </div> 
             </div>
 
             {/* Nonprofit Cards */}

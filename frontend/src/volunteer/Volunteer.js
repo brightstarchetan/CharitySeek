@@ -6,6 +6,13 @@ function Volunteer() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
+    const [selectedCause, setSelectedCause] = useState("All");
+    const [selectedAgeLimit, setSelectedAgeLimit] = useState("All");
+    const [selectedDuration, setSelectedDuration] = useState("All");
+    const [selectedPositions, setSelectedPositions] = useState("All");
+    const [selectedOrder, setSelectedOrder] = useState(1);
+
+
     const [currentPage, setCurrentPage] = useState(1);
     const itemsPerPage = 9;
 
@@ -24,16 +31,27 @@ function Volunteer() {
                     name: item[2],
                     date: item[3],
                     time: item[4],
-                    positionsRemaining: item[5],
-                    ageLimit: item[6],
+                    positions: item[5],
+                    age_limit: item[6],
                     cause: item[7],
-                    day: item[8],
-                    dayNumber: item[9],
+                    day_abbr: item[8],
+                    day_num: item[9],
                     month: item[10],
                     year: item[11],
-                    duration: item[19], // Assuming duration is at index 19
+                    weekday_num: item[12],
+                    start_hour: item[13],
+                    start_minute: item[14],
+                    end_hour: item[15],
+                    end_minute: item[16],
+                    timezone: item[17],
+                    duration_minutes: item[18],
+                    positions_remaining: item[19],
+                    age_category: item[20],
+                    min_age: item[21],
+                    event_name: item[22],
                     location: item[23],
                     image: item[24],
+                    date_obj: new Date(item[11], item[10], item[9], item[13], item[14])
                 }));
                 setVolunteerOpportunities(opportunities);
                 setLoading(false);
@@ -45,12 +63,21 @@ function Volunteer() {
             });
     }, []);
 
-    const totalPages = Math.ceil(volunteerOpportunities.length / itemsPerPage);
+    const filteredOpportunities = volunteerOpportunities.filter(
+        (opportunity) =>
+            (selectedCause === "All" || opportunity.cause === selectedCause) &&
+            (selectedAgeLimit === "All" || (selectedAgeLimit === "Family Friendly" && opportunity.age_category === "Family Friendly")  || (opportunity.age_category === "Restricted" && opportunity.min_age <= parseInt(selectedAgeLimit))) &&
+            (selectedDuration === "All" || (opportunity.duration_minutes !== null && opportunity.duration_minutes <= parseInt(selectedDuration))) &&
+            (selectedPositions === "All" || (opportunity.positions_remaining !== null && opportunity.positions_remaining >= parseInt(selectedPositions)))
+    ).sort((a, b) => (a.date_obj - b.date_obj) * selectedOrder);
+    
+    const totalPages = Math.ceil(filteredOpportunities.length / itemsPerPage);
     const startIndex = (currentPage - 1) * itemsPerPage;
-    const currentItems = volunteerOpportunities.slice(
+    const currentItems = filteredOpportunities.slice(
         startIndex,
         startIndex + itemsPerPage
     );
+
 
     const handlePageChange = (page) => {
         setCurrentPage(page);
@@ -62,6 +89,99 @@ function Volunteer() {
     return (
         <div className="container my-4" style={{ paddingTop: "70px" }}>
             <h1 className="text-center mb-4">Volunteer Opportunities</h1>
+
+            {/* Filtering Section */}
+            <div className="row mb-4">
+                <div className="col-md-2">
+                    <label className="form-label text-nowrap">
+                        Filter by Focus Area:
+                    </label>
+                    <select
+                        className="form-select"
+                        value={selectedCause}
+                        onChange={(e) => setSelectedCause(e.target.value)}
+                    >
+                        <option value="All">All</option>
+                        <option value="youth">Youth</option>
+                        <option value="health">Health</option>
+                        <option value="enviornment">Environment</option>
+                        <option value="hunger">Hunger</option>
+                        <option value="community">Community</option>
+                        <option value="general">General</option>
+                    </select>
+                </div>
+
+                <div className="col-md-2">
+                    <label className="form-label text-nowrap">
+                        Filter by Age Limit:
+                    </label>
+                    <select
+                        className="form-select"
+                        value={selectedAgeLimit}
+                        onChange={(e) => setSelectedAgeLimit(e.target.value)}
+                    >
+                        <option value="All">All</option>
+                        <option value="Family Friendly">Family Friendly</option>
+                        <option value="12">12 and up</option>
+                        <option value="13">13 and up</option>
+                        <option value="16">16 and up</option>
+                        <option value="18">18 and up</option>
+                    </select>
+                </div>
+
+                <div className="col-md-2">
+                    <label className="form-label text-nowrap">
+                            Filter by Duration:
+                    </label>
+                    <select
+                        className="form-select"
+                        value={selectedDuration}
+                        onChange={(e) => setSelectedDuration(e.target.value)}
+                    >
+                        <option value="All">All</option>
+                        <option value="1">1 minute</option>
+                        <option value="5">5 minutes</option>
+                        <option value="10">10 minutes</option>
+                        <option value="15">15 minutes</option>
+                        <option value="30">30 minutes</option>
+                        <option value="60">1 hour</option>
+                        <option value="120">2 hours</option>
+                    </select>
+                </div>
+
+                <div className="col-md-2">
+                    <label className="form-label text-nowrap">
+                            Filter by Positions Remaining:
+                    </label>
+                    <select
+                        className="form-select"
+                        value={selectedPositions}
+                        onChange={(e) => setSelectedPositions(e.target.value)}
+                    >
+                        <option value="All">All</option>
+                        <option value="1">1 position</option>
+                        <option value="5">5 positions</option>
+                        <option value="10">10 positions</option>
+                        <option value="15">15 positions</option>
+                        <option value="30">30 positions</option>
+                        <option value="60">60 positions</option>
+                    </select>
+                </div>
+
+                <div className="col-md-2">
+                    <label className="form-label text-nowrap">
+                            Sort by Date:
+                    </label>
+                    <select
+                        className="form-select"
+                        value={selectedOrder}
+                        onChange={(e) => setSelectedOrder(e.target.value)}
+                    >
+                        <option value="1">Ascending</option>
+                        <option value="-1">Descending</option>
+                    </select>
+                </div>              
+            </div>
 
             <div className="row">
                 {currentItems.map((opportunity) => (
