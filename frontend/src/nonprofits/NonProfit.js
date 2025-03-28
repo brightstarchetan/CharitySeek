@@ -11,6 +11,7 @@ function NonProfit() {
     const [selectedFocusArea, setSelectedFocusArea] = useState("All");
     const [selectedDonation, setSelectedDonation] = useState("All");
     const [selectedOrder, setSelectedOrder] = useState(1);
+    const [searchTerm, setSearchTerm] = useState("");
 
     const [currentPage, setCurrentPage] = useState(1);
     const itemsPerPage = 9;
@@ -35,7 +36,7 @@ function NonProfit() {
                     return {
                         id: item[0],
                         name: item[2],
-                        cause: item[item.length - 1], // Correctly map the cause
+                        cause: item[item.length - 1],
                         donationsEnabled: item[5],
                         city: city,
                         state: state,
@@ -55,21 +56,26 @@ function NonProfit() {
             });
     }, []);
 
-    const filteredNonprofits = nonprofits.filter(
-        (org) =>
-            (selectedCity === "All" || selectedCity === "" || org.city.toLowerCase() === selectedCity.toLowerCase()) &&
-            (selectedState === "All" || selectedState === "" || selectedState.toLowerCase() === org.state.toLowerCase()) &&
-            (selectedFocusArea === "All" || org.cause === selectedFocusArea) &&
-            (selectedDonation === "All" ||
-                (org.donationsEnabled ? "Yes" : "No") === selectedDonation)
-    ).sort((a, b) => (a.name.localeCompare(b.name)) * selectedOrder);
+    // Update filtering logic to include searchTerm
+    const filteredNonprofits = nonprofits.filter((org) => {
+        const matchesCity = selectedCity === "All" || selectedCity === "" || org.city.toLowerCase() === selectedCity.toLowerCase();
+        const matchesState = selectedState === "All" || selectedState === "" || org.state.toLowerCase() === selectedState.toLowerCase();
+        const matchesFocusArea = selectedFocusArea === "All" || org.cause === selectedFocusArea;
+        const matchesDonation = selectedDonation === "All" || (org.donationsEnabled ? "Yes" : "No") === selectedDonation;
+        const lowerSearch = searchTerm.toLowerCase();
+        const matchesSearch =
+            searchTerm === "" ||
+            org.name.toLowerCase().includes(lowerSearch) ||
+            (org.description && org.description.toLowerCase().includes(lowerSearch)) ||
+            org.city.toLowerCase().includes(lowerSearch) ||
+            org.state.toLowerCase().includes(lowerSearch) ||
+            org.cause.toLowerCase().includes(lowerSearch);
+        return matchesCity && matchesState && matchesFocusArea && matchesDonation && matchesSearch;
+    }).sort((a, b) => (a.name.localeCompare(b.name)) * selectedOrder);
 
     const totalPages = Math.ceil(filteredNonprofits.length / itemsPerPage);
     const startIndex = (currentPage - 1) * itemsPerPage;
-    const currentItems = filteredNonprofits.slice(
-        startIndex,
-        startIndex + itemsPerPage
-    );
+    const currentItems = filteredNonprofits.slice(startIndex, startIndex + itemsPerPage);
 
     const handlePageChange = (page) => {
         setCurrentPage(page);
@@ -85,35 +91,35 @@ function NonProfit() {
             {/* Filtering Section */}
             <div className="row mb-4">
                 <div className="col-md-2">
-                        <label className="form-label text-nowrap">
-                            Filter by City:
-                        </label>
-                        <input
-                            className="form-input"
-                            defaultValue={"All"}
-                            value={selectedCity}
-                            onChange={(e) => setSelectedCity(e.target.value)}
-                        >
-                        </input>
-                    </div>
-
-                <div className="col-md-2">
-                    <label className="form-label text-nowrap">
-                        Filter by State:
-                    </label>
+                    <label className="form-label text-nowrap">Search:</label>
                     <input
-                        className="form-input"
-                        defaultValue={"All"}
+                        type="text"
+                        className="form-input rounded"
+                        placeholder="Enter keyword..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                    />
+                </div>
+                <div className="col-md-2">
+                    <label className="form-label text-nowrap">Filter by City:</label>
+                    <input
+                        type="text"
+                        className="form-input rounded"
+                        value={selectedCity}
+                        onChange={(e) => setSelectedCity(e.target.value)}
+                    />
+                </div>
+                <div className="col-md-2">
+                    <label className="form-label text-nowrap">Filter by State:</label>
+                    <input
+                        type="text"
+                        className="form-input rounded"
                         value={selectedState}
                         onChange={(e) => setSelectedState(e.target.value)}
-                    >
-                    </input>
+                    />
                 </div>
-
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">
-                        Filter by Focus Area:
-                    </label>
+                    <label className="form-label text-nowrap">Filter by Focus Area:</label>
                     <select
                         className="form-select"
                         value={selectedFocusArea}
@@ -128,11 +134,8 @@ function NonProfit() {
                         <option value="general">General</option>
                     </select>
                 </div>
-
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">
-                        Filter by Donation Support:
-                    </label>
+                    <label className="form-label text-nowrap">Filter by Donation Support:</label>
                     <select
                         className="form-select"
                         value={selectedDonation}
@@ -143,20 +146,17 @@ function NonProfit() {
                         <option value="No">No</option>
                     </select>
                 </div>
-
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">
-                            Sort by Name:
-                    </label>
+                    <label className="form-label text-nowrap">Sort by Name:</label>
                     <select
                         className="form-select"
                         value={selectedOrder}
-                        onChange={(e) => setSelectedOrder(e.target.value)}
+                        onChange={(e) => setSelectedOrder(Number(e.target.value))}
                     >
                         <option value="1">Ascending</option>
                         <option value="-1">Descending</option>
                     </select>
-                </div> 
+                </div>
             </div>
 
             {/* Nonprofit Cards */}
@@ -171,66 +171,30 @@ function NonProfit() {
             {/* Pagination Controls */}
             <nav>
                 <ul className="pagination justify-content-center">
-                    <li
-                        className={`page-item ${
-                            currentPage === 1 ? "disabled" : ""
-                        }`}
-                    >
-                        <button
-                            className="page-link"
-                            onClick={() => handlePageChange(1)}
-                        >
+                    <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
+                        <button className="page-link" onClick={() => handlePageChange(1)}>
                             First
                         </button>
                     </li>
-                    <li
-                        className={`page-item ${
-                            currentPage === 1 ? "disabled" : ""
-                        }`}
-                    >
-                        <button
-                            className="page-link"
-                            onClick={() => handlePageChange(currentPage - 1)}
-                        >
+                    <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
+                        <button className="page-link" onClick={() => handlePageChange(currentPage - 1)}>
                             Previous
                         </button>
                     </li>
                     {[...Array(totalPages)].map((_, index) => (
-                        <li
-                            key={index}
-                            className={`page-item ${
-                                currentPage === index + 1 ? "active" : ""
-                            }`}
-                        >
-                            <button
-                                className="page-link"
-                                onClick={() => handlePageChange(index + 1)}
-                            >
+                        <li key={index} className={`page-item ${currentPage === index + 1 ? "active" : ""}`}>
+                            <button className="page-link" onClick={() => handlePageChange(index + 1)}>
                                 {index + 1}
                             </button>
                         </li>
                     ))}
-                    <li
-                        className={`page-item ${
-                            currentPage === totalPages ? "disabled" : ""
-                        }`}
-                    >
-                        <button
-                            className="page-link"
-                            onClick={() => handlePageChange(currentPage + 1)}
-                        >
+                    <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
+                        <button className="page-link" onClick={() => handlePageChange(currentPage + 1)}>
                             Next
                         </button>
                     </li>
-                    <li
-                        className={`page-item ${
-                            currentPage === totalPages ? "disabled" : ""
-                        }`}
-                    >
-                        <button
-                            className="page-link"
-                            onClick={() => handlePageChange(totalPages)}
-                        >
+                    <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
+                        <button className="page-link" onClick={() => handlePageChange(totalPages)}>
                             Last
                         </button>
                     </li>
@@ -239,8 +203,9 @@ function NonProfit() {
 
             {/* Static Text */}
             <p className="text-center mt-4">
-                {filteredNonprofits.length} instances
+                Showing {startIndex + 1} - {Math.min(startIndex + itemsPerPage, filteredNonprofits.length)} of {filteredNonprofits.length} total results
             </p>
+
         </div>
     );
 }

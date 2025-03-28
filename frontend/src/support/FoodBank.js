@@ -7,6 +7,7 @@ function FoodBank() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
+    const [searchTerm, setSearchTerm] = useState("");
     const [selectedDistance, setSelectedDistance] = useState("All");
     const [selectedCity, setSelectedCity] = useState("All");
     const [selectedAmenity, setSelectedAmenity] = useState("All");
@@ -36,22 +37,43 @@ function FoodBank() {
     }, []);
 
     const filteredFoodBanks = Array.isArray(foodBanks)
-        ? foodBanks.filter(
-              (bank) =>
-                  (selectedDistance === "All" ||
-                      parseFloat(bank[3]) <= parseFloat(selectedDistance)) &&
-                  (selectedCity.toLowerCase() === "all" || bank[6].toLowerCase() === selectedCity.toLowerCase() || selectedCity === "") &&
-                  (selectedAmenity === "All" || bank[10] === selectedAmenity) &&
-                  (selectedState === "All" || bank[7] === selectedState) &&
-                  (selectedZip === "All" || bank[8].toString() === selectedZip || selectedZip === "")
-          )
+        ? foodBanks.filter((bank) => {
+              const matchesDistance =
+                  selectedDistance === "All" ||
+                  parseFloat(bank[3]) <= parseFloat(selectedDistance);
+              const matchesCity =
+                  selectedCity.toLowerCase() === "all" ||
+                  (bank[6] || "").toLowerCase() === selectedCity.toLowerCase() ||
+                  selectedCity === "";
+              const matchesAmenity =
+                  selectedAmenity === "All" || bank[10] === selectedAmenity;
+              const matchesState =
+                  selectedState === "All" || bank[7] === selectedState;
+              const matchesZip =
+                  selectedZip === "All" ||
+                  ((bank[8] ? bank[8].toString() : "").toLowerCase() === selectedZip.toLowerCase()) ||
+                  selectedZip === "";
+              const lowerSearch = searchTerm.toLowerCase();
+              const matchesSearch =
+                  searchTerm === "" ||
+                  (bank[1] || "").toLowerCase().includes(lowerSearch) ||
+                  (bank[6] || "").toLowerCase().includes(lowerSearch) ||
+                  (bank[7] || "").toLowerCase().includes(lowerSearch) ||
+                  (bank[8] ? bank[8].toString().toLowerCase() : "").includes(lowerSearch) ||
+                  (bank[10] || "").toLowerCase().includes(lowerSearch);
+              return (
+                  matchesDistance &&
+                  matchesCity &&
+                  matchesAmenity &&
+                  matchesState &&
+                  matchesZip &&
+                  matchesSearch
+              );
+          })
         : [];
-
-
 
     // Pagination Logic
     const totalPages = Math.ceil(filteredFoodBanks.length / itemsPerPage);
-
     const indexOfLastFoodBank = currentPage * itemsPerPage;
     const indexOfFirstFoodBank = indexOfLastFoodBank - itemsPerPage;
     const currentFoodBanks = filteredFoodBanks.slice(
@@ -70,12 +92,22 @@ function FoodBank() {
 
             {/* Filtering Section */}
             <div className="row mb-4">
+                {/* Search Bar */}
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">
-                        Filter by Distance:
-                    </label>
+                    <label className="form-label text-nowrap">Search:</label>
+                    <input
+                        type="text"
+                        className="form-input rounded"
+                        placeholder="Enter keyword..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                    />
+                </div>
+
+                <div className="col-md-2">
+                    <label className="form-label text-nowrap">Filter by Distance:</label>
                     <select
-                        className="form-select"
+                        className="form-select rounded"
                         value={selectedDistance}
                         onChange={(e) => setSelectedDistance(e.target.value)}
                     >
@@ -91,24 +123,19 @@ function FoodBank() {
                 </div>
 
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">
-                        Filter by City:
-                    </label>
+                    <label className="form-label text-nowrap">Filter by City:</label>
                     <input
-                        className="form-input"
-                        defaultValue={"All"}
+                        type="text"
+                        className="form-input rounded"
                         value={selectedCity}
                         onChange={(e) => setSelectedCity(e.target.value)}
-                    >
-                    </input>
+                    />
                 </div>
 
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">
-                        Filter by Amenity:
-                    </label>
+                    <label className="form-label text-nowrap">Filter by Amenity:</label>
                     <select
-                        className="form-select"
+                        className="form-select rounded"
                         value={selectedAmenity}
                         onChange={(e) => setSelectedAmenity(e.target.value)}
                     >
@@ -118,13 +145,10 @@ function FoodBank() {
                     </select>
                 </div>
 
-                
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">
-                        Filter by State:
-                    </label>
+                    <label className="form-label text-nowrap">Filter by State:</label>
                     <select
-                        className="form-select"
+                        className="form-select rounded"
                         value={selectedState}
                         onChange={(e) => setSelectedState(e.target.value)}
                     >
@@ -137,16 +161,13 @@ function FoodBank() {
                 </div>
 
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">
-                        Filter by Zip:
-                    </label>
+                    <label className="form-label text-nowrap">Filter by Zip:</label>
                     <input
-                        className="form-input"
+                        type="text"
+                        className="form-input rounded"
                         value={selectedZip}
-                        defaultValue={"All"}
                         onChange={(e) => setSelectedZip(e.target.value)}
-                    >
-                    </input>
+                    />
                 </div>
             </div>
 
@@ -173,66 +194,30 @@ function FoodBank() {
             {/* Pagination Controls */}
             <nav>
                 <ul className="pagination justify-content-center">
-                    <li
-                        className={`page-item ${
-                            currentPage === 1 ? "disabled" : ""
-                        }`}
-                    >
-                        <button
-                            className="page-link"
-                            onClick={() => handlePageChange(1)}
-                        >
+                    <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
+                        <button className="page-link" onClick={() => handlePageChange(1)}>
                             First
                         </button>
                     </li>
-                    <li
-                        className={`page-item ${
-                            currentPage === 1 ? "disabled" : ""
-                        }`}
-                    >
-                        <button
-                            className="page-link"
-                            onClick={() => handlePageChange(currentPage - 1)}
-                        >
+                    <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
+                        <button className="page-link" onClick={() => handlePageChange(currentPage - 1)}>
                             Previous
                         </button>
                     </li>
                     {[...Array(totalPages)].map((_, index) => (
-                        <li
-                            key={index}
-                            className={`page-item ${
-                                currentPage === index + 1 ? "active" : ""
-                            }`}
-                        >
-                            <button
-                                className="page-link"
-                                onClick={() => handlePageChange(index + 1)}
-                            >
+                        <li key={index} className={`page-item ${currentPage === index + 1 ? "active" : ""}`}>
+                            <button className="page-link" onClick={() => handlePageChange(index + 1)}>
                                 {index + 1}
                             </button>
                         </li>
                     ))}
-                    <li
-                        className={`page-item ${
-                            currentPage === totalPages ? "disabled" : ""
-                        }`}
-                    >
-                        <button
-                            className="page-link"
-                            onClick={() => handlePageChange(currentPage + 1)}
-                        >
+                    <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
+                        <button className="page-link" onClick={() => handlePageChange(currentPage + 1)}>
                             Next
                         </button>
                     </li>
-                    <li
-                        className={`page-item ${
-                            currentPage === totalPages ? "disabled" : ""
-                        }`}
-                    >
-                        <button
-                            className="page-link"
-                            onClick={() => handlePageChange(totalPages)}
-                        >
+                    <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
+                        <button className="page-link" onClick={() => handlePageChange(totalPages)}>
                             Last
                         </button>
                     </li>
