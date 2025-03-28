@@ -79,7 +79,6 @@ CREATE TABLE everynonprofit (
     cause text
 )
 """
-@app.route('/testing')
 
 def add_nonprofit_to_db():
     """Fetch data from API and insert into the database"""
@@ -92,7 +91,6 @@ def add_nonprofit_to_db():
 
         if 'error' in nonprofits:
             return {"error": "Failed to fetch data from API." + category + str(index)}
-
 
         for nonprofit in nonprofits:
             # Check for duplicates based on EIN or Name
@@ -107,8 +105,6 @@ def add_nonprofit_to_db():
                 if 'error' in detailed_nonprofit:
                     return {"error": "Failed to fetch fetailed data from API." + category + str(index)}
                 
-                
-
                 new_nonprofit = Nonprofits(
                     id = added_count,
                     every_id = detailed_nonprofit.get("id"),
@@ -137,6 +133,25 @@ def add_nonprofit_to_db():
     except Exception as e:
         db.session.rollback()
         return {"error": f"Data insertion failed: {str(e)}"}
+    
+@app.route('/test')
+def test_endpoint():
+    try:
+        response = requests.get("https://api.charityseek.me/api/volunteer")
+        if response.status_code != 200 or not response:
+            return {"error": "volunteer api can't be accessed"}
+        
+        response = requests.get("https://api.charityseek.me/api/nonprofits")
+        if response.status_code != 200 or not response:
+            return {"error": "nonprofit api can't be accessed"}
+        
+        response = requests.get("https://api.charityseek.me/api/foodbank")
+        if response.status_code != 200 or not response:
+            return {"error": "foodbank api can't be accessed"}
+        
+        return {"message": "api is healthy!"}
+    except requests.exceptions.RequestException as e:
+        return {"error": str(e)}
 
 class Nonprofits(db.Model):
     __tablename__ = "everynonprofit"
