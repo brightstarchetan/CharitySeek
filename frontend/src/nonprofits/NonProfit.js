@@ -57,21 +57,29 @@ function NonProfit() {
     }, []);
 
     // Update filtering logic to include searchTerm
-    const filteredNonprofits = nonprofits.filter((org) => {
+    const filteredNonprofits = nonprofits
+    .map((org) => {
         const matchesCity = selectedCity === "All" || selectedCity === "" || org.city.toLowerCase() === selectedCity.toLowerCase();
         const matchesState = selectedState === "All" || selectedState === "" || org.state.toLowerCase() === selectedState.toLowerCase();
         const matchesFocusArea = selectedFocusArea === "All" || org.cause === selectedFocusArea;
         const matchesDonation = selectedDonation === "All" || (org.donationsEnabled ? "Yes" : "No") === selectedDonation;
-        const lowerSearch = searchTerm.toLowerCase();
-        const matchesSearch =
-            searchTerm === "" ||
-            org.name.toLowerCase().includes(lowerSearch) ||
-            (org.description && org.description.toLowerCase().includes(lowerSearch)) ||
-            org.city.toLowerCase().includes(lowerSearch) ||
-            org.state.toLowerCase().includes(lowerSearch) ||
-            org.cause.toLowerCase().includes(lowerSearch);
-        return matchesCity && matchesState && matchesFocusArea && matchesDonation && matchesSearch;
-    }).sort((a, b) => (a.name.localeCompare(b.name)) * selectedOrder);
+
+        const lowerSearch = searchTerm.toLowerCase().trim();
+        const searchTokens = lowerSearch.split(/\s+/); // Split search term into tokens (words)
+
+        let matchCount = 0;
+        searchTokens.forEach(token => {
+            if (org.name.toLowerCase().includes(token)) matchCount++;
+            if (org.description && org.description.toLowerCase().includes(token)) matchCount++;
+            if (org.city.toLowerCase().includes(token)) matchCount++;
+            if (org.state.toLowerCase().includes(token)) matchCount++;
+            if (org.cause.toLowerCase().includes(token)) matchCount++;
+        });
+
+        return { ...org, matchCount, isVisible: matchesCity && matchesState && matchesFocusArea && matchesDonation };
+    })
+    .filter(org => org.isVisible && org.matchCount > 0) // Keep only those with at least one match
+    .sort((a, b) => b.matchCount - a.matchCount || a.name.localeCompare(b.name) * selectedOrder);
 
     const totalPages = Math.ceil(filteredNonprofits.length / itemsPerPage);
     const startIndex = (currentPage - 1) * itemsPerPage;
