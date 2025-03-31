@@ -1,0 +1,300 @@
+import React, { useState, useEffect } from "react";
+import VolunteerCard from "../components/VolunteerCard";
+import FoodBankCard from "../components/FoodBankCard";
+import NonprofitCard from "../components/NonprofitCard";
+
+function Search() {
+    const [query, setQuery] = useState("");
+    const [results, setResults] = useState([]);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
+
+    const fetchData = async () => {
+        try {
+            const [nonprofitsRes, volunteersRes, foodBanksRes] =
+                await Promise.all([
+                    fetch("https://api.charityseek.me/api/nonprofits").then(
+                        (res) => res.json()
+                    ),
+                    fetch("https://api.charityseek.me/api/volunteer").then(
+                        (res) => res.json()
+                    ),
+                    fetch("https://api.charityseek.me/api/foodbank").then(
+                        (res) => res.json()
+                    ),
+                ]);
+
+            return {
+                nonprofits: nonprofitsRes["nonprofits:"].map((item) => {
+                    const locationParts = item[8]
+                        ? item[8].split(",")
+                        : ["Unknown", "Unknown"];
+                    const city = locationParts[0];
+                    const state = locationParts[1]
+                        ? locationParts[1].trim().split(" ")[0]
+                        : "Unknown";
+                    return {
+                        id: item[0],
+                        type: "Nonprofit",
+                        name: item[2],
+                        cause: item[item.length - 1],
+                        donationsEnabled: item[5],
+                        city: city,
+                        state: state,
+                        nteeCode: item[9],
+                        description: item[6],
+                        imageUrl: item[12],
+                        website: item[14],
+                    };
+                }),
+                volunteers: volunteersRes["volunteer:"].map((item) => ({
+                    id: item[0],
+                    type: "Volunteer Opportunity",
+                    name: item[2],
+                    url: item[1],
+                    date: item[3],
+                    time: item[4],
+                    positions: item[5],
+                    age_limit: item[6],
+                    cause: item[7],
+                    day_abbr: item[8],
+                    day_num: item[9],
+                    month: item[10],
+                    year: item[11],
+                    weekday_num: item[12],
+                    start_hour: item[13],
+                    start_minute: item[14],
+                    end_hour: item[15],
+                    end_minute: item[16],
+                    timezone: item[17],
+                    duration_minutes: item[18],
+                    positions_remaining: item[19],
+                    age_category: item[20],
+                    min_age: item[21],
+                    event_name: item[22],
+                    location: item[23],
+                    image: item[24],
+                })),
+                foodBanks: foodBanksRes["foodbank:"].map((item) => ({
+                    id: item[0],
+                    type: "Food Bank",
+                    name: item[1],
+                    distance: item[3],
+                    city: item[6],
+                    state: item[7],
+                    zip: item[8],
+                    foodbankType: item[10],
+                    mapUrl: item[12],
+                })),
+            };
+        } catch (err) {
+            console.error("Error fetching data:", err);
+            throw err;
+        }
+    };
+
+    const handleSearch = async (e) => {
+        e.preventDefault();
+        setLoading(true);
+        setError(null);
+
+        try {
+            const data = await fetchData();
+            const allItems = [
+                ...data.nonprofits,
+                ...data.volunteers,
+                ...data.foodBanks,
+            ];
+
+            const tokens = query.toLowerCase().trim().split(/\s+/);
+
+            const scoredResults = allItems.map((item) => {
+                const name = item.name.toLowerCase();
+                const description = (item.description || "").toLowerCase();
+                const cause = (item.cause || "").toLowerCase();
+
+                let score = 0;
+
+                // Full phrase match
+                if (
+                    name.includes(query.toLowerCase()) ||
+                    description.includes(query.toLowerCase())
+                ) {
+                    score += 10;
+                }
+
+                // Multi-word matches
+                const multiWordMatches = tokens.filter(
+                    (token) =>
+                        name.includes(token) ||
+                        description.includes(token) ||
+                        cause.includes(token)
+                ).length;
+                score += multiWordMatches * 2;
+
+                // Single-word matches
+                const singleWordMatches = tokens.filter(
+                    (token) =>
+                        name.includes(token) ||
+                        description.includes(token) ||
+                        cause.includes(token)
+                ).length;
+                score += singleWordMatches;
+
+                return { ...item, score };
+            });
+
+            // Sort results by score (descending)
+            const sortedResults = scoredResults
+                .filter((item) => item.score > 0) // Exclude items with no matches
+                .sort((a, b) => b.score - a.score);
+
+            setResults(sortedResults);
+        } catch (err) {
+            setError("Failed to fetch data. Please try again.");
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const highlightMatch = (text, query) => {
+        if (!query || !text) {
+            return text;
+        }
+
+        const regex = new RegExp(`(${query})`, "gi");
+        const parts = text.split(regex);
+
+        return parts.map((part, index) => {
+            if (part.toLowerCase() === query.toLowerCase()) {
+                return (
+                    <mark key={index} style={{ backgroundColor: "yellow" }}>
+                        {part}
+                    </mark>
+                );
+            }
+            return part;
+        });
+    };
+
+    const renderCard = (result) => {
+        switch (result.type) {
+            case "Nonprofit":
+                return (
+                    <NonprofitCard
+                        key={result.id}
+                        nonprofit={{
+                            id: result.id,
+                            name: highlightMatch(result.name, query),
+                            cause: highlightMatch(result.cause, query),
+                            donationsEnabled: result.donationsEnabled,
+                            city: result.city,
+                            state: result.state,
+                            nteeCode: result.nteeCode,
+                            description: highlightMatch(
+                                result.description,
+                                query
+                            ),
+                            imageUrl: result.imageUrl,
+                            website: result.website,
+                        }}
+                    />
+                );
+            case "Volunteer Opportunity":
+                return (
+                    <VolunteerCard
+                        key={result.id}
+                        volunteer={{
+                            id: result.id,
+                            url: result.url,
+                            name: highlightMatch(result.name, query),
+                            date: result.date,
+                            time: result.time,
+                            positions: result.positions,
+                            age_limit: result.age_limit,
+                            cause: highlightMatch(result.cause, query),
+                            day_abbr: result.day_abbr,
+                            day_num: result.day_num,
+                            month: result.month,
+                            year: result.year,
+                            weekday_num: result.weekday_num,
+                            start_hour: result.start_hour,
+                            start_minute: result.start_minute,
+                            end_hour: result.end_hour,
+                            end_minute: result.end_minute,
+                            timezone: result.timezone,
+                            duration_minutes: result.duration_minutes,
+                            positions_remaining: result.positions_remaining,
+                            age_category: result.age_category,
+                            min_age: result.min_age,
+                            event_name: highlightMatch(
+                                result.event_name,
+                                query
+                            ),
+                            location: result.location,
+                            image: result.image,
+                        }}
+                    />
+                );
+            case "Food Bank":
+                return (
+                    <FoodBankCard
+                        key={result.id}
+                        support={{
+                            id: result.id,
+                            name: highlightMatch(result.name, query),
+                            distance: result.distance,
+                            city: result.city,
+                            state: result.state,
+                            zip: result.zip,
+                            foodbankType: result.foodbankType,
+                            mapUrl: result.mapUrl,
+                        }}
+                    />
+                );
+            default:
+                return null;
+        }
+    };
+
+    return (
+        <div className="container my-4" style={{ paddingTop: "70px" }}>
+            <h1 className="text-center mb-4">Search</h1>
+            <form onSubmit={handleSearch} className="mb-4">
+                <div className="input-group">
+                    <input
+                        type="text"
+                        className="form-control"
+                        placeholder="Search for nonprofits, volunteer opportunities, or food banks..."
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                    />
+                    <button type="submit" className="btn btn-primary">
+                        Search
+                    </button>
+                </div>
+            </form>
+            {loading && <p className="text-center">Loading...</p>}
+            {error && <p className="text-center text-danger">{error}</p>}
+            <div>
+                {results.length > 0 ? (
+                    <div className="row">
+                        {results.map((result) => (
+                            <div className="col-md-4 mb-4" key={result.id}>
+                                {renderCard(result)}
+                            </div>
+                        ))}
+                    </div>
+                ) : (
+                    !loading && (
+                        <p className="text-center text-muted">
+                            No results found.
+                        </p>
+                    )
+                )}
+            </div>
+        </div>
+    );
+}
+
+export default Search;
