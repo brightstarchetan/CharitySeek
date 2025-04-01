@@ -45,7 +45,10 @@ function NonprofitCard({ nonprofit }) {
                 </p>
                 <p className="card-text">
                     <FaCodeBranch className="me-2 text-secondary" />
-                    <strong>NTEE Code:</strong> {nonprofit.nteeCode}
+                    <strong>NTEE Code:</strong> {nonprofit.nteeCode}{" "}
+                    <small className="text-muted">
+                        (Classifies the nonprofit’s primary focus area per the National Taxonomy of Exempt Entities)
+                    </small>
                 </p>
             </div>
             <div className="card-footer text-center">
