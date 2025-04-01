@@ -28,6 +28,21 @@ function Home() {
                 Welcome to CharitySeek, the simplest way to find charities for
                 causes you care about!
             </h2>
+            {/* Add the Search card */}
+            <div className="col-12 mb-4">
+                    <Link
+                        to="/search"
+                        className="card text-decoration-none text-dark w-100 d-flex align-items-center justify-content-center"
+                        style={{
+                            borderRadius: "8px",
+                            boxShadow: "0 4px 8px rgba(0,0,0,0.1)",
+                            height: "100px",
+                        }}
+                    >
+                        <FaSearch className="me-2" size={24} />
+                        <h5 className="mb-0">Search</h5>
+                    </Link>
+                </div>
 
             <div className="row justify-content-center">
                 {charities.map((charity, index) => (
@@ -56,21 +71,7 @@ function Home() {
                     </div>
                 ))}
 
-                {/* Add the Search card */}
-                <div className="col-12 mb-4">
-                    <Link
-                        to="/search"
-                        className="card text-decoration-none text-dark w-100 d-flex align-items-center justify-content-center"
-                        style={{
-                            borderRadius: "8px",
-                            boxShadow: "0 4px 8px rgba(0,0,0,0.1)",
-                            height: "100px",
-                        }}
-                    >
-                        <FaSearch className="me-2" size={24} />
-                        <h5 className="mb-0">Search</h5>
-                    </Link>
-                </div>
+                
             </div>
         </div>
     );
