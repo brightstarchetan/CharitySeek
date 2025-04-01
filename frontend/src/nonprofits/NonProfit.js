@@ -243,7 +243,7 @@ function NonProfit() {
                         <option value="All">All</option>
                         <option value="youth">Youth</option>
                         <option value="health">Health</option>
-                        <option value="enviornment">Environment</option>
+                        <option value="environment">Environment</option>
                         <option value="hunger">Hunger</option>
                         <option value="community">Community</option>
                         <option value="general">General</option>
