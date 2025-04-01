@@ -158,6 +158,7 @@ function Search() {
                 } else if (item.type === "Volunteer Opportunity") {
                     // Volunteer Opportunity scoring
                     const {
+                        name,
                         positions_remaining,
                         age_limit,
                         duration_minutes,
@@ -165,7 +166,7 @@ function Search() {
                         cause,
                     } = item;
                     const searchableText =
-                        `${positions_remaining} ${age_limit} ${duration_minutes} ${date} ${cause}`.toLowerCase();
+                        `${name} ${positions_remaining} ${age_limit} ${duration_minutes} ${date} ${cause}`.toLowerCase();
 
                     if (searchableText.includes(query.toLowerCase())) {
                         score += 10;
@@ -203,7 +204,7 @@ function Search() {
 
         // Ensure text is a string before calling split
         if (typeof text !== "string") {
-            return String(text); // Convert to string if it's not
+            text = String(text); // Convert to string if it's not
         }
 
         const regex = new RegExp(`(${query})`, "gi");
@@ -231,14 +232,14 @@ function Search() {
                             id: result.id,
                             name: highlightMatch(result.name, query),
                             cause: highlightMatch(result.cause, query),
-                            donationsEnabled: result.donationsEnabled,
-                            city: result.city,
-                            state: result.state,
-                            nteeCode: highlightMatch(result.nteeCode, query),
-                            description: highlightMatch(
-                                result.description,
+                            donationsEnabled: highlightMatch(
+                                result.donationsEnabled,
                                 query
                             ),
+                            city: highlightMatch(result.city, query),
+                            state: highlightMatch(result.state, query),
+                            nteeCode: highlightMatch(result.nteeCode, query),
+                            description: result.description,
                             imageUrl: result.imageUrl,
                             website: result.website,
                         }}
@@ -259,8 +260,8 @@ function Search() {
                             cause: highlightMatch(result.cause, query),
                             day_abbr: result.day_abbr,
                             day_num: result.day_num,
-                            month: result.month,
-                            year: result.year,
+                            month: highlightMatch(result.month, query),
+                            year: highlightMatch(result.year, query),
                             weekday_num: result.weekday_num,
                             start_hour: result.start_hour,
                             start_minute: result.start_minute,
@@ -275,8 +276,11 @@ function Search() {
                                 result.positions_remaining,
                                 query
                             ),
-                            age_category: result.age_category,
-                            min_age: result.min_age,
+                            age_category: highlightMatch(
+                                result.age_category,
+                                query
+                            ),
+                            min_age: highlightMatch(result.min_age, query),
                             event_name: highlightMatch(
                                 result.event_name,
                                 query
@@ -293,11 +297,14 @@ function Search() {
                         support={{
                             id: result.id,
                             name: highlightMatch(result.name, query),
-                            distance: result.distance,
+                            distance: highlightMatch(result.distance, query),
                             city: highlightMatch(result.city, query),
                             state: highlightMatch(result.state, query),
                             zip: highlightMatch(result.zip, query),
-                            foodbankType: result.foodbankType,
+                            foodbankType: highlightMatch(
+                                result.foodbankType,
+                                query
+                            ),
                             mapUrl: result.mapUrl,
                         }}
                     />
