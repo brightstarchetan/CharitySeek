@@ -16,6 +16,27 @@ function NonProfit() {
     const [currentPage, setCurrentPage] = useState(1);
     const itemsPerPage = 9;
 
+    // Similar to the highlight function in your main search:
+    const highlightMatch = (text, query) => {
+        if (!query || !text) {
+            return text;
+        }
+
+        const regex = new RegExp(`(${query})`, "gi");
+        const parts = text.split(regex);
+
+        return parts.map((part, index) => {
+            if (part.toLowerCase() === query.toLowerCase()) {
+                return (
+                    <mark key={index} style={{ backgroundColor: "yellow" }}>
+                        {part}
+                    </mark>
+                );
+            }
+            return part;
+        });
+    };
+
     useEffect(() => {
         fetch("https://api.charityseek.me/api/nonprofits")
             .then((response) => {
@@ -33,6 +54,7 @@ function NonProfit() {
                     const state = locationParts[1]
                         ? locationParts[1].trim().split(" ")[0]
                         : "Unknown";
+
                     return {
                         id: item[0],
                         name: item[2],
@@ -56,30 +78,103 @@ function NonProfit() {
             });
     }, []);
 
-    // Update filtering logic to include searchTerm
+    // Include nteeCode in scoring logic
+    const getSearchScore = (org, query) => {
+        if (!query) return 1; // show item if no search query
+
+        const name = org.name?.toLowerCase() || "";
+        const description = org.description?.toLowerCase() || "";
+        const cause = org.cause?.toLowerCase() || "";
+        const city = org.city?.toLowerCase() || "";
+        const state = org.state?.toLowerCase() || "";
+        const nteeCode = org.nteeCode?.toLowerCase() || "";
+        const lowerQuery = query.toLowerCase();
+
+        // Split query into tokens for multi‐word matching
+        const tokens = lowerQuery.trim().split(/\s+/);
+
+        let score = 0;
+
+        // 1) Full phrase match (10 points)
+        if (
+            name.includes(lowerQuery) ||
+            description.includes(lowerQuery) ||
+            cause.includes(lowerQuery) ||
+            city.includes(lowerQuery) ||
+            state.includes(lowerQuery) ||
+            nteeCode.includes(lowerQuery)
+        ) {
+            score += 10;
+        }
+
+        // 2) Multi‐word matches (2 points each)
+        const multiWordMatches = tokens.filter((token) =>
+            name.includes(token) ||
+            description.includes(token) ||
+            cause.includes(token) ||
+            city.includes(token) ||
+            state.includes(token) ||
+            nteeCode.includes(token)
+        ).length;
+        score += multiWordMatches * 2;
+
+        // 3) Single‐word matches (1 point each)
+        const singleWordMatches = tokens.filter((token) =>
+            name.includes(token) ||
+            description.includes(token) ||
+            cause.includes(token) ||
+            city.includes(token) ||
+            state.includes(token) ||
+            nteeCode.includes(token)
+        ).length;
+        score += singleWordMatches;
+
+        return score;
+    };
+
+    // Filter and sort nonprofits
     const filteredNonprofits = nonprofits
-    .map((org) => {
-        const matchesCity = selectedCity === "All" || selectedCity === "" || org.city.toLowerCase() === selectedCity.toLowerCase();
-        const matchesState = selectedState === "All" || selectedState === "" || org.state.toLowerCase() === selectedState.toLowerCase();
-        const matchesFocusArea = selectedFocusArea === "All" || org.cause === selectedFocusArea;
-        const matchesDonation = selectedDonation === "All" || (org.donationsEnabled ? "Yes" : "No") === selectedDonation;
+        .map((org) => {
+            // city/state/focus/donation filters
+            const matchesCity =
+                selectedCity === "All" ||
+                selectedCity === "" ||
+                org.city.toLowerCase() === selectedCity.toLowerCase();
+            const matchesState =
+                selectedState === "All" ||
+                selectedState === "" ||
+                org.state.toLowerCase() === selectedState.toLowerCase();
+            const matchesFocusArea =
+                selectedFocusArea === "All" || org.cause === selectedFocusArea;
+            const matchesDonation =
+                selectedDonation === "All" ||
+                (org.donationsEnabled ? "Yes" : "No") === selectedDonation;
 
-        const lowerSearch = searchTerm.toLowerCase().trim();
-        const searchTokens = lowerSearch.split(/\s+/); // Split search term into tokens (words)
+            // search score
+            const score = getSearchScore(org, searchTerm);
 
-        let matchCount = 0;
-        searchTokens.forEach(token => {
-            if (org.name.toLowerCase().includes(token)) matchCount++;
-            if (org.description && org.description.toLowerCase().includes(token)) matchCount++;
-            if (org.city.toLowerCase().includes(token)) matchCount++;
-            if (org.state.toLowerCase().includes(token)) matchCount++;
-            if (org.cause.toLowerCase().includes(token)) matchCount++;
+            return {
+                ...org,
+                score,
+                isVisible: matchesCity && matchesState && matchesFocusArea && matchesDonation,
+            };
+        })
+        // Only keep items with score > 0 if there is a searchTerm
+        .filter((org) => {
+            if (!searchTerm) {
+                return org.isVisible;
+            } else {
+                return org.isVisible && org.score > 0;
+            }
+        })
+        // Sort by score descending, tie-break by name
+        .sort((a, b) => {
+            if (b.score !== a.score) {
+                return b.score - a.score;
+            } else {
+                return a.name.localeCompare(b.name) * selectedOrder;
+            }
         });
-
-        return { ...org, matchCount, isVisible: matchesCity && matchesState && matchesFocusArea && matchesDonation };
-    })
-    .filter(org => org.isVisible && org.matchCount > 0) // Keep only those with at least one match
-    .sort((a, b) => b.matchCount - a.matchCount || a.name.localeCompare(b.name) * selectedOrder);
 
     const totalPages = Math.ceil(filteredNonprofits.length / itemsPerPage);
     const startIndex = (currentPage - 1) * itemsPerPage;
@@ -105,7 +200,10 @@ function NonProfit() {
                         className="form-input rounded"
                         placeholder="Enter keyword..."
                         value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
+                        onChange={(e) => {
+                            setSearchTerm(e.target.value);
+                            setCurrentPage(1);
+                        }}
                     />
                 </div>
                 <div className="col-md-2">
@@ -114,7 +212,10 @@ function NonProfit() {
                         type="text"
                         className="form-input rounded"
                         value={selectedCity}
-                        onChange={(e) => setSelectedCity(e.target.value)}
+                        onChange={(e) => {
+                            setSelectedCity(e.target.value);
+                            setCurrentPage(1);
+                        }}
                     />
                 </div>
                 <div className="col-md-2">
@@ -123,7 +224,10 @@ function NonProfit() {
                         type="text"
                         className="form-input rounded"
                         value={selectedState}
-                        onChange={(e) => setSelectedState(e.target.value)}
+                        onChange={(e) => {
+                            setSelectedState(e.target.value);
+                            setCurrentPage(1);
+                        }}
                     />
                 </div>
                 <div className="col-md-2">
@@ -131,7 +235,10 @@ function NonProfit() {
                     <select
                         className="form-select"
                         value={selectedFocusArea}
-                        onChange={(e) => setSelectedFocusArea(e.target.value)}
+                        onChange={(e) => {
+                            setSelectedFocusArea(e.target.value);
+                            setCurrentPage(1);
+                        }}
                     >
                         <option value="All">All</option>
                         <option value="youth">Youth</option>
@@ -143,11 +250,16 @@ function NonProfit() {
                     </select>
                 </div>
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Filter by Donation Support:</label>
+                    <label className="form-label text-nowrap">
+                        Filter by Donation Support:
+                    </label>
                     <select
                         className="form-select"
                         value={selectedDonation}
-                        onChange={(e) => setSelectedDonation(e.target.value)}
+                        onChange={(e) => {
+                            setSelectedDonation(e.target.value);
+                            setCurrentPage(1);
+                        }}
                     >
                         <option value="All">All</option>
                         <option value="Yes">Yes</option>
@@ -159,7 +271,10 @@ function NonProfit() {
                     <select
                         className="form-select"
                         value={selectedOrder}
-                        onChange={(e) => setSelectedOrder(Number(e.target.value))}
+                        onChange={(e) => {
+                            setSelectedOrder(Number(e.target.value));
+                            setCurrentPage(1);
+                        }}
                     >
                         <option value="1">Ascending</option>
                         <option value="-1">Descending</option>
@@ -171,7 +286,18 @@ function NonProfit() {
             <div className="row">
                 {currentItems.map((org) => (
                     <div className="col-md-4 mb-4" key={org.id}>
-                        <NonprofitCard nonprofit={org} />
+                        <NonprofitCard
+                            nonprofit={{
+                                ...org,
+                                // Wrap fields in the highlight function
+                                name: highlightMatch(org.name, searchTerm),
+                                cause: highlightMatch(org.cause, searchTerm),
+                                description: highlightMatch(org.description, searchTerm),
+                                city: highlightMatch(org.city, searchTerm),
+                                state: highlightMatch(org.state, searchTerm),
+                                nteeCode: highlightMatch(org.nteeCode, searchTerm),
+                            }}
+                        />
                     </div>
                 ))}
             </div>
@@ -185,24 +311,49 @@ function NonProfit() {
                         </button>
                     </li>
                     <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
-                        <button className="page-link" onClick={() => handlePageChange(currentPage - 1)}>
+                        <button
+                            className="page-link"
+                            onClick={() => handlePageChange(currentPage - 1)}
+                        >
                             Previous
                         </button>
                     </li>
                     {[...Array(totalPages)].map((_, index) => (
-                        <li key={index} className={`page-item ${currentPage === index + 1 ? "active" : ""}`}>
-                            <button className="page-link" onClick={() => handlePageChange(index + 1)}>
+                        <li
+                            key={index}
+                            className={`page-item ${
+                                currentPage === index + 1 ? "active" : ""
+                            }`}
+                        >
+                            <button
+                                className="page-link"
+                                onClick={() => handlePageChange(index + 1)}
+                            >
                                 {index + 1}
                             </button>
                         </li>
                     ))}
-                    <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
-                        <button className="page-link" onClick={() => handlePageChange(currentPage + 1)}>
+                    <li
+                        className={`page-item ${
+                            currentPage === totalPages ? "disabled" : ""
+                        }`}
+                    >
+                        <button
+                            className="page-link"
+                            onClick={() => handlePageChange(currentPage + 1)}
+                        >
                             Next
                         </button>
                     </li>
-                    <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
-                        <button className="page-link" onClick={() => handlePageChange(totalPages)}>
+                    <li
+                        className={`page-item ${
+                            currentPage === totalPages ? "disabled" : ""
+                        }`}
+                    >
+                        <button
+                            className="page-link"
+                            onClick={() => handlePageChange(totalPages)}
+                        >
                             Last
                         </button>
                     </li>
@@ -211,9 +362,10 @@ function NonProfit() {
 
             {/* Static Text */}
             <p className="text-center mt-4">
-                Showing {startIndex + 1} - {Math.min(startIndex + itemsPerPage, filteredNonprofits.length)} of {filteredNonprofits.length} total results
+                Showing {startIndex + 1} -{" "}
+                {Math.min(startIndex + itemsPerPage, filteredNonprofits.length)} of{" "}
+                {filteredNonprofits.length} total results
             </p>
-
         </div>
     );
 }

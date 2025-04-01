@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import SupportCard from "../components/FoodBankCard";
+import FoodBankCard from "../components/FoodBankCard";
 
 function FoodBank() {
     const [foodBanks, setFoodBanks] = useState([]);
@@ -175,7 +175,7 @@ function FoodBank() {
             <div className="row">
                 {currentFoodBanks.map((bank) => (
                     <div className="col-md-4 mb-4" key={bank[0]}>
-                        <SupportCard
+                        <FoodBankCard
                             support={{
                                 id: bank[0],
                                 name: bank[1],
