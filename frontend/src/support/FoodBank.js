@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import SupportCard from "../components/FoodBankCard";
+import FoodBankCard from "../components/FoodBankCard";
 
 function FoodBank() {
     const [foodBanks, setFoodBanks] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
+    // Search and filter states
     const [searchTerm, setSearchTerm] = useState("");
     const [selectedDistance, setSelectedDistance] = useState("All");
     const [selectedCity, setSelectedCity] = useState("All");
@@ -14,6 +15,7 @@ function FoodBank() {
     const [selectedState, setSelectedState] = useState("All");
     const [selectedZip, setSelectedZip] = useState("All");
 
+    // Pagination
     const [currentPage, setCurrentPage] = useState(1);
     const itemsPerPage = 9;
 
@@ -27,7 +29,17 @@ function FoodBank() {
             })
             .then((data) => {
                 console.log("API Data:", data); // Debugging
-                setFoodBanks(data["foodbank:"] || []); // Corrected data extraction
+                setFoodBanks(
+                    data["foodbank:"].map((item) => ({
+                        ...item,
+                        foodbankType: item[10], // Ensure foodbankType is correctly mapped
+                        ...Object.fromEntries(
+                            Object.entries(data["foodbank:"][0] || {}).map(
+                                ([key, value], index) => [key, item[index]]
+                            )
+                        ),
+                    })) || []
+                ); // Corrected data extraction
                 setLoading(false);
             })
             .catch((err) => {
@@ -36,43 +48,98 @@ function FoodBank() {
             });
     }, []);
 
+    // Highlight function
+    const highlightMatch = (text, query) => {
+        if (!query || !text) {
+            return text;
+        }
+        const regex = new RegExp(`(${query})`, "gi");
+        const parts = text.split(regex);
+        return parts.map((part, index) => {
+            if (part.toLowerCase() === query.toLowerCase()) {
+                return (
+                    <mark key={index} style={{ backgroundColor: "yellow" }}>
+                        {part}
+                    </mark>
+                );
+            }
+            return part;
+        });
+    };
+
+    const getSearchScore = (bank, query) => {
+        if (!query) return 1;
+
+        const searchableText = Object.values(bank)
+            .filter((value) => typeof value === "string")
+            .join(" ")
+            .toLowerCase();
+
+        const lowerQuery = query.toLowerCase();
+        const tokens = lowerQuery.trim().split(/\s+/);
+
+        let score = 0;
+
+        if (searchableText.includes(lowerQuery)) {
+            score += 10;
+        }
+
+        tokens.forEach((token) => {
+            if (searchableText.includes(token)) {
+                score += 2;
+            }
+        });
+
+        return score;
+    };
+
+    // Include distance (bank[3]) in the match-count checks
     const filteredFoodBanks = Array.isArray(foodBanks)
-        ? foodBanks.filter((bank) => {
-              const matchesDistance =
-                  selectedDistance === "All" ||
-                  parseFloat(bank[3]) <= parseFloat(selectedDistance);
-              const matchesCity =
-                  selectedCity.toLowerCase() === "all" ||
-                  (bank[6] || "").toLowerCase() === selectedCity.toLowerCase() ||
-                  selectedCity === "";
-              const matchesAmenity =
-                  selectedAmenity === "All" || bank[10] === selectedAmenity;
-              const matchesState =
-                  selectedState === "All" || bank[7] === selectedState;
-              const matchesZip =
-                  selectedZip === "All" ||
-                  ((bank[8] ? bank[8].toString() : "").toLowerCase() === selectedZip.toLowerCase()) ||
-                  selectedZip === "";
-              const lowerSearch = searchTerm.toLowerCase();
-              const matchesSearch =
-                  searchTerm === "" ||
-                  (bank[1] || "").toLowerCase().includes(lowerSearch) ||
-                  (bank[6] || "").toLowerCase().includes(lowerSearch) ||
-                  (bank[7] || "").toLowerCase().includes(lowerSearch) ||
-                  (bank[8] ? bank[8].toString().toLowerCase() : "").includes(lowerSearch) ||
-                  (bank[10] || "").toLowerCase().includes(lowerSearch);
-              return (
-                  matchesDistance &&
-                  matchesCity &&
-                  matchesAmenity &&
-                  matchesState &&
-                  matchesZip &&
-                  matchesSearch
-              );
-          })
+        ? foodBanks
+              .map((bank) => {
+                  const matchesDistance =
+                      selectedDistance === "All" ||
+                      parseFloat(bank[3]) <= parseFloat(selectedDistance);
+                  const matchesCity =
+                      selectedCity.toLowerCase() === "all" ||
+                      (bank[6] || "").toLowerCase() ===
+                          selectedCity.toLowerCase() ||
+                      selectedCity === "";
+                  const matchesAmenity =
+                      selectedAmenity === "All" || bank[10] === selectedAmenity;
+                  const matchesState =
+                      selectedState === "All" || bank[7] === selectedState;
+                  const matchesZip =
+                      selectedZip === "All" ||
+                      (bank[8] ? bank[8].toString() : "").toLowerCase() ===
+                          selectedZip.toLowerCase() ||
+                      selectedZip === "";
+
+                  const score = getSearchScore(bank, searchTerm);
+
+                  return {
+                      ...bank,
+                      score,
+                      isVisible:
+                          matchesDistance &&
+                          matchesCity &&
+                          matchesAmenity &&
+                          matchesState &&
+                          matchesZip,
+                  };
+              })
+              .filter((bank) => {
+                  if (!searchTerm) {
+                      return bank.isVisible;
+                  } else {
+                      return bank.isVisible && bank.score > 0;
+                  }
+              })
+              // Sort descending by score (so more token matches come first)
+              .sort((a, b) => b.score - a.score)
         : [];
 
-    // Pagination Logic
+    // Pagination
     const totalPages = Math.ceil(filteredFoodBanks.length / itemsPerPage);
     const indexOfLastFoodBank = currentPage * itemsPerPage;
     const indexOfFirstFoodBank = indexOfLastFoodBank - itemsPerPage;
@@ -100,12 +167,17 @@ function FoodBank() {
                         className="form-input rounded"
                         placeholder="Enter keyword..."
                         value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
+                        onChange={(e) => {
+                            setSearchTerm(e.target.value);
+                            setCurrentPage(1);
+                        }}
                     />
                 </div>
 
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Filter by Distance:</label>
+                    <label className="form-label text-nowrap">
+                        Filter by Distance:
+                    </label>
                     <select
                         className="form-select rounded"
                         value={selectedDistance}
@@ -123,21 +195,31 @@ function FoodBank() {
                 </div>
 
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Filter by City:</label>
+                    <label className="form-label text-nowrap">
+                        Filter by City:
+                    </label>
                     <input
                         type="text"
                         className="form-input rounded"
                         value={selectedCity}
-                        onChange={(e) => setSelectedCity(e.target.value)}
+                        onChange={(e) => {
+                            setSelectedCity(e.target.value);
+                            setCurrentPage(1);
+                        }}
                     />
                 </div>
 
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Filter by Amenity:</label>
+                    <label className="form-label text-nowrap">
+                        Filter by Amenity:
+                    </label>
                     <select
                         className="form-select rounded"
                         value={selectedAmenity}
-                        onChange={(e) => setSelectedAmenity(e.target.value)}
+                        onChange={(e) => {
+                            setSelectedAmenity(e.target.value);
+                            setCurrentPage(1);
+                        }}
                     >
                         <option value="All">All</option>
                         <option value="Groceries">Groceries</option>
@@ -146,11 +228,16 @@ function FoodBank() {
                 </div>
 
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Filter by State:</label>
+                    <label className="form-label text-nowrap">
+                        Filter by State:
+                    </label>
                     <select
                         className="form-select rounded"
                         value={selectedState}
-                        onChange={(e) => setSelectedState(e.target.value)}
+                        onChange={(e) => {
+                            setSelectedState(e.target.value);
+                            setCurrentPage(1);
+                        }}
                     >
                         <option value="All">All</option>
                         <option value="TX">TX</option>
@@ -161,12 +248,17 @@ function FoodBank() {
                 </div>
 
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Filter by Zip:</label>
+                    <label className="form-label text-nowrap">
+                        Filter by Zip:
+                    </label>
                     <input
                         type="text"
                         className="form-input rounded"
                         value={selectedZip}
-                        onChange={(e) => setSelectedZip(e.target.value)}
+                        onChange={(e) => {
+                            setSelectedZip(e.target.value);
+                            setCurrentPage(1);
+                        }}
                     />
                 </div>
             </div>
@@ -175,16 +267,35 @@ function FoodBank() {
             <div className="row">
                 {currentFoodBanks.map((bank) => (
                     <div className="col-md-4 mb-4" key={bank[0]}>
-                        <SupportCard
+                        <FoodBankCard
                             support={{
                                 id: bank[0],
-                                name: bank[1],
-                                distance: bank[3],
-                                city: bank[6],
-                                state: bank[7],
-                                zip: bank[8],
-                                type: bank[10],
-                                mapUrl: bank[12] // Added map URL
+                                // Convert each field to string before highlighting
+                                name: highlightMatch(
+                                    String(bank[1] || ""),
+                                    searchTerm
+                                ),
+                                distance: highlightMatch(
+                                    String(bank[3] || ""),
+                                    searchTerm
+                                ),
+                                city: highlightMatch(
+                                    String(bank[6] || ""),
+                                    searchTerm
+                                ),
+                                state: highlightMatch(
+                                    String(bank[7] || ""),
+                                    searchTerm
+                                ),
+                                zip: highlightMatch(
+                                    String(bank[8] || ""),
+                                    searchTerm
+                                ),
+                                foodbankType: highlightMatch(
+                                    String(bank[10] || ""),
+                                    searchTerm
+                                ),
+                                mapUrl: bank[12],
                             }}
                         />
                     </div>
@@ -194,30 +305,66 @@ function FoodBank() {
             {/* Pagination Controls */}
             <nav>
                 <ul className="pagination justify-content-center">
-                    <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
-                        <button className="page-link" onClick={() => handlePageChange(1)}>
+                    <li
+                        className={`page-item ${
+                            currentPage === 1 ? "disabled" : ""
+                        }`}
+                    >
+                        <button
+                            className="page-link"
+                            onClick={() => handlePageChange(1)}
+                        >
                             First
                         </button>
                     </li>
-                    <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
-                        <button className="page-link" onClick={() => handlePageChange(currentPage - 1)}>
+                    <li
+                        className={`page-item ${
+                            currentPage === 1 ? "disabled" : ""
+                        }`}
+                    >
+                        <button
+                            className="page-link"
+                            onClick={() => handlePageChange(currentPage - 1)}
+                        >
                             Previous
                         </button>
                     </li>
                     {[...Array(totalPages)].map((_, index) => (
-                        <li key={index} className={`page-item ${currentPage === index + 1 ? "active" : ""}`}>
-                            <button className="page-link" onClick={() => handlePageChange(index + 1)}>
+                        <li
+                            key={index}
+                            className={`page-item ${
+                                currentPage === index + 1 ? "active" : ""
+                            }`}
+                        >
+                            <button
+                                className="page-link"
+                                onClick={() => handlePageChange(index + 1)}
+                            >
                                 {index + 1}
                             </button>
                         </li>
                     ))}
-                    <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
-                        <button className="page-link" onClick={() => handlePageChange(currentPage + 1)}>
+                    <li
+                        className={`page-item ${
+                            currentPage === totalPages ? "disabled" : ""
+                        }`}
+                    >
+                        <button
+                            className="page-link"
+                            onClick={() => handlePageChange(currentPage + 1)}
+                        >
                             Next
                         </button>
                     </li>
-                    <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
-                        <button className="page-link" onClick={() => handlePageChange(totalPages)}>
+                    <li
+                        className={`page-item ${
+                            currentPage === totalPages ? "disabled" : ""
+                        }`}
+                    >
+                        <button
+                            className="page-link"
+                            onClick={() => handlePageChange(totalPages)}
+                        >
                             Last
                         </button>
                     </li>
