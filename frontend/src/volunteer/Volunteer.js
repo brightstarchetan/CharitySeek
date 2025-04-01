@@ -13,8 +13,8 @@ function Volunteer() {
     const [selectedDuration, setSelectedDuration] = useState("All");
     const [selectedPositions, setSelectedPositions] = useState("All");
 
-    // Sort by date (1 = ascending, -1 = descending)
-    const [selectedOrder, setSelectedOrder] = useState(1);
+    // Sort by date (1 = ascending, -1 = descending, 0 = none)
+    const [selectedOrder, setSelectedOrder] = useState(0);
 
     // Pagination
     const [currentPage, setCurrentPage] = useState(1);
@@ -52,10 +52,10 @@ function Volunteer() {
                     id: item[0],
                     url: item[1],
                     name: item[2],
-                    date: item[3],             // e.g. "Tue, Mar 11, 2025"
-                    time: item[4],             // e.g. "1:00 PM - 3:00 PM"
+                    date: item[3], // e.g. "Tue, Mar 11, 2025"
+                    time: item[4], // e.g. "1:00 PM - 3:00 PM"
                     positions: item[5],
-                    age_limit: item[6],        // e.g. "Not Specified" or "18+"
+                    age_limit: item[6], // e.g. "Not Specified" or "18+"
                     cause: item[7],
                     day_abbr: item[8],
                     day_num: item[9],
@@ -75,7 +75,13 @@ function Volunteer() {
                     location: item[23],
                     image: item[24],
                     // Construct a date object for sorting by date
-                    date_obj: new Date(item[11], item[10] - 1, item[9], item[13], item[14]),
+                    date_obj: new Date(
+                        item[11],
+                        item[10] - 1,
+                        item[9],
+                        item[13],
+                        item[14]
+                    ),
                 }));
                 setVolunteerOpportunities(opportunities);
                 setLoading(false);
@@ -94,30 +100,48 @@ function Volunteer() {
             const searchTokens = lowerSearch.split(/\s+/);
             let matchCount = 0;
             searchTokens.forEach((token) => {
-                if ((opp.name || "").toLowerCase().includes(token)) matchCount++;
-                if ((opp.event_name || "").toLowerCase().includes(token)) matchCount++;
-                if ((opp.location || "").toLowerCase().includes(token)) matchCount++;
-                if ((opp.cause || "").toLowerCase().includes(token)) matchCount++;
-                if (String(opp.age_limit || "").toLowerCase().includes(token)) matchCount++;
+                if ((opp.name || "").toLowerCase().includes(token))
+                    matchCount++;
+                if ((opp.event_name || "").toLowerCase().includes(token))
+                    matchCount++;
+                if ((opp.location || "").toLowerCase().includes(token))
+                    matchCount++;
+                if ((opp.cause || "").toLowerCase().includes(token))
+                    matchCount++;
+                if (
+                    String(opp.age_limit || "")
+                        .toLowerCase()
+                        .includes(token)
+                )
+                    matchCount++;
             });
 
             // Filter logic (retain existing filters for cause, age limit, duration, positions)
-            const matchesCause = selectedCause === "All" || opp.cause === selectedCause;
+            const matchesCause =
+                selectedCause === "All" || opp.cause === selectedCause;
 
             const matchesAgeLimit =
                 selectedAgeLimit === "All" ||
-                (selectedAgeLimit === "Family Friendly" && opp.age_category === "Family Friendly") ||
-                (opp.age_category === "Restricted" && opp.min_age <= parseInt(selectedAgeLimit));
+                (selectedAgeLimit === "Family Friendly" &&
+                    opp.age_category === "Family Friendly") ||
+                (opp.age_category === "Restricted" &&
+                    opp.min_age <= parseInt(selectedAgeLimit));
 
             const matchesDuration =
                 selectedDuration === "All" ||
-                (opp.duration_minutes !== null && opp.duration_minutes <= parseInt(selectedDuration));
+                (opp.duration_minutes !== null &&
+                    opp.duration_minutes <= parseInt(selectedDuration));
 
             const matchesPositions =
                 selectedPositions === "All" ||
-                (opp.positions_remaining !== null && opp.positions_remaining >= parseInt(selectedPositions));
+                (opp.positions_remaining !== null &&
+                    opp.positions_remaining >= parseInt(selectedPositions));
 
-            const isVisible = matchesCause && matchesAgeLimit && matchesDuration && matchesPositions;
+            const isVisible =
+                matchesCause &&
+                matchesAgeLimit &&
+                matchesDuration &&
+                matchesPositions;
 
             return {
                 ...opp,
@@ -126,18 +150,26 @@ function Volunteer() {
             };
         })
         // Only show items that pass filters and (if a searchTerm is provided) have matchCount > 0
-        .filter((opp) => opp.isVisible && (searchTerm.trim() === "" ? true : opp.matchCount > 0))
+        .filter(
+            (opp) =>
+                opp.isVisible &&
+                (searchTerm.trim() === "" ? true : opp.matchCount > 0)
+        )
         // Sort primarily by matchCount (desc), then by date (asc/desc based on selectedOrder)
         .sort((a, b) => {
             const matchDiff = b.matchCount - a.matchCount;
             if (matchDiff !== 0) return matchDiff;
+            if (selectedOrder === 0) return 0; // No sorting
             return (a.date_obj - b.date_obj) * selectedOrder;
         });
 
     // Pagination
     const totalPages = Math.ceil(filteredOpportunities.length / itemsPerPage);
     const startIndex = (currentPage - 1) * itemsPerPage;
-    const currentItems = filteredOpportunities.slice(startIndex, startIndex + itemsPerPage);
+    const currentItems = filteredOpportunities.slice(
+        startIndex,
+        startIndex + itemsPerPage
+    );
 
     const handlePageChange = (page) => {
         setCurrentPage(page);
@@ -168,7 +200,9 @@ function Volunteer() {
                 </div>
 
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Filter by Focus Area:</label>
+                    <label className="form-label text-nowrap">
+                        Filter by Focus Area:
+                    </label>
                     <select
                         className="form-select rounded"
                         value={selectedCause}
@@ -179,16 +213,18 @@ function Volunteer() {
                     >
                         <option value="All">All</option>
                         <option value="youth">Youth</option>
-                        <option value="health">Health</option>
-                        <option value="enviornment">Environment</option>
-                        <option value="hunger">Hunger</option>
+                        {/* <option value="health">Health</option> */}
+                        <option value="environment">Environment</option>
+                        {/* <option value="hunger">Hunger</option> */}
                         <option value="community">Community</option>
                         <option value="general">General</option>
                     </select>
                 </div>
 
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Filter by Age Limit:</label>
+                    <label className="form-label text-nowrap">
+                        Filter by Age Limit:
+                    </label>
                     <select
                         className="form-select rounded"
                         value={selectedAgeLimit}
@@ -207,7 +243,9 @@ function Volunteer() {
                 </div>
 
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Filter by Duration:</label>
+                    <label className="form-label text-nowrap">
+                        Filter by Duration:
+                    </label>
                     <select
                         className="form-select rounded"
                         value={selectedDuration}
@@ -228,7 +266,9 @@ function Volunteer() {
                 </div>
 
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Filter by Positions Remaining:</label>
+                    <label className="form-label text-nowrap">
+                        Filter by Positions Remaining:
+                    </label>
                     <select
                         className="form-select rounded"
                         value={selectedPositions}
@@ -248,7 +288,9 @@ function Volunteer() {
                 </div>
 
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Sort by Date:</label>
+                    <label className="form-label text-nowrap">
+                        Sort by Date:
+                    </label>
                     <select
                         className="form-select rounded"
                         value={selectedOrder}
@@ -257,6 +299,7 @@ function Volunteer() {
                             setCurrentPage(1);
                         }}
                     >
+                        <option value="0">None</option>
                         <option value="1">Ascending</option>
                         <option value="-1">Descending</option>
                     </select>
@@ -271,11 +314,26 @@ function Volunteer() {
                             volunteer={{
                                 ...opp,
                                 // Wrap the five searchable fields with highlightMatch
-                                name: highlightMatch(opp.name || "", searchTerm),
-                                event_name: highlightMatch(opp.event_name || "", searchTerm),
-                                location: highlightMatch(opp.location || "", searchTerm),
-                                cause: highlightMatch(opp.cause || "", searchTerm),
-                                age_limit: highlightMatch(String(opp.age_limit || ""), searchTerm),
+                                name: highlightMatch(
+                                    opp.name || "",
+                                    searchTerm
+                                ),
+                                event_name: highlightMatch(
+                                    opp.event_name || "",
+                                    searchTerm
+                                ),
+                                location: highlightMatch(
+                                    opp.location || "",
+                                    searchTerm
+                                ),
+                                cause: highlightMatch(
+                                    opp.cause || "",
+                                    searchTerm
+                                ),
+                                age_limit: highlightMatch(
+                                    String(opp.age_limit || ""),
+                                    searchTerm
+                                ),
                             }}
                         />
                     </div>
@@ -285,12 +343,23 @@ function Volunteer() {
             {/* Pagination Controls */}
             <nav>
                 <ul className="pagination justify-content-center">
-                    <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
-                        <button className="page-link" onClick={() => handlePageChange(1)}>
+                    <li
+                        className={`page-item ${
+                            currentPage === 1 ? "disabled" : ""
+                        }`}
+                    >
+                        <button
+                            className="page-link"
+                            onClick={() => handlePageChange(1)}
+                        >
                             First
                         </button>
                     </li>
-                    <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
+                    <li
+                        className={`page-item ${
+                            currentPage === 1 ? "disabled" : ""
+                        }`}
+                    >
                         <button
                             className="page-link"
                             onClick={() => handlePageChange(currentPage - 1)}
@@ -301,7 +370,9 @@ function Volunteer() {
                     {[...Array(totalPages)].map((_, index) => (
                         <li
                             key={index}
-                            className={`page-item ${currentPage === index + 1 ? "active" : ""}`}
+                            className={`page-item ${
+                                currentPage === index + 1 ? "active" : ""
+                            }`}
                         >
                             <button
                                 className="page-link"
@@ -311,7 +382,11 @@ function Volunteer() {
                             </button>
                         </li>
                     ))}
-                    <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
+                    <li
+                        className={`page-item ${
+                            currentPage === totalPages ? "disabled" : ""
+                        }`}
+                    >
                         <button
                             className="page-link"
                             onClick={() => handlePageChange(currentPage + 1)}
@@ -319,7 +394,11 @@ function Volunteer() {
                             Next
                         </button>
                     </li>
-                    <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
+                    <li
+                        className={`page-item ${
+                            currentPage === totalPages ? "disabled" : ""
+                        }`}
+                    >
                         <button
                             className="page-link"
                             onClick={() => handlePageChange(totalPages)}
@@ -332,7 +411,12 @@ function Volunteer() {
 
             {/* Results Counter */}
             <p className="text-center mt-4">
-                Showing {startIndex + 1} - {Math.min(startIndex + itemsPerPage, filteredOpportunities.length)} of {filteredOpportunities.length} total results
+                Showing {startIndex + 1} -{" "}
+                {Math.min(
+                    startIndex + itemsPerPage,
+                    filteredOpportunities.length
+                )}{" "}
+                of {filteredOpportunities.length} total results
             </p>
         </div>
     );
