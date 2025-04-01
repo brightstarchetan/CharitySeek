@@ -20,6 +20,25 @@ function Volunteer() {
     const [currentPage, setCurrentPage] = useState(1);
     const itemsPerPage = 9;
 
+    // Highlight function (exact word matching similar to Ctrl+F)
+    const highlightMatch = (text, query) => {
+        if (!query || !text) {
+            return text;
+        }
+        const regex = new RegExp(`(${query})`, "gi");
+        const parts = text.split(regex);
+        return parts.map((part, index) => {
+            if (part.toLowerCase() === query.toLowerCase()) {
+                return (
+                    <mark key={index} style={{ backgroundColor: "yellow" }}>
+                        {part}
+                    </mark>
+                );
+            }
+            return part;
+        });
+    };
+
     useEffect(() => {
         fetch("https://api.charityseek.me/api/volunteer")
             .then((response) => {
@@ -33,10 +52,10 @@ function Volunteer() {
                     id: item[0],
                     url: item[1],
                     name: item[2],
-                    date: item[3],
-                    time: item[4],
+                    date: item[3],             // e.g. "Tue, Mar 11, 2025"
+                    time: item[4],             // e.g. "1:00 PM - 3:00 PM"
                     positions: item[5],
-                    age_limit: item[6],
+                    age_limit: item[6],        // e.g. "Not Specified" or "18+"
                     cause: item[7],
                     day_abbr: item[8],
                     day_num: item[9],
@@ -48,12 +67,12 @@ function Volunteer() {
                     end_hour: item[15],
                     end_minute: item[16],
                     timezone: item[17],
-                    duration_minutes: item[18],
+                    duration_minutes: item[18], // e.g. "Unknown" or a number
                     positions_remaining: item[19],
                     age_category: item[20],
                     min_age: item[21],
                     event_name: item[22],
-                    location: item[23],
+                    location: item[23],        // e.g. "Austin, Texas"
                     image: item[24],
                     // Construct a date object for sorting by date
                     date_obj: new Date(item[11], item[10] - 1, item[9], item[13], item[14]),
@@ -68,64 +87,69 @@ function Volunteer() {
             });
     }, []);
 
-    // Tokenize the search term and compute matchCount across fields
     const filteredOpportunities = volunteerOpportunities
-        .map((opportunity) => {
+        .map((opp) => {
+            // Convert the search term to lower case and split into tokens
             const lowerSearch = searchTerm.toLowerCase().trim();
-            const searchTokens = lowerSearch.split(/\s+/); // Split into tokens
+            const searchTokens = lowerSearch.split(/\s+/);
 
+            // Count matches across relevant fields
             let matchCount = 0;
             searchTokens.forEach((token) => {
-                if ((opportunity.name || "").toLowerCase().includes(token)) matchCount++;
-                if ((opportunity.event_name || "").toLowerCase().includes(token)) matchCount++;
-                if ((opportunity.location || "").toLowerCase().includes(token)) matchCount++;
-                if ((opportunity.cause || "").toLowerCase().includes(token)) matchCount++;
+                if ((opp.name || "").toLowerCase().includes(token)) matchCount++;
+                if ((opp.event_name || "").toLowerCase().includes(token)) matchCount++;
+                if ((opp.location || "").toLowerCase().includes(token)) matchCount++;
+                if ((opp.cause || "").toLowerCase().includes(token)) matchCount++;
+                
+                // If you want to match numeric or textual fields like date/time/positions, 
+                // convert them to strings:
+                if (String(opp.date || "").toLowerCase().includes(token)) matchCount++;
+                if (String(opp.time || "").toLowerCase().includes(token)) matchCount++;
+                if (String(opp.positions_remaining || "").toLowerCase().includes(token)) matchCount++;
+                if (String(opp.age_limit || "").toLowerCase().includes(token)) matchCount++;
+                if (String(opp.duration_minutes || "").toLowerCase().includes(token)) matchCount++;
             });
 
-            // Check if the other filters match
+            // Filter logic
             const matchesCause =
-                selectedCause === "All" || opportunity.cause === selectedCause;
+                selectedCause === "All" || opp.cause === selectedCause;
 
             const matchesAgeLimit =
                 selectedAgeLimit === "All" ||
                 (selectedAgeLimit === "Family Friendly" &&
-                    opportunity.age_category === "Family Friendly") ||
-                (opportunity.age_category === "Restricted" &&
-                    opportunity.min_age <= parseInt(selectedAgeLimit));
+                    opp.age_category === "Family Friendly") ||
+                (opp.age_category === "Restricted" &&
+                    opp.min_age <= parseInt(selectedAgeLimit));
 
             const matchesDuration =
                 selectedDuration === "All" ||
-                (opportunity.duration_minutes !== null &&
-                    opportunity.duration_minutes <= parseInt(selectedDuration));
+                (opp.duration_minutes !== null &&
+                    opp.duration_minutes <= parseInt(selectedDuration));
 
             const matchesPositions =
                 selectedPositions === "All" ||
-                (opportunity.positions_remaining !== null &&
-                    opportunity.positions_remaining >= parseInt(selectedPositions));
+                (opp.positions_remaining !== null &&
+                    opp.positions_remaining >= parseInt(selectedPositions));
 
-            // We will use 'isVisible' to keep track of whether the opportunity
-            // passes the filter conditions (excluding the search matchCount)
-            const isVisible =
-                matchesCause && matchesAgeLimit && matchesDuration && matchesPositions;
+            const isVisible = matchesCause && matchesAgeLimit && matchesDuration && matchesPositions;
 
             return {
-                ...opportunity,
+                ...opp,
                 matchCount,
                 isVisible,
             };
         })
-        // Filter out items that do not match filters or have zero matches for the search
+        // Only show items that pass filters and, if a searchTerm is provided, have matchCount > 0
         .filter((opp) => opp.isVisible && (searchTerm.trim() === "" ? true : opp.matchCount > 0))
-        // Sort primarily by matchCount (descending), then by date (ascending/descending)
+        // Sort by matchCount (desc), then by date (asc/desc)
         .sort((a, b) => {
-            // Sort by matchCount descending
             const matchDiff = b.matchCount - a.matchCount;
             if (matchDiff !== 0) return matchDiff;
-            // Tie-breaker by date_obj with user-specified order
-            // (earlier date first if selectedOrder === 1, later date first if -1)
+            // tie-break by date
             return (a.date_obj - b.date_obj) * selectedOrder;
         });
 
+    // Pagination
     const totalPages = Math.ceil(filteredOpportunities.length / itemsPerPage);
     const startIndex = (currentPage - 1) * itemsPerPage;
     const currentItems = filteredOpportunities.slice(startIndex, startIndex + itemsPerPage);
@@ -153,7 +177,7 @@ function Volunteer() {
                         value={searchTerm}
                         onChange={(e) => {
                             setSearchTerm(e.target.value);
-                            setCurrentPage(1); // Reset to first page on new search
+                            setCurrentPage(1);
                         }}
                     />
                 </div>
@@ -256,9 +280,38 @@ function Volunteer() {
 
             {/* Volunteer Cards */}
             <div className="row">
-                {currentItems.map((opportunity) => (
-                    <div className="col-md-4 mb-4" key={opportunity.id}>
-                        <VolunteerCard volunteer={opportunity} />
+                {currentItems.map((opp) => (
+                    <div className="col-md-4 mb-4" key={opp.id}>
+                        <VolunteerCard
+                            volunteer={{
+                                ...opp,
+                                // Wrap textual fields in highlightMatch to highlight any exact matches
+                                name: highlightMatch(opp.name || "", searchTerm),
+                                event_name: highlightMatch(opp.event_name || "", searchTerm),
+                                location: highlightMatch(opp.location || "", searchTerm),
+                                cause: highlightMatch(opp.cause || "", searchTerm),
+                                positions_remaining: highlightMatch(
+                                    String(opp.positions_remaining ?? ""),
+                                    searchTerm
+                                ),
+                                age_limit: highlightMatch(
+                                    String(opp.age_limit ?? ""),
+                                    searchTerm
+                                ),
+                                date: highlightMatch(
+                                    String(opp.date ?? ""),
+                                    searchTerm
+                                ),
+                                time: highlightMatch(
+                                    String(opp.time ?? ""),
+                                    searchTerm
+                                ),
+                                duration_minutes: highlightMatch(
+                                    String(opp.duration_minutes ?? ""),
+                                    searchTerm
+                                ),
+                            }}
+                        />
                     </div>
                 ))}
             </div>
@@ -301,7 +354,10 @@ function Volunteer() {
                         </button>
                     </li>
                     <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
-                        <button className="page-link" onClick={() => handlePageChange(totalPages)}>
+                        <button
+                            className="page-link"
+                            onClick={() => handlePageChange(totalPages)}
+                        >
                             Last
                         </button>
                     </li>
