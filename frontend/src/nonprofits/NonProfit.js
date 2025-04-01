@@ -66,6 +66,11 @@ function NonProfit() {
                         description: item[6],
                         imageUrl: item[12],
                         website: item[14],
+                        ...Object.fromEntries(
+                            Object.entries(data["nonprofits:"][0] || {}).map(
+                                ([key, value], index) => [key, item[index]]
+                            )
+                        ),
                     };
                 });
                 setNonprofits(nonprofitsData);
@@ -78,56 +83,28 @@ function NonProfit() {
             });
     }, []);
 
-    // Include nteeCode in scoring logic
     const getSearchScore = (org, query) => {
-        if (!query) return 1; // show item if no search query
+        if (!query) return 1;
 
-        const name = org.name?.toLowerCase() || "";
-        const description = org.description?.toLowerCase() || "";
-        const cause = org.cause?.toLowerCase() || "";
-        const city = org.city?.toLowerCase() || "";
-        const state = org.state?.toLowerCase() || "";
-        const nteeCode = org.nteeCode?.toLowerCase() || "";
+        const searchableText = Object.values(org)
+            .filter((value) => typeof value === "string")
+            .join(" ")
+            .toLowerCase();
+
         const lowerQuery = query.toLowerCase();
-
-        // Split query into tokens for multi‐word matching
         const tokens = lowerQuery.trim().split(/\s+/);
 
         let score = 0;
 
-        // 1) Full phrase match (10 points)
-        if (
-            name.includes(lowerQuery) ||
-            description.includes(lowerQuery) ||
-            cause.includes(lowerQuery) ||
-            city.includes(lowerQuery) ||
-            state.includes(lowerQuery) ||
-            nteeCode.includes(lowerQuery)
-        ) {
+        if (searchableText.includes(lowerQuery)) {
             score += 10;
         }
 
-        // 2) Multi‐word matches (2 points each)
-        const multiWordMatches = tokens.filter((token) =>
-            name.includes(token) ||
-            description.includes(token) ||
-            cause.includes(token) ||
-            city.includes(token) ||
-            state.includes(token) ||
-            nteeCode.includes(token)
-        ).length;
-        score += multiWordMatches * 2;
-
-        // 3) Single‐word matches (1 point each)
-        const singleWordMatches = tokens.filter((token) =>
-            name.includes(token) ||
-            description.includes(token) ||
-            cause.includes(token) ||
-            city.includes(token) ||
-            state.includes(token) ||
-            nteeCode.includes(token)
-        ).length;
-        score += singleWordMatches;
+        tokens.forEach((token) => {
+            if (searchableText.includes(token)) {
+                score += 2;
+            }
+        });
 
         return score;
     };
@@ -156,7 +133,11 @@ function NonProfit() {
             return {
                 ...org,
                 score,
-                isVisible: matchesCity && matchesState && matchesFocusArea && matchesDonation,
+                isVisible:
+                    matchesCity &&
+                    matchesState &&
+                    matchesFocusArea &&
+                    matchesDonation,
             };
         })
         // Only keep items with score > 0 if there is a searchTerm
@@ -178,7 +159,10 @@ function NonProfit() {
 
     const totalPages = Math.ceil(filteredNonprofits.length / itemsPerPage);
     const startIndex = (currentPage - 1) * itemsPerPage;
-    const currentItems = filteredNonprofits.slice(startIndex, startIndex + itemsPerPage);
+    const currentItems = filteredNonprofits.slice(
+        startIndex,
+        startIndex + itemsPerPage
+    );
 
     const handlePageChange = (page) => {
         setCurrentPage(page);
@@ -207,7 +191,9 @@ function NonProfit() {
                     />
                 </div>
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Filter by City:</label>
+                    <label className="form-label text-nowrap">
+                        Filter by City:
+                    </label>
                     <input
                         type="text"
                         className="form-input rounded"
@@ -219,7 +205,9 @@ function NonProfit() {
                     />
                 </div>
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Filter by State:</label>
+                    <label className="form-label text-nowrap">
+                        Filter by State:
+                    </label>
                     <input
                         type="text"
                         className="form-input rounded"
@@ -231,7 +219,9 @@ function NonProfit() {
                     />
                 </div>
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Filter by Focus Area:</label>
+                    <label className="form-label text-nowrap">
+                        Filter by Focus Area:
+                    </label>
                     <select
                         className="form-select"
                         value={selectedFocusArea}
@@ -267,7 +257,9 @@ function NonProfit() {
                     </select>
                 </div>
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Sort by Name:</label>
+                    <label className="form-label text-nowrap">
+                        Sort by Name:
+                    </label>
                     <select
                         className="form-select"
                         value={selectedOrder}
@@ -292,10 +284,16 @@ function NonProfit() {
                                 // Wrap fields in the highlight function
                                 name: highlightMatch(org.name, searchTerm),
                                 cause: highlightMatch(org.cause, searchTerm),
-                                description: highlightMatch(org.description, searchTerm),
+                                description: highlightMatch(
+                                    org.description,
+                                    searchTerm
+                                ),
                                 city: highlightMatch(org.city, searchTerm),
                                 state: highlightMatch(org.state, searchTerm),
-                                nteeCode: highlightMatch(org.nteeCode, searchTerm),
+                                nteeCode: highlightMatch(
+                                    org.nteeCode,
+                                    searchTerm
+                                ),
                             }}
                         />
                     </div>
@@ -305,12 +303,23 @@ function NonProfit() {
             {/* Pagination Controls */}
             <nav>
                 <ul className="pagination justify-content-center">
-                    <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
-                        <button className="page-link" onClick={() => handlePageChange(1)}>
+                    <li
+                        className={`page-item ${
+                            currentPage === 1 ? "disabled" : ""
+                        }`}
+                    >
+                        <button
+                            className="page-link"
+                            onClick={() => handlePageChange(1)}
+                        >
                             First
                         </button>
                     </li>
-                    <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
+                    <li
+                        className={`page-item ${
+                            currentPage === 1 ? "disabled" : ""
+                        }`}
+                    >
                         <button
                             className="page-link"
                             onClick={() => handlePageChange(currentPage - 1)}
@@ -363,8 +372,8 @@ function NonProfit() {
             {/* Static Text */}
             <p className="text-center mt-4">
                 Showing {startIndex + 1} -{" "}
-                {Math.min(startIndex + itemsPerPage, filteredNonprofits.length)} of{" "}
-                {filteredNonprofits.length} total results
+                {Math.min(startIndex + itemsPerPage, filteredNonprofits.length)}{" "}
+                of {filteredNonprofits.length} total results
             </p>
         </div>
     );
