@@ -8,6 +8,8 @@ function Search() {
     const [results, setResults] = useState([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
+    const [currentPage, setCurrentPage] = useState(1);
+    const itemsPerPage = 9;
 
     const fetchData = async () => {
         try {
@@ -98,6 +100,7 @@ function Search() {
         e.preventDefault();
         setLoading(true);
         setError(null);
+        setCurrentPage(1); // Reset to the first page on new search
 
         try {
             const data = await fetchData();
@@ -255,7 +258,7 @@ function Search() {
                             name: highlightMatch(result.name, query),
                             date: highlightMatch(result.date, query),
                             time: result.time,
-                            positions: result.positions,
+                            positions: highlightMatch(result.positions, query),
                             age_limit: highlightMatch(result.age_limit, query),
                             cause: highlightMatch(result.cause, query),
                             day_abbr: result.day_abbr,
@@ -314,6 +317,14 @@ function Search() {
         }
     };
 
+    const handlePageChange = (page) => {
+        setCurrentPage(page);
+    };
+
+    const totalPages = Math.ceil(results.length / itemsPerPage);
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const currentItems = results.slice(startIndex, startIndex + itemsPerPage);
+
     return (
         <div className="container my-4" style={{ paddingTop: "70px" }}>
             <h1 className="text-center mb-4">Search</h1>
@@ -334,9 +345,9 @@ function Search() {
             {loading && <p className="text-center">Loading...</p>}
             {error && <p className="text-center text-danger">{error}</p>}
             <div>
-                {results.length > 0 ? (
+                {currentItems.length > 0 ? (
                     <div className="row">
-                        {results.map((result) => (
+                        {currentItems.map((result) => (
                             <div className="col-md-4 mb-4" key={result.id}>
                                 {renderCard(result)}
                             </div>
@@ -350,6 +361,82 @@ function Search() {
                     )
                 )}
             </div>
+
+            {/* Pagination Controls */}
+            <nav>
+                <ul className="pagination justify-content-center">
+                    <li
+                        className={`page-item ${
+                            currentPage === 1 ? "disabled" : ""
+                        }`}
+                    >
+                        <button
+                            className="page-link"
+                            onClick={() => handlePageChange(1)}
+                        >
+                            First
+                        </button>
+                    </li>
+                    <li
+                        className={`page-item ${
+                            currentPage === 1 ? "disabled" : ""
+                        }`}
+                    >
+                        <button
+                            className="page-link"
+                            onClick={() => handlePageChange(currentPage - 1)}
+                        >
+                            Previous
+                        </button>
+                    </li>
+                    {[...Array(totalPages)].map((_, index) => (
+                        <li
+                            key={index}
+                            className={`page-item ${
+                                currentPage === index + 1 ? "active" : ""
+                            }`}
+                        >
+                            <button
+                                className="page-link"
+                                onClick={() => handlePageChange(index + 1)}
+                            >
+                                {index + 1}
+                            </button>
+                        </li>
+                    ))}
+                    <li
+                        className={`page-item ${
+                            currentPage === totalPages ? "disabled" : ""
+                        }`}
+                    >
+                        <button
+                            className="page-link"
+                            onClick={() => handlePageChange(currentPage + 1)}
+                        >
+                            Next
+                        </button>
+                    </li>
+                    <li
+                        className={`page-item ${
+                            currentPage === totalPages ? "disabled" : ""
+                        }`}
+                    >
+                        <button
+                            className="page-link"
+                            onClick={() => handlePageChange(totalPages)}
+                        >
+                            Last
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+
+            {/* Static Text */}
+            <p className="text-center mt-4">
+                Showing {startIndex + 1} -{" "}
+                {Math.min(startIndex + itemsPerPage, results.length)} of{" "}
+                {results.length} total results
+            </p>
         </div>
     );
 }
