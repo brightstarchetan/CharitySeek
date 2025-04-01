@@ -48,6 +48,12 @@ function Search() {
                         description: item[6],
                         imageUrl: item[12],
                         website: item[14],
+                        // Include all fields for searching
+                        ...Object.fromEntries(
+                            Object.entries(
+                                nonprofitsRes["nonprofits:"][0] || {}
+                            ).map(([key, value], index) => [key, item[index]])
+                        ),
                     };
                 }),
                 volunteers: volunteersRes["volunteer:"].map((item) => ({
@@ -77,6 +83,12 @@ function Search() {
                     event_name: item[22],
                     location: item[23],
                     image: item[24],
+                    // Include all fields for searching
+                    ...Object.fromEntries(
+                        Object.entries(
+                            volunteersRes["volunteer:"][0] || {}
+                        ).map(([key, value], index) => [key, item[index]])
+                    ),
                 })),
                 foodBanks: foodBanksRes["foodbank:"].map((item) => ({
                     id: item[0],
@@ -88,6 +100,12 @@ function Search() {
                     zip: item[8],
                     foodbankType: item[10],
                     mapUrl: item[12],
+                    // Include all fields for searching
+                    ...Object.fromEntries(
+                        Object.entries(foodBanksRes["foodbank:"][0] || {}).map(
+                            ([key, value], index) => [key, item[index]]
+                        )
+                    ),
                 })),
             };
         } catch (err) {
@@ -116,73 +134,39 @@ function Search() {
                 let score = 0;
                 let hasMatch = false;
 
+                let searchableText = "";
+
                 if (item.type === "Nonprofit") {
                     // Nonprofit scoring
-                    const {
-                        name,
-                        cause,
-                        donationsEnabled,
-                        city,
-                        state,
-                        nteeCode,
-                    } = item;
-                    const searchableText =
-                        `${name} ${cause} ${donationsEnabled} ${city} ${state} ${nteeCode}`.toLowerCase();
-
-                    if (searchableText.includes(query.toLowerCase())) {
-                        score += 10;
-                        hasMatch = true;
-                    }
-
-                    tokens.forEach((token) => {
-                        if (searchableText.includes(token)) {
-                            score += 2;
-                            hasMatch = true;
-                        }
-                    });
+                    searchableText = Object.values(item)
+                        .filter((value) => typeof value === "string")
+                        .join(" ")
+                        .toLowerCase();
                 } else if (item.type === "Food Bank") {
                     // Food Bank scoring
-                    const { name, distance, city, state, zip, foodbankType } =
-                        item;
-                    const searchableText =
-                        `${name} ${distance} ${city} ${state} ${zip} ${foodbankType}`.toLowerCase();
-
-                    if (searchableText.includes(query.toLowerCase())) {
-                        score += 10;
-                        hasMatch = true;
-                    }
-
-                    tokens.forEach((token) => {
-                        if (searchableText.includes(token)) {
-                            score += 2;
-                            hasMatch = true;
-                        }
-                    });
+                    searchableText = Object.values(item)
+                        .filter((value) => typeof value === "string")
+                        .join(" ")
+                        .toLowerCase();
                 } else if (item.type === "Volunteer Opportunity") {
                     // Volunteer Opportunity scoring
-                    const {
-                        name,
-                        positions_remaining,
-                        age_limit,
-                        duration_minutes,
-                        date,
-                        cause,
-                    } = item;
-                    const searchableText =
-                        `${name} ${positions_remaining} ${age_limit} ${duration_minutes} ${date} ${cause}`.toLowerCase();
+                    searchableText = Object.values(item)
+                        .filter((value) => typeof value === "string")
+                        .join(" ")
+                        .toLowerCase();
+                }
 
-                    if (searchableText.includes(query.toLowerCase())) {
-                        score += 10;
+                if (searchableText.includes(query.toLowerCase())) {
+                    score += 10;
+                    hasMatch = true;
+                }
+
+                tokens.forEach((token) => {
+                    if (searchableText.includes(token)) {
+                        score += 2;
                         hasMatch = true;
                     }
-
-                    tokens.forEach((token) => {
-                        if (searchableText.includes(token)) {
-                            score += 2;
-                            hasMatch = true;
-                        }
-                    });
-                }
+                });
 
                 return { ...item, score, hasMatch };
             });
