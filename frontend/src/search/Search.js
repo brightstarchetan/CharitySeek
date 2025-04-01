@@ -26,8 +26,9 @@ function Search() {
 
             return {
                 nonprofits: nonprofitsRes["nonprofits:"].map((item) => {
-                    const locationParts = item[8]
-                        ? item[8].split(",")
+                    const locationString = item[8];
+                    const locationParts = locationString
+                        ? locationString.split(",")
                         : ["Unknown", "Unknown"];
                     const city = locationParts[0];
                     const state = locationParts[1]
@@ -109,44 +110,82 @@ function Search() {
             const tokens = query.toLowerCase().trim().split(/\s+/);
 
             const scoredResults = allItems.map((item) => {
-                const name = item.name.toLowerCase();
-                const description = (item.description || "").toLowerCase();
-                const cause = (item.cause || "").toLowerCase();
-
                 let score = 0;
+                let hasMatch = false;
 
-                // Full phrase match
-                if (
-                    name.includes(query.toLowerCase()) ||
-                    description.includes(query.toLowerCase())
-                ) {
-                    score += 10;
+                if (item.type === "Nonprofit") {
+                    // Nonprofit scoring
+                    const {
+                        name,
+                        cause,
+                        donationsEnabled,
+                        city,
+                        state,
+                        nteeCode,
+                    } = item;
+                    const searchableText =
+                        `${name} ${cause} ${donationsEnabled} ${city} ${state} ${nteeCode}`.toLowerCase();
+
+                    if (searchableText.includes(query.toLowerCase())) {
+                        score += 10;
+                        hasMatch = true;
+                    }
+
+                    tokens.forEach((token) => {
+                        if (searchableText.includes(token)) {
+                            score += 2;
+                            hasMatch = true;
+                        }
+                    });
+                } else if (item.type === "Food Bank") {
+                    // Food Bank scoring
+                    const { name, distance, city, state, zip, foodbankType } =
+                        item;
+                    const searchableText =
+                        `${name} ${distance} ${city} ${state} ${zip} ${foodbankType}`.toLowerCase();
+
+                    if (searchableText.includes(query.toLowerCase())) {
+                        score += 10;
+                        hasMatch = true;
+                    }
+
+                    tokens.forEach((token) => {
+                        if (searchableText.includes(token)) {
+                            score += 2;
+                            hasMatch = true;
+                        }
+                    });
+                } else if (item.type === "Volunteer Opportunity") {
+                    // Volunteer Opportunity scoring
+                    const {
+                        positions_remaining,
+                        age_limit,
+                        duration_minutes,
+                        date,
+                        cause,
+                    } = item;
+                    const searchableText =
+                        `${positions_remaining} ${age_limit} ${duration_minutes} ${date} ${cause}`.toLowerCase();
+
+                    if (searchableText.includes(query.toLowerCase())) {
+                        score += 10;
+                        hasMatch = true;
+                    }
+
+                    tokens.forEach((token) => {
+                        if (searchableText.includes(token)) {
+                            score += 2;
+                            hasMatch = true;
+                        }
+                    });
                 }
 
-                // Multi-word matches
-                const multiWordMatches = tokens.filter(
-                    (token) =>
-                        name.includes(token) ||
-                        description.includes(token) ||
-                        cause.includes(token)
-                ).length;
-                score += multiWordMatches * 2;
-
-                // Single-word matches
-                const singleWordMatches = tokens.filter(
-                    (token) =>
-                        name.includes(token) ||
-                        description.includes(token) ||
-                        cause.includes(token)
-                ).length;
-                score += singleWordMatches;
-
-                return { ...item, score };
+                return { ...item, score, hasMatch };
             });
 
             // Sort results by score (descending)
             const sortedResults = scoredResults
-                .filter((item) => item.score > 0) // Exclude items with no matches
+                .filter((item) => item.hasMatch) // Exclude items with no matches
                 .sort((a, b) => b.score - a.score);
 
             setResults(sortedResults);
@@ -160,6 +199,11 @@ function Search() {
     const highlightMatch = (text, query) => {
         if (!query || !text) {
             return text;
+        }
+
+        // Ensure text is a string before calling split
+        if (typeof text !== "string") {
+            return String(text); // Convert to string if it's not
         }
 
         const regex = new RegExp(`(${query})`, "gi");
@@ -190,7 +234,7 @@ function Search() {
                             donationsEnabled: result.donationsEnabled,
                             city: result.city,
                             state: result.state,
-                            nteeCode: result.nteeCode,
+                            nteeCode: highlightMatch(result.nteeCode, query),
                             description: highlightMatch(
                                 result.description,
                                 query
@@ -208,10 +252,10 @@ function Search() {
                             id: result.id,
                             url: result.url,
                             name: highlightMatch(result.name, query),
-                            date: result.date,
+                            date: highlightMatch(result.date, query),
                             time: result.time,
                             positions: result.positions,
-                            age_limit: result.age_limit,
+                            age_limit: highlightMatch(result.age_limit, query),
                             cause: highlightMatch(result.cause, query),
                             day_abbr: result.day_abbr,
                             day_num: result.day_num,
@@ -223,8 +267,14 @@ function Search() {
                             end_hour: result.end_hour,
                             end_minute: result.end_minute,
                             timezone: result.timezone,
-                            duration_minutes: result.duration_minutes,
-                            positions_remaining: result.positions_remaining,
+                            duration_minutes: highlightMatch(
+                                result.duration_minutes,
+                                query
+                            ),
+                            positions_remaining: highlightMatch(
+                                result.positions_remaining,
+                                query
+                            ),
                             age_category: result.age_category,
                             min_age: result.min_age,
                             event_name: highlightMatch(
@@ -244,9 +294,9 @@ function Search() {
                             id: result.id,
                             name: highlightMatch(result.name, query),
                             distance: result.distance,
-                            city: result.city,
-                            state: result.state,
-                            zip: result.zip,
+                            city: highlightMatch(result.city, query),
+                            state: highlightMatch(result.state, query),
+                            zip: highlightMatch(result.zip, query),
                             foodbankType: result.foodbankType,
                             mapUrl: result.mapUrl,
                         }}
