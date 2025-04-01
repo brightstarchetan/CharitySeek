@@ -30,9 +30,14 @@ function FoodBank() {
             .then((data) => {
                 console.log("API Data:", data); // Debugging
                 setFoodBanks(
-                    data["foodbank:"].map((bank) => ({
-                        ...bank,
-                        foodbankType: bank[10], // Ensure foodbankType is correctly mapped
+                    data["foodbank:"].map((item) => ({
+                        ...item,
+                        foodbankType: item[10], // Ensure foodbankType is correctly mapped
+                        ...Object.fromEntries(
+                            Object.entries(data["foodbank:"][0] || {}).map(
+                                ([key, value], index) => [key, item[index]]
+                            )
+                        ),
                     })) || []
                 ); // Corrected data extraction
                 setLoading(false);
@@ -62,48 +67,36 @@ function FoodBank() {
         });
     };
 
+    const getSearchScore = (bank, query) => {
+        if (!query) return 1;
+
+        const searchableText = Object.values(bank)
+            .filter((value) => typeof value === "string")
+            .join(" ")
+            .toLowerCase();
+
+        const lowerQuery = query.toLowerCase();
+        const tokens = lowerQuery.trim().split(/\s+/);
+
+        let score = 0;
+
+        if (searchableText.includes(lowerQuery)) {
+            score += 10;
+        }
+
+        tokens.forEach((token) => {
+            if (searchableText.includes(token)) {
+                score += 2;
+            }
+        });
+
+        return score;
+    };
+
     // Include distance (bank[3]) in the match-count checks
     const filteredFoodBanks = Array.isArray(foodBanks)
         ? foodBanks
               .map((bank) => {
-                  const lowerSearch = searchTerm.toLowerCase().trim();
-                  const tokens = lowerSearch.split(/\s+/).filter(Boolean);
-                  let matchCount = 0;
-
-                  tokens.forEach((token) => {
-                      // name => bank[1]
-                      if ((bank[1] || "").toLowerCase().includes(token))
-                          matchCount++;
-                      // distance => bank[3], convert to string
-                      if (
-                          (bank[3]
-                              ? bank[3].toString().toLowerCase()
-                              : ""
-                          ).includes(token)
-                      )
-                          matchCount++;
-                      // city => bank[6]
-                      if ((bank[6] || "").toLowerCase().includes(token))
-                          matchCount++;
-                      // state => bank[7]
-                      if ((bank[7] || "").toLowerCase().includes(token))
-                          matchCount++;
-                      // zip => bank[8]
-                      if (
-                          (bank[8]
-                              ? bank[8].toString().toLowerCase()
-                              : ""
-                          ).includes(token)
-                      )
-                          matchCount++;
-                      // amenity => bank[10]
-                      if ((bank[10] || "").toLowerCase().includes(token))
-                          matchCount++;
-                  });
-
-                  return { ...bank, matchCount };
-              })
-              .filter((bank) => {
                   const matchesDistance =
                       selectedDistance === "All" ||
                       parseFloat(bank[3]) <= parseFloat(selectedDistance);
@@ -122,21 +115,28 @@ function FoodBank() {
                           selectedZip.toLowerCase() ||
                       selectedZip === "";
 
-                  // If user typed a searchTerm, item must have matchCount > 0
-                  const passesSearch =
-                      searchTerm.trim() === "" ? true : bank.matchCount > 0;
+                  const score = getSearchScore(bank, searchTerm);
 
-                  return (
-                      matchesDistance &&
-                      matchesCity &&
-                      matchesAmenity &&
-                      matchesState &&
-                      matchesZip &&
-                      passesSearch
-                  );
+                  return {
+                      ...bank,
+                      score,
+                      isVisible:
+                          matchesDistance &&
+                          matchesCity &&
+                          matchesAmenity &&
+                          matchesState &&
+                          matchesZip,
+                  };
               })
-              // Sort descending by matchCount (so more token matches come first)
-              .sort((a, b) => b.matchCount - a.matchCount)
+              .filter((bank) => {
+                  if (!searchTerm) {
+                      return bank.isVisible;
+                  } else {
+                      return bank.isVisible && bank.score > 0;
+                  }
+              })
+              // Sort descending by score (so more token matches come first)
+              .sort((a, b) => b.score - a.score)
         : [];
 
     // Pagination

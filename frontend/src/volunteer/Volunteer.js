@@ -82,6 +82,11 @@ function Volunteer() {
                         item[13],
                         item[14]
                     ),
+                    ...Object.fromEntries(
+                        Object.entries(data["volunteer:"][0] || {}).map(
+                            ([key, value], index) => [key, item[index]]
+                        )
+                    ),
                 }));
                 setVolunteerOpportunities(opportunities);
                 setLoading(false);
@@ -93,29 +98,35 @@ function Volunteer() {
             });
     }, []);
 
+    const getSearchScore = (opp, query) => {
+        if (!query) return 1;
+
+        const searchableText = Object.values(opp)
+            .filter((value) => typeof value === "string")
+            .join(" ")
+            .toLowerCase();
+
+        const lowerQuery = query.toLowerCase();
+        const tokens = lowerQuery.trim().split(/\s+/);
+
+        let score = 0;
+
+        if (searchableText.includes(lowerQuery)) {
+            score += 10;
+        }
+
+        tokens.forEach((token) => {
+            if (searchableText.includes(token)) {
+                score += 2;
+            }
+        });
+
+        return score;
+    };
+
     // Compute matchCount using only 5 attributes:
     const filteredOpportunities = volunteerOpportunities
         .map((opp) => {
-            const lowerSearch = searchTerm.toLowerCase().trim();
-            const searchTokens = lowerSearch.split(/\s+/);
-            let matchCount = 0;
-            searchTokens.forEach((token) => {
-                if ((opp.name || "").toLowerCase().includes(token))
-                    matchCount++;
-                if ((opp.event_name || "").toLowerCase().includes(token))
-                    matchCount++;
-                if ((opp.location || "").toLowerCase().includes(token))
-                    matchCount++;
-                if ((opp.cause || "").toLowerCase().includes(token))
-                    matchCount++;
-                if (
-                    String(opp.age_limit || "")
-                        .toLowerCase()
-                        .includes(token)
-                )
-                    matchCount++;
-            });
-
             // Filter logic (retain existing filters for cause, age limit, duration, positions)
             const matchesCause =
                 selectedCause === "All" || opp.cause === selectedCause;
@@ -143,22 +154,27 @@ function Volunteer() {
                 matchesDuration &&
                 matchesPositions;
 
+            const score = getSearchScore(opp, searchTerm);
+
             return {
                 ...opp,
-                matchCount,
+                score,
                 isVisible,
             };
         })
         // Only show items that pass filters and (if a searchTerm is provided) have matchCount > 0
-        .filter(
-            (opp) =>
-                opp.isVisible &&
-                (searchTerm.trim() === "" ? true : opp.matchCount > 0)
-        )
+        .filter((opp) => {
+            if (!searchTerm) {
+                return opp.isVisible;
+            } else {
+                return opp.isVisible && opp.score > 0;
+            }
+        })
         // Sort primarily by matchCount (desc), then by date (asc/desc based on selectedOrder)
         .sort((a, b) => {
-            const matchDiff = b.matchCount - a.matchCount;
-            if (matchDiff !== 0) return matchDiff;
+            if (b.score !== a.score) {
+                return b.score - a.score;
+            }
             if (selectedOrder === 0) return 0; // No sorting
             return (a.date_obj - b.date_obj) * selectedOrder;
         });
