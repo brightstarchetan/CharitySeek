@@ -67,12 +67,12 @@ function Volunteer() {
                     end_hour: item[15],
                     end_minute: item[16],
                     timezone: item[17],
-                    duration_minutes: item[18], // e.g. "Unknown" or a number
+                    duration_minutes: item[18],
                     positions_remaining: item[19],
                     age_category: item[20],
                     min_age: item[21],
                     event_name: item[22],
-                    location: item[23],        // e.g. "Austin, Texas"
+                    location: item[23],
                     image: item[24],
                     // Construct a date object for sorting by date
                     date_obj: new Date(item[11], item[10] - 1, item[9], item[13], item[14]),
@@ -87,49 +87,35 @@ function Volunteer() {
             });
     }, []);
 
+    // Compute matchCount using only 5 attributes:
     const filteredOpportunities = volunteerOpportunities
         .map((opp) => {
-            // Convert the search term to lower case and split into tokens
             const lowerSearch = searchTerm.toLowerCase().trim();
             const searchTokens = lowerSearch.split(/\s+/);
-
-            // Count matches across relevant fields
             let matchCount = 0;
             searchTokens.forEach((token) => {
                 if ((opp.name || "").toLowerCase().includes(token)) matchCount++;
                 if ((opp.event_name || "").toLowerCase().includes(token)) matchCount++;
                 if ((opp.location || "").toLowerCase().includes(token)) matchCount++;
                 if ((opp.cause || "").toLowerCase().includes(token)) matchCount++;
-                
-                // If you want to match numeric or textual fields like date/time/positions, 
-                // convert them to strings:
-                if (String(opp.date || "").toLowerCase().includes(token)) matchCount++;
-                if (String(opp.time || "").toLowerCase().includes(token)) matchCount++;
-                if (String(opp.positions_remaining || "").toLowerCase().includes(token)) matchCount++;
                 if (String(opp.age_limit || "").toLowerCase().includes(token)) matchCount++;
-                if (String(opp.duration_minutes || "").toLowerCase().includes(token)) matchCount++;
             });
 
-            // Filter logic
-            const matchesCause =
-                selectedCause === "All" || opp.cause === selectedCause;
+            // Filter logic (retain existing filters for cause, age limit, duration, positions)
+            const matchesCause = selectedCause === "All" || opp.cause === selectedCause;
 
             const matchesAgeLimit =
                 selectedAgeLimit === "All" ||
-                (selectedAgeLimit === "Family Friendly" &&
-                    opp.age_category === "Family Friendly") ||
-                (opp.age_category === "Restricted" &&
-                    opp.min_age <= parseInt(selectedAgeLimit));
+                (selectedAgeLimit === "Family Friendly" && opp.age_category === "Family Friendly") ||
+                (opp.age_category === "Restricted" && opp.min_age <= parseInt(selectedAgeLimit));
 
             const matchesDuration =
                 selectedDuration === "All" ||
-                (opp.duration_minutes !== null &&
-                    opp.duration_minutes <= parseInt(selectedDuration));
+                (opp.duration_minutes !== null && opp.duration_minutes <= parseInt(selectedDuration));
 
             const matchesPositions =
                 selectedPositions === "All" ||
-                (opp.positions_remaining !== null &&
-                    opp.positions_remaining >= parseInt(selectedPositions));
+                (opp.positions_remaining !== null && opp.positions_remaining >= parseInt(selectedPositions));
 
             const isVisible = matchesCause && matchesAgeLimit && matchesDuration && matchesPositions;
 
@@ -139,13 +125,12 @@ function Volunteer() {
                 isVisible,
             };
         })
-        // Only show items that pass filters and, if a searchTerm is provided, have matchCount > 0
+        // Only show items that pass filters and (if a searchTerm is provided) have matchCount > 0
         .filter((opp) => opp.isVisible && (searchTerm.trim() === "" ? true : opp.matchCount > 0))
-        // Sort by matchCount (desc), then by date (asc/desc)
+        // Sort primarily by matchCount (desc), then by date (asc/desc based on selectedOrder)
         .sort((a, b) => {
             const matchDiff = b.matchCount - a.matchCount;
             if (matchDiff !== 0) return matchDiff;
-            // tie-break by date
             return (a.date_obj - b.date_obj) * selectedOrder;
         });
 
@@ -285,31 +270,12 @@ function Volunteer() {
                         <VolunteerCard
                             volunteer={{
                                 ...opp,
-                                // Wrap textual fields in highlightMatch to highlight any exact matches
+                                // Wrap the five searchable fields with highlightMatch
                                 name: highlightMatch(opp.name || "", searchTerm),
                                 event_name: highlightMatch(opp.event_name || "", searchTerm),
                                 location: highlightMatch(opp.location || "", searchTerm),
                                 cause: highlightMatch(opp.cause || "", searchTerm),
-                                positions_remaining: highlightMatch(
-                                    String(opp.positions_remaining ?? ""),
-                                    searchTerm
-                                ),
-                                age_limit: highlightMatch(
-                                    String(opp.age_limit ?? ""),
-                                    searchTerm
-                                ),
-                                date: highlightMatch(
-                                    String(opp.date ?? ""),
-                                    searchTerm
-                                ),
-                                time: highlightMatch(
-                                    String(opp.time ?? ""),
-                                    searchTerm
-                                ),
-                                duration_minutes: highlightMatch(
-                                    String(opp.duration_minutes ?? ""),
-                                    searchTerm
-                                ),
+                                age_limit: highlightMatch(String(opp.age_limit || ""), searchTerm),
                             }}
                         />
                     </div>
@@ -366,9 +332,7 @@ function Volunteer() {
 
             {/* Results Counter */}
             <p className="text-center mt-4">
-                Showing {startIndex + 1} -{" "}
-                {Math.min(startIndex + itemsPerPage, filteredOpportunities.length)} of{" "}
-                {filteredOpportunities.length} total results
+                Showing {startIndex + 1} - {Math.min(startIndex + itemsPerPage, filteredOpportunities.length)} of {filteredOpportunities.length} total results
             </p>
         </div>
     );
