@@ -119,12 +119,17 @@ function NonProfit() {
                 </div>
                 <div className="col-md-2">
                     <label className="form-label text-nowrap">Filter by State:</label>
-                    <input
-                        type="text"
-                        className="form-input rounded"
+                    <select
+                        className="form-select"
                         value={selectedState}
                         onChange={(e) => setSelectedState(e.target.value)}
-                    />
+                    >
+                        <option value="All">All</option>
+                        <option value="TX">TX</option>
+                        <option value="CA">CA</option>
+                        <option value="NY">NY</option>
+                        {/* Add additional states as needed */}
+                    </select>
                 </div>
                 <div className="col-md-2">
                     <label className="form-label text-nowrap">Filter by Focus Area:</label>
