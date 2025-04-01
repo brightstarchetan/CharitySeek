@@ -124,8 +124,12 @@ function NonProfitDetails() {
                         <strong>Location:</strong> {nonprofit.location}
                     </p>
                     <p>
-                        <strong>NTEE Code:</strong> {nonprofit.nteeCode}
+                        <strong>NTEE Code:</strong> {nonprofit.nteeCode} <br />
+                        <small className="text-muted">
+                            This code categorizes the nonprofit’s mission and service focus according to the National Taxonomy of Exempt Entities standard.
+                        </small>
                     </p>
+
                     <p>
                         <strong>Cause:</strong> {nonprofit.cause}
                     </p>

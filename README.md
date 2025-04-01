@@ -19,6 +19,8 @@ CharitySeek is a web application designed to connect individuals in Austin, Texa
 
 Users will be able to search for Austin-area nonprofits based on cause, location, and services offered. The platform will also provide real-time details on upcoming volunteer events and locally available support programs, enabling users to engage directly with initiatives within the Austin community.
 
+[Test Endpoint](https://api.charityseek.me/test)
+
 ---
 ## Phase 2
 Phase II involved integrating our website with a backend database to get information about nonprofits, volunteer opportunities, and food banks. We used publicly available REST APIs as well as web scraping to acquire the data we needed. On the frontend, we displayed this information and implemented pagination for the model pages.

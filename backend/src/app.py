@@ -12,10 +12,7 @@ db_config = {
     'password': 'charityseekpwd',
 }
 
-
-
-
-EVERY_ORG_API_URL = "https://partners.every.org/v0.2/browse/"
+EVERY_ORG_API_URL = "https://partners.every.org/v0.2/search/"
 EVERY_ORG_API_SPECIFIC_URL = "https://partners.every.org/v0.2/nonprofit/"
 EVERY_ORG_API_KEY = 'pk_live_872ce5faee7e7480cbae19428ede3856'
 
@@ -34,9 +31,15 @@ db = SQLAlchemy(app)
 def fetch_every_org_nonprofits(category):
     """Fetch nonprofits from Every.org API."""
     #will figure out why increase take causes abort
-    params = {"apiKey": EVERY_ORG_API_KEY}
+    updated_param = {'food-security' : 'food-security', 
+                    'environment': 'climate,conservation,environment,wildlife',
+                    'culture':'culture,humans,libraries,museums', 
+                    'health': 'disease,health,mental-health,womens-health,autism', 
+                    'youth':'youth,parks',
+                    'immigrants':'immigrants,dance,housing,legal,votingrights,dogs,freepress,adoption,poverty,veterans,water,women-led,racial-justice,black-led,aapi-led,islam,judaism,religion,buddhism,christianity,cats,seniors'}
+    params = {"apiKey": EVERY_ORG_API_KEY, "take": 50, "causes" : updated_param[category]}
     try:
-        url = EVERY_ORG_API_URL + category
+        url = EVERY_ORG_API_URL + "Waco"
         response = requests.get(url, params=params)
         if response.status_code == 200:
             return response.json().get("nonprofits", [])
@@ -80,10 +83,11 @@ CREATE TABLE everynonprofit (
 )
 """
 
+@app.route('/add')
 def add_nonprofit_to_db():
     """Fetch data from API and insert into the database"""
-    categories = ["hunger", "environment", "community", "health", "youth"]
-    nonprofit_categories = ['food-security', 'environment', 'space', 'health', 'youth']
+    categories = ["hunger", "environment", "community", "health", "youth", "general"]
+    nonprofit_categories = ['food-security', 'environment', 'culture', 'health', 'youth', 'immigrants']
     added_count = 0
     for index, category in enumerate(categories): 
 
@@ -94,7 +98,7 @@ def add_nonprofit_to_db():
 
         for nonprofit in nonprofits:
             # Check for duplicates based on EIN or Name
-            if not nonprofit.get("ein"):
+            if not nonprofit.get("ein") or not nonprofit.get("logoUrl"):
                 continue
             
             existing_entry = Nonprofits.query.filter_by(ein=nonprofit.get("ein")).first()
@@ -123,6 +127,8 @@ def add_nonprofit_to_db():
                     website_url = detailed_nonprofit.get("websiteUrl"),   
                     cause = category
                 )
+
+                
                 
                 db.session.add(new_nonprofit)
                 added_count += 1
@@ -193,7 +199,6 @@ class Nonprofits(db.Model):
         }
 
     
-
 # Website URL, location, description, name, cause, Image URL
 @app.get('/api/nonprofits')
 def get_nonprofits():
