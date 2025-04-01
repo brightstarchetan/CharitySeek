@@ -29,7 +29,12 @@ function FoodBank() {
             })
             .then((data) => {
                 console.log("API Data:", data); // Debugging
-                setFoodBanks(data["foodbank:"] || []); // Corrected data extraction
+                setFoodBanks(
+                    data["foodbank:"].map((bank) => ({
+                        ...bank,
+                        foodbankType: bank[10], // Ensure foodbankType is correctly mapped
+                    })) || []
+                ); // Corrected data extraction
                 setLoading(false);
             })
             .catch((err) => {
@@ -67,17 +72,33 @@ function FoodBank() {
 
                   tokens.forEach((token) => {
                       // name => bank[1]
-                      if ((bank[1] || "").toLowerCase().includes(token)) matchCount++;
+                      if ((bank[1] || "").toLowerCase().includes(token))
+                          matchCount++;
                       // distance => bank[3], convert to string
-                      if ((bank[3] ? bank[3].toString().toLowerCase() : "").includes(token)) matchCount++;
+                      if (
+                          (bank[3]
+                              ? bank[3].toString().toLowerCase()
+                              : ""
+                          ).includes(token)
+                      )
+                          matchCount++;
                       // city => bank[6]
-                      if ((bank[6] || "").toLowerCase().includes(token)) matchCount++;
+                      if ((bank[6] || "").toLowerCase().includes(token))
+                          matchCount++;
                       // state => bank[7]
-                      if ((bank[7] || "").toLowerCase().includes(token)) matchCount++;
+                      if ((bank[7] || "").toLowerCase().includes(token))
+                          matchCount++;
                       // zip => bank[8]
-                      if ((bank[8] ? bank[8].toString().toLowerCase() : "").includes(token)) matchCount++;
+                      if (
+                          (bank[8]
+                              ? bank[8].toString().toLowerCase()
+                              : ""
+                          ).includes(token)
+                      )
+                          matchCount++;
                       // amenity => bank[10]
-                      if ((bank[10] || "").toLowerCase().includes(token)) matchCount++;
+                      if ((bank[10] || "").toLowerCase().includes(token))
+                          matchCount++;
                   });
 
                   return { ...bank, matchCount };
@@ -88,7 +109,8 @@ function FoodBank() {
                       parseFloat(bank[3]) <= parseFloat(selectedDistance);
                   const matchesCity =
                       selectedCity.toLowerCase() === "all" ||
-                      (bank[6] || "").toLowerCase() === selectedCity.toLowerCase() ||
+                      (bank[6] || "").toLowerCase() ===
+                          selectedCity.toLowerCase() ||
                       selectedCity === "";
                   const matchesAmenity =
                       selectedAmenity === "All" || bank[10] === selectedAmenity;
@@ -96,11 +118,13 @@ function FoodBank() {
                       selectedState === "All" || bank[7] === selectedState;
                   const matchesZip =
                       selectedZip === "All" ||
-                      ((bank[8] ? bank[8].toString() : "").toLowerCase() === selectedZip.toLowerCase()) ||
+                      (bank[8] ? bank[8].toString() : "").toLowerCase() ===
+                          selectedZip.toLowerCase() ||
                       selectedZip === "";
 
                   // If user typed a searchTerm, item must have matchCount > 0
-                  const passesSearch = searchTerm.trim() === "" ? true : bank.matchCount > 0;
+                  const passesSearch =
+                      searchTerm.trim() === "" ? true : bank.matchCount > 0;
 
                   return (
                       matchesDistance &&
@@ -119,7 +143,10 @@ function FoodBank() {
     const totalPages = Math.ceil(filteredFoodBanks.length / itemsPerPage);
     const indexOfLastFoodBank = currentPage * itemsPerPage;
     const indexOfFirstFoodBank = indexOfLastFoodBank - itemsPerPage;
-    const currentFoodBanks = filteredFoodBanks.slice(indexOfFirstFoodBank, indexOfLastFoodBank);
+    const currentFoodBanks = filteredFoodBanks.slice(
+        indexOfFirstFoodBank,
+        indexOfLastFoodBank
+    );
 
     const handlePageChange = (pageNumber) => setCurrentPage(pageNumber);
 
@@ -148,7 +175,9 @@ function FoodBank() {
                 </div>
 
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Filter by Distance:</label>
+                    <label className="form-label text-nowrap">
+                        Filter by Distance:
+                    </label>
                     <select
                         className="form-select rounded"
                         value={selectedDistance}
@@ -166,7 +195,9 @@ function FoodBank() {
                 </div>
 
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Filter by City:</label>
+                    <label className="form-label text-nowrap">
+                        Filter by City:
+                    </label>
                     <input
                         type="text"
                         className="form-input rounded"
@@ -179,7 +210,9 @@ function FoodBank() {
                 </div>
 
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Filter by Amenity:</label>
+                    <label className="form-label text-nowrap">
+                        Filter by Amenity:
+                    </label>
                     <select
                         className="form-select rounded"
                         value={selectedAmenity}
@@ -195,7 +228,9 @@ function FoodBank() {
                 </div>
 
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Filter by State:</label>
+                    <label className="form-label text-nowrap">
+                        Filter by State:
+                    </label>
                     <select
                         className="form-select rounded"
                         value={selectedState}
@@ -213,7 +248,9 @@ function FoodBank() {
                 </div>
 
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Filter by Zip:</label>
+                    <label className="form-label text-nowrap">
+                        Filter by Zip:
+                    </label>
                     <input
                         type="text"
                         className="form-input rounded"
@@ -234,13 +271,31 @@ function FoodBank() {
                             support={{
                                 id: bank[0],
                                 // Convert each field to string before highlighting
-                                name: highlightMatch(String(bank[1] || ""), searchTerm),
-                                distance: highlightMatch(String(bank[3] || ""), searchTerm),
-                                city: highlightMatch(String(bank[6] || ""), searchTerm),
-                                state: highlightMatch(String(bank[7] || ""), searchTerm),
-                                zip: highlightMatch(String(bank[8] || ""), searchTerm),
-                                type: highlightMatch(String(bank[10] || ""), searchTerm),
-                                mapUrl: bank[12]
+                                name: highlightMatch(
+                                    String(bank[1] || ""),
+                                    searchTerm
+                                ),
+                                distance: highlightMatch(
+                                    String(bank[3] || ""),
+                                    searchTerm
+                                ),
+                                city: highlightMatch(
+                                    String(bank[6] || ""),
+                                    searchTerm
+                                ),
+                                state: highlightMatch(
+                                    String(bank[7] || ""),
+                                    searchTerm
+                                ),
+                                zip: highlightMatch(
+                                    String(bank[8] || ""),
+                                    searchTerm
+                                ),
+                                foodbankType: highlightMatch(
+                                    String(bank[10] || ""),
+                                    searchTerm
+                                ),
+                                mapUrl: bank[12],
                             }}
                         />
                     </div>
@@ -250,30 +305,66 @@ function FoodBank() {
             {/* Pagination Controls */}
             <nav>
                 <ul className="pagination justify-content-center">
-                    <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
-                        <button className="page-link" onClick={() => handlePageChange(1)}>
+                    <li
+                        className={`page-item ${
+                            currentPage === 1 ? "disabled" : ""
+                        }`}
+                    >
+                        <button
+                            className="page-link"
+                            onClick={() => handlePageChange(1)}
+                        >
                             First
                         </button>
                     </li>
-                    <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
-                        <button className="page-link" onClick={() => handlePageChange(currentPage - 1)}>
+                    <li
+                        className={`page-item ${
+                            currentPage === 1 ? "disabled" : ""
+                        }`}
+                    >
+                        <button
+                            className="page-link"
+                            onClick={() => handlePageChange(currentPage - 1)}
+                        >
                             Previous
                         </button>
                     </li>
                     {[...Array(totalPages)].map((_, index) => (
-                        <li key={index} className={`page-item ${currentPage === index + 1 ? "active" : ""}`}>
-                            <button className="page-link" onClick={() => handlePageChange(index + 1)}>
+                        <li
+                            key={index}
+                            className={`page-item ${
+                                currentPage === index + 1 ? "active" : ""
+                            }`}
+                        >
+                            <button
+                                className="page-link"
+                                onClick={() => handlePageChange(index + 1)}
+                            >
                                 {index + 1}
                             </button>
                         </li>
                     ))}
-                    <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
-                        <button className="page-link" onClick={() => handlePageChange(currentPage + 1)}>
+                    <li
+                        className={`page-item ${
+                            currentPage === totalPages ? "disabled" : ""
+                        }`}
+                    >
+                        <button
+                            className="page-link"
+                            onClick={() => handlePageChange(currentPage + 1)}
+                        >
                             Next
                         </button>
                     </li>
-                    <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
-                        <button className="page-link" onClick={() => handlePageChange(totalPages)}>
+                    <li
+                        className={`page-item ${
+                            currentPage === totalPages ? "disabled" : ""
+                        }`}
+                    >
+                        <button
+                            className="page-link"
+                            onClick={() => handlePageChange(totalPages)}
+                        >
                             Last
                         </button>
                     </li>
@@ -282,7 +373,9 @@ function FoodBank() {
 
             {/* Results Counter */}
             <p className="text-center mt-4">
-                Showing {indexOfFirstFoodBank + 1} - {Math.min(indexOfLastFoodBank, filteredFoodBanks.length)} of {filteredFoodBanks.length} total results
+                Showing {indexOfFirstFoodBank + 1} -{" "}
+                {Math.min(indexOfLastFoodBank, filteredFoodBanks.length)} of{" "}
+                {filteredFoodBanks.length} total results
             </p>
         </div>
     );
