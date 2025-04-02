@@ -248,8 +248,10 @@ def get_volunteer_related_to_nonprofit():
         
     cursor = connection.cursor()
     cursor.execute('SELECT * FROM volunteer WHERE cause ILIKE %s;', (cause,))
-    cursor.execute('SELECT * FROM foodbank WHERE cause ILIKE %s;', (cause,))
     related_volunteering = cursor.fetchall()
+
+    cursor.execute('SELECT * FROM foodbank;')
+    related_foodbank = cursor.fetchall()
 
     if not related_volunteering:
         cursor.execute('SELECT * FROM volunteer WHERE cause ILIKE %s;', ("general",))
@@ -258,7 +260,7 @@ def get_volunteer_related_to_nonprofit():
     connection.close()
 
 
-    return jsonify ({"related_volunteer:": related_volunteering})
+    return jsonify ({"related_volunteer:": related_volunteering, "related_foodbank": related_foodbank})
 
 @app.get('/api/foodbank')
 def get_foodbank():
@@ -305,19 +307,24 @@ def get_related_to_food_bank():
         
     cursor = connection.cursor()
     cursor.execute('SELECT * FROM volunteer WHERE cause ILIKE %s;', ("hunger",))
-    cursor.execute('SELECT * FROM everynonprofit WHERE cause ILIKE %s;', ("hunger",))
 
     related_volunteering = cursor.fetchall()
 
+    cursor.execute('SELECT * FROM everynonprofit WHERE cause ILIKE %s;', ("hunger",))
+    related_nonprofit = cursor.fetchall()
+
     if not related_volunteering:
         cursor.execute('SELECT * FROM volunteer WHERE cause ILIKE %s;', ("general",))
-        cursor.execute('SELECT * FROM everynonprofit WHERE cause ILIKE %s;', ("general",))
 
         related_volunteering = cursor.fetchall()
+    if not related_nonprofit:
+        cursor.execute('SELECT * FROM everynonprofit WHERE cause ILIKE %s;', ("general",))
+        related_nonprofit = cursor.fetchall()
+
     cursor.close()
     connection.close()
 
-    return jsonify ({"related_volunteer:": related_volunteering})
+    return jsonify ({"related_volunteer:": related_volunteering, "related_nonprofit":related_nonprofit})
 
 @app.get('/api/volunteer')
 def get_volunteer():
@@ -366,18 +373,17 @@ def get_nonprofit_related_to_volunteer():
     )
         
     cursor = connection.cursor()
-    cursor.execute('SELECT * FROM everynonprofit WHERE cause ILIKE %s;', (cause,))
-    cursor.execute('SELECT * FROM foodbank WHERE cause ILIKE %s;', (cause,))
+    cursor.execute('SELECT * FROM everynonprofit WHERE cause ILIKE %s', (cause,))
     related_nonprofit = cursor.fetchall()
 
+    related_foodbank = cursor.execute('SELECT * FROM foodbank')
     if not related_nonprofit:
-        cursor.execute('SELECT * FROM everynonprofit WHERE cause ILIKE %s;', ("general",))
-        cursor.execute('SELECT * FROM foodbank WHERE cause ILIKE %s;', ("general",))
+        cursor.execute('SELECT * FROM everynonprofit WHERE cause ILIKE %s', ("general",))
         related_nonprofit = cursor.fetchall()
     cursor.close()
     connection.close()
 
-    return jsonify ({"related_nonprofit:": related_nonprofit})
+    return jsonify ({"related_nonprofit:": related_nonprofit, "related_foodbank": related_foodbank})
 
 
 # Define Models
@@ -414,7 +420,7 @@ def get_nonprofit_related_to_volunteer():
 
 
 class FoodBanks(db.Model):
-    __tablename__ = "food_banks"
+    __tablename__ = "foodbank"
 
     id = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String(255), nullable=False)
