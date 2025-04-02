@@ -2,6 +2,10 @@ import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import VolunteerCard from "../components/VolunteerCard"; // Adjust the import path as needed
 
+// Import images from the same folder as this file
+import groceriesImage from "./groceries.jpg";
+import hotmealImage from "./hotmeal.jpg";
+
 function FoodBankDetails() {
     const { id } = useParams(); // e.g. /foodbank/2000
     const [foodBank, setFoodBank] = useState(null);
@@ -120,12 +124,11 @@ function FoodBankDetails() {
                     </p>
 
                     <p>
-                        <strong>Distance from UT:</strong> {foodBank.distance}{" "}
-                        miles
+                        <strong>Distance from UT:</strong> {foodBank.distance} miles
                     </p>
                     <p>
-                        <strong>Address:</strong> {foodBank.street},{" "}
-                        {foodBank.city}, {foodBank.state} {foodBank.zip}
+                        <strong>Address:</strong> {foodBank.street}, {foodBank.city},{" "}
+                        {foodBank.state} {foodBank.zip}
                     </p>
 
                     <p style={{ whiteSpace: "pre-line" }}>
@@ -133,11 +136,31 @@ function FoodBankDetails() {
                     </p>
 
                     <p>
-                        <strong>Type:</strong> {foodBank.type}
+                        <strong>Type:</strong> {foodBank.type} (The image is below is based on this)
                     </p>
                     <p>
                         <strong>Cause:</strong> {foodBank.cause}
                     </p>
+
+                    {/* Conditionally render the image based on the food bank type */}
+                    {foodBank.type === "Groceries" && (
+                        <div className="text-center my-3">
+                            <img
+                                src={groceriesImage}
+                                alt="Groceries"
+                                style={{ maxWidth: "100%", height: "auto" }}
+                            />
+                        </div>
+                    )}
+                    {foodBank.type === "Hot Meal" && (
+                        <div className="text-center my-3">
+                            <img
+                                src={hotmealImage}
+                                alt="Hot Meal"
+                                style={{ maxWidth: "75%", height: "auto" }}
+                            />
+                        </div>
+                    )}
                 </div>
             </div>
 
@@ -146,7 +169,7 @@ function FoodBankDetails() {
             <div className="text-center mb-4">
                 <iframe
                     title="Google Map"
-                    width="100%"
+                    width="75%"
                     height="400"
                     style={{ border: 0, borderRadius: "10px" }}
                     loading="lazy"
