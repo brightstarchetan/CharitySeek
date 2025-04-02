@@ -157,14 +157,21 @@ function NonProfit() {
             }
         });
 
+    console.log("Filtered Nonprofits Length:", filteredNonprofits.length);
+    console.log("filteredNonprofits:", filteredNonprofits);
+
     const totalPages = Math.ceil(filteredNonprofits.length / itemsPerPage);
+    console.log("Total Pages:", totalPages);
+
     const startIndex = (currentPage - 1) * itemsPerPage;
-    const currentItems = filteredNonprofits.slice(
-        startIndex,
-        startIndex + itemsPerPage
-    );
+    const endIndex = startIndex + itemsPerPage;
+    console.log("Start Index:", startIndex, "End Index:", endIndex);
+
+    const currentItems = filteredNonprofits.slice(startIndex, endIndex);
+    console.log("Current Items Length:", currentItems.length);
 
     const handlePageChange = (page) => {
+        console.log("Changing to Page:", page);
         setCurrentPage(page);
     };
 
@@ -276,8 +283,10 @@ function NonProfit() {
 
             {/* Nonprofit Cards */}
             <div className="row">
-                {currentItems.map((org) => (
-                    <div className="col-md-4 mb-4" key={org.id}>
+                {currentItems.map((org, index) => (
+                    <div className="col-md-4 mb-4" key={`${org.id}-${index}`}>
+                        {" "}
+                        {/* Ensure unique keys */}
                         <NonprofitCard
                             nonprofit={{
                                 ...org,
@@ -329,7 +338,7 @@ function NonProfit() {
                     </li>
                     {[...Array(totalPages)].map((_, index) => (
                         <li
-                            key={index}
+                            key={`page-${index}`} // Ensure unique keys
                             className={`page-item ${
                                 currentPage === index + 1 ? "active" : ""
                             }`}
@@ -372,8 +381,8 @@ function NonProfit() {
             {/* Static Text */}
             <p className="text-center mt-4">
                 Showing {startIndex + 1} -{" "}
-                {Math.min(startIndex + itemsPerPage, filteredNonprofits.length)}{" "}
-                of {filteredNonprofits.length} total results
+                {Math.min(endIndex, filteredNonprofits.length)} of{" "}
+                {filteredNonprofits.length} total results
             </p>
         </div>
     );
