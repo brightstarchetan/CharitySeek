@@ -39,7 +39,7 @@ def fetch_every_org_nonprofits(category):
                     'immigrants':'immigrants,dance,housing,legal,votingrights,dogs,freepress,adoption,poverty,veterans,water,women-led,racial-justice,black-led,aapi-led,islam,judaism,religion,buddhism,christianity,cats,seniors'}
     params = {"apiKey": EVERY_ORG_API_KEY, "take": 50, "causes" : updated_param[category]}
     try:
-        url = EVERY_ORG_API_URL + "Waco"
+        url = EVERY_ORG_API_URL + "Texas"
         response = requests.get(url, params=params)
         if response.status_code == 200:
             return response.json().get("nonprofits", [])
@@ -88,7 +88,7 @@ def add_nonprofit_to_db():
     """Fetch data from API and insert into the database"""
     categories = ["hunger", "environment", "community", "health", "youth", "general"]
     nonprofit_categories = ['food-security', 'environment', 'culture', 'health', 'youth', 'immigrants']
-    added_count = 0
+    added_count = 36
     for index, category in enumerate(categories): 
 
         nonprofits = fetch_every_org_nonprofits(nonprofit_categories[index])
@@ -248,6 +248,7 @@ def get_volunteer_related_to_nonprofit():
         
     cursor = connection.cursor()
     cursor.execute('SELECT * FROM volunteer WHERE cause ILIKE %s;', (cause,))
+    cursor.execute('SELECT * FROM foodbank WHERE cause ILIKE %s;', (cause,))
     related_volunteering = cursor.fetchall()
 
     if not related_volunteering:
@@ -304,10 +305,14 @@ def get_related_to_food_bank():
         
     cursor = connection.cursor()
     cursor.execute('SELECT * FROM volunteer WHERE cause ILIKE %s;', ("hunger",))
+    cursor.execute('SELECT * FROM everynonprofit WHERE cause ILIKE %s;', ("hunger",))
+
     related_volunteering = cursor.fetchall()
 
     if not related_volunteering:
         cursor.execute('SELECT * FROM volunteer WHERE cause ILIKE %s;', ("general",))
+        cursor.execute('SELECT * FROM everynonprofit WHERE cause ILIKE %s;', ("general",))
+
         related_volunteering = cursor.fetchall()
     cursor.close()
     connection.close()
@@ -362,10 +367,12 @@ def get_nonprofit_related_to_volunteer():
         
     cursor = connection.cursor()
     cursor.execute('SELECT * FROM everynonprofit WHERE cause ILIKE %s;', (cause,))
+    cursor.execute('SELECT * FROM foodbank WHERE cause ILIKE %s;', (cause,))
     related_nonprofit = cursor.fetchall()
 
     if not related_nonprofit:
         cursor.execute('SELECT * FROM everynonprofit WHERE cause ILIKE %s;', ("general",))
+        cursor.execute('SELECT * FROM foodbank WHERE cause ILIKE %s;', ("general",))
         related_nonprofit = cursor.fetchall()
     cursor.close()
     connection.close()
