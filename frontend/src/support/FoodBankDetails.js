@@ -2,12 +2,18 @@ import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import VolunteerCard from "../components/VolunteerCard"; // Adjust the import path as needed
 
+// Import images from the same folder as this file
+import groceriesImage from "./groceries.jpg";
+import hotmealImage from "./hotmeal.jpg";
+
 function FoodBankDetails() {
     const { id } = useParams(); // e.g. /foodbank/2000
     const [foodBank, setFoodBank] = useState(null);
     const [relatedVolunteers, setRelatedVolunteers] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+
+    const googleMapsApiKey = "AIzaSyCM95Mvzhchi1g7HvuPnGJmSpSP3rCzi3M"; // Hardcoded API key
 
     useEffect(() => {
         fetch(`https://api.charityseek.me/api/foodbank/${id}`)
@@ -19,7 +25,6 @@ function FoodBankDetails() {
             })
             .then((data) => {
                 if (data["foodbank:"] && data["foodbank:"].length > 0) {
-                    // The first (and only) item is an array
                     const item = data["foodbank:"][0];
 
                     const formattedBank = {
@@ -31,10 +36,10 @@ function FoodBankDetails() {
                         city: item[6],
                         state: item[7],
                         zip: item[8],
-                        bigDescription: item[9], // the multiline text block
-                        type: item[10], // "Groceries" or "Hot Meal"
-                        cause: item[11], // "hunger"
-                        mapImage: item[12], // that static map link, if desired
+                        bigDescription: item[9],
+                        type: item[10],
+                        cause: item[11],
+                        location: `${item[4]}, ${item[6]}, ${item[7]} ${item[8]}`, // Combine address fields for map
                     };
 
                     setFoodBank(formattedBank);
@@ -107,7 +112,6 @@ function FoodBankDetails() {
                 <div className="card-body">
                     <h2 className="card-title">{foodBank.name}</h2>
 
-                    {/* Possibly show website as a link */}
                     <p>
                         <strong>Website:</strong>{" "}
                         <a
@@ -120,37 +124,60 @@ function FoodBankDetails() {
                     </p>
 
                     <p>
-                        <strong>Distance from UT:</strong> {foodBank.distance}{" "}
-                        miles
+                        <strong>Distance from UT:</strong> {foodBank.distance} miles
                     </p>
                     <p>
-                        <strong>Address:</strong> {foodBank.street},{" "}
-                        {foodBank.city}, {foodBank.state} {foodBank.zip}
+                        <strong>Address:</strong> {foodBank.street}, {foodBank.city},{" "}
+                        {foodBank.state} {foodBank.zip}
                     </p>
 
-                    {/* The large multiline description (whiteSpace: "pre-line") helps preserve line breaks */}
                     <p style={{ whiteSpace: "pre-line" }}>
                         <strong>Description:</strong> {foodBank.bigDescription}
                     </p>
 
                     <p>
-                        <strong>Type:</strong> {foodBank.type}
+                        <strong>Type:</strong> {foodBank.type} (The image is below is based on this)
                     </p>
                     <p>
                         <strong>Cause:</strong> {foodBank.cause}
                     </p>
 
-                    {/* If you want to show the static map image */}
-                    {foodBank.mapImage && (
-                        <div className="text-center">
+                    {/* Conditionally render the image based on the food bank type */}
+                    {foodBank.type === "Groceries" && (
+                        <div className="text-center my-3">
                             <img
-                                src={foodBank.mapImage}
-                                alt="Map preview"
-                                className="img-fluid mt-3"
+                                src={groceriesImage}
+                                alt="Groceries"
+                                style={{ maxWidth: "100%", height: "auto" }}
+                            />
+                        </div>
+                    )}
+                    {foodBank.type === "Hot Meal" && (
+                        <div className="text-center my-3">
+                            <img
+                                src={hotmealImage}
+                                alt="Hot Meal"
+                                style={{ maxWidth: "75%", height: "auto" }}
                             />
                         </div>
                     )}
                 </div>
+            </div>
+
+            {/* Embedded Google Map */}
+            <h2 className="text-center my-4">Location Map</h2>
+            <div className="text-center mb-4">
+                <iframe
+                    title="Google Map"
+                    width="75%"
+                    height="400"
+                    style={{ border: 0, borderRadius: "10px" }}
+                    loading="lazy"
+                    allowFullScreen
+                    src={`https://www.google.com/maps/embed/v1/place?key=${googleMapsApiKey}&q=${encodeURIComponent(
+                        foodBank.location
+                    )}`}
+                ></iframe>
             </div>
 
             <h2 className="text-center my-4">
