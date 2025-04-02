@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import VolunteerCard from "../components/VolunteerCard"; // Adjust the import path as needed
+import NonprofitCard from "../components/NonprofitCard"; // Adjust the import path as needed
 
 // Import images from the same folder as this file
 import groceriesImage from "./groceries.jpg";
@@ -10,6 +11,7 @@ function FoodBankDetails() {
     const { id } = useParams(); // e.g. /foodbank/2000
     const [foodBank, setFoodBank] = useState(null);
     const [relatedVolunteers, setRelatedVolunteers] = useState([]);
+    const [relatedNonprofits, setRelatedNonprofits] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
@@ -57,33 +59,70 @@ function FoodBankDetails() {
 
     useEffect(() => {
         if (foodBank && foodBank.cause) {
-            fetch(`https://api.charityseek.me/api/join-foodbank/?cause=hunger`)
+            fetch(
+                `https://api.charityseek.me/api/join-foodbank/?cause=${encodeURIComponent(
+                    foodBank.cause
+                )}`
+            )
                 .then((response) => {
                     if (!response.ok) {
                         throw new Error(
-                            "Failed to fetch related volunteer opportunities"
+                            "Failed to fetch related opportunities"
                         );
                     }
                     return response.json();
                 })
                 .then((data) => {
-                    const volunteersData = data["related_volunteer:"].map(
-                        (item) => ({
-                            id: item[0],
-                            url: item[1],
-                            name: item[2],
-                            date: item[3],
-                            positionsRemaining: item[5],
-                            cause: item[7],
-                            location: item[22],
-                            imageUrl: item[23],
-                        })
-                    );
-                    setRelatedVolunteers(volunteersData);
+                    // Process related nonprofits
+                    if (
+                        data["related_nonprofit"] &&
+                        Array.isArray(data["related_nonprofit"])
+                    ) {
+                        const nonprofitsData = data["related_nonprofit"].map(
+                            (item) => ({
+                                id: item[0],
+                                name: item[2],
+                                description: item[6],
+                                mission: item[7],
+                                location: item[8],
+                                nteeCode: item[9],
+                                imageUrl: item[12],
+                                website: item[14],
+                                cause: item[item.length - 1],
+                                donationsEnabled: item[5], // Extract donationsEnabled
+                                city: item[8].split(",")[0], // Extract city from location
+                                state: item[8]
+                                    .split(",")[1]
+                                    ?.trim()
+                                    .split(" ")[0], // Extract state from location
+                            })
+                        );
+                        setRelatedNonprofits(nonprofitsData);
+                    }
+
+                    // Process related volunteers
+                    if (
+                        data["related_volunteer:"] &&
+                        Array.isArray(data["related_volunteer:"])
+                    ) {
+                        const volunteersData = data["related_volunteer:"].map(
+                            (item) => ({
+                                id: item[0],
+                                url: item[1],
+                                name: item[2],
+                                date: item[3],
+                                positionsRemaining: item[5],
+                                cause: item[7],
+                                location: item[22],
+                                imageUrl: item[23],
+                            })
+                        );
+                        setRelatedVolunteers(volunteersData);
+                    }
                 })
                 .catch((error) => {
                     console.error(
-                        "Error fetching related volunteer opportunities:",
+                        "Error fetching related opportunities:",
                         error
                     );
                     setError(error.message);
@@ -180,6 +219,30 @@ function FoodBankDetails() {
                 ></iframe>
             </div>
 
+            {/* Related Nonprofits */}
+            <h2 className="text-center my-4">Related Nonprofits</h2>
+            <div className="row">
+                {relatedNonprofits.map((nonprofit) => (
+                    <div className="col-md-4 mb-4" key={nonprofit.id}>
+                        <NonprofitCard
+                            nonprofit={{
+                                ...nonprofit,
+                                name: nonprofit.name,
+                                cause: nonprofit.cause,
+                                description: nonprofit.description,
+                                city: nonprofit.city,
+                                state: nonprofit.state,
+                                nteeCode: nonprofit.nteeCode,
+                                donationsEnabled: nonprofit.donationsEnabled,
+                                imageUrl: nonprofit.imageUrl,
+                                website: nonprofit.website,
+                            }}
+                        />
+                    </div>
+                ))}
+            </div>
+
+            {/* Related Volunteer Opportunities */}
             <h2 className="text-center my-4">
                 Related Volunteer Opportunities
             </h2>
