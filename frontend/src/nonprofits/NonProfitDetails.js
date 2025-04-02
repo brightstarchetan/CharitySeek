@@ -9,6 +9,7 @@ function NonProfitDetails() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
+
     useEffect(() => {
         fetch(`https://api.charityseek.me/api/nonprofits/${id}`)
             .then((response) => {
@@ -126,7 +127,9 @@ function NonProfitDetails() {
                     <p>
                         <strong>NTEE Code:</strong> {nonprofit.nteeCode} <br />
                         <small className="text-muted">
-                            This code categorizes the nonprofit’s mission and service focus according to the National Taxonomy of Exempt Entities standard.
+                            This code categorizes the nonprofit’s mission and
+                            service focus according to the National Taxonomy of
+                            Exempt Entities standard.
                         </small>
                     </p>
 
@@ -149,6 +152,22 @@ function NonProfitDetails() {
                         </a>
                     </p>
                 </div>
+            </div>
+
+            {/* Embedded Google Map */}
+            <h2 className="text-center my-4">Location Map</h2>
+            <div className="text-center mb-4">
+                <iframe
+                    title="Google Map"
+                    width="100%"
+                    height="400"
+                    style={{ border: 0, borderRadius: "10px" }}
+                    loading="lazy"
+                    allowFullScreen
+                    src={`https://www.google.com/maps/embed/v1/place?key=AIzaSyCM95Mvzhchi1g7HvuPnGJmSpSP3rCzi3M&q=${encodeURIComponent(
+                        nonprofit.location
+                    )}`}
+                ></iframe>
             </div>
 
             <h2 className="text-center my-4">
