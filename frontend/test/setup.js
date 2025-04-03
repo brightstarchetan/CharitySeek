@@ -21,9 +21,14 @@ const dom = new JSDOM('<!doctype html><html><body></body></html>', {
 
 global.window = dom.window;
 global.document = dom.window.document;
-global.navigator = {
-  userAgent: 'node.js',
-};
+if (!global.navigator) {
+  global.navigator = {};
+}
+Object.defineProperty(global.navigator, 'userAgent', {
+  value: 'node.js',
+  configurable: true
+});
+
 
 // Optional fallback to prevent issues with some libraries
 global.localStorage = window.localStorage;
