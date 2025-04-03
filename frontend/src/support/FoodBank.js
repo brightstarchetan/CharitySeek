@@ -158,13 +158,12 @@ function FoodBank() {
             <h1 className="text-center mb-4">Food Banks</h1>
 
             {/* Filtering Section */}
-            <div className="row mb-4">
-                {/* Search Bar */}
+            <div className="row g-3 mb-4">
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Search:</label>
+                    <label className="form-label fw-bold">Search:</label>
                     <input
                         type="text"
-                        className="form-input rounded"
+                        className="form-control"
                         placeholder="Enter keyword..."
                         value={searchTerm}
                         onChange={(e) => {
@@ -173,13 +172,12 @@ function FoodBank() {
                         }}
                     />
                 </div>
-
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">
+                    <label className="form-label fw-bold">
                         Filter by Distance:
                     </label>
                     <select
-                        className="form-select rounded"
+                        className="form-select"
                         value={selectedDistance}
                         onChange={(e) => setSelectedDistance(e.target.value)}
                     >
@@ -193,14 +191,13 @@ function FoodBank() {
                         <option value="500">500 miles</option>
                     </select>
                 </div>
-
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">
+                    <label className="form-label fw-bold">
                         Filter by City:
                     </label>
                     <input
                         type="text"
-                        className="form-input rounded"
+                        className="form-control"
                         value={selectedCity}
                         onChange={(e) => {
                             setSelectedCity(e.target.value);
@@ -208,13 +205,12 @@ function FoodBank() {
                         }}
                     />
                 </div>
-
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">
+                    <label className="form-label fw-bold">
                         Filter by Amenity:
                     </label>
                     <select
-                        className="form-select rounded"
+                        className="form-select"
                         value={selectedAmenity}
                         onChange={(e) => {
                             setSelectedAmenity(e.target.value);
@@ -226,34 +222,30 @@ function FoodBank() {
                         <option value="Hot Meal">Hot Meal</option>
                     </select>
                 </div>
-
                 <div className="col-md-2">
-                <label htmlFor="state-filter" className="form-label text-nowrap">
-                    Filter by State:
-                </label>
-                <select
-                    id="state-filter"
-                    className="form-select rounded"
-                    value={selectedState}
-                    onChange={(e) => {
-                    setSelectedState(e.target.value);
-                    setCurrentPage(1);
-                    }}
-                >
-                    <option value="All">All</option>
-                    <option value="TX">TX</option>
-                    <option value="LA">LA</option>
-                    <option value="OK">OK</option>
-                    <option value="NM">NM</option>
-                </select>
+                    <label className="form-label fw-bold">
+                        Filter by State:
+                    </label>
+                    <select
+                        className="form-select"
+                        value={selectedState}
+                        onChange={(e) => {
+                            setSelectedState(e.target.value);
+                            setCurrentPage(1);
+                        }}
+                    >
+                        <option value="All">All</option>
+                        <option value="TX">TX</option>
+                        <option value="LA">LA</option>
+                        <option value="OK">OK</option>
+                        <option value="NM">NM</option>
+                    </select>
                 </div>
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">
-                        Filter by Zip:
-                    </label>
+                    <label className="form-label fw-bold">Filter by Zip:</label>
                     <input
                         type="text"
-                        className="form-input rounded"
+                        className="form-control"
                         value={selectedZip}
                         onChange={(e) => {
                             setSelectedZip(e.target.value);
