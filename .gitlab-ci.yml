@@ -4,7 +4,7 @@ stages:
 
 build:
   stage: build
-  image: node:latest
+  image: node:18
   script:
     - cd frontend
     - npm install
@@ -12,15 +12,19 @@ build:
 
 frontend_tests:
   stage: test
-  image: node:latest
+  image: node:18
   script:
     - cd frontend
     - npm install
-    - npx cross-env NODE_ENV=test mocha --require @babel/register --require ./test/setup.js --extensions .js,.jsx "src/**/*.test.js"
+    - npx cross-env NODE_ENV=test mocha \
+        --require ignore-styles \
+        --require @babel/register \
+        --require ./test/setup.js \
+        "src/**/*.test.js"
 
 postman_tests:
   stage: test
-  image: node:latest
+  image: node:18
   script:
     - npm install -g newman
     - newman run postman/Project-2-IDB1_API_Tests.postman_collection.json --global-var "base_url=https://api.charityseek.me/api"
