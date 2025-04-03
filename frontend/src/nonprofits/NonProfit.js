@@ -16,7 +16,7 @@ function NonProfit() {
     const [currentPage, setCurrentPage] = useState(1);
     const itemsPerPage = 9;
 
-    // Similar to the highlight function in your main search:
+    // Highlight function to wrap matching text
     const highlightMatch = (text, query) => {
         if (!query || !text) {
             return text;
@@ -59,18 +59,13 @@ function NonProfit() {
                         id: item[0],
                         name: item[2],
                         cause: item[item.length - 1],
-                        donationsEnabled: item[5],
+                        donationsEnabled: item[5], // Boolean field
                         city: city,
                         state: state,
                         nteeCode: item[9],
                         description: item[6],
                         imageUrl: item[12],
                         website: item[14],
-                        ...Object.fromEntries(
-                            Object.entries(data["nonprofits:"][0] || {}).map(
-                                ([key, value], index) => [key, item[index]]
-                            )
-                        ),
                     };
                 });
                 setNonprofits(nonprofitsData);
@@ -145,7 +140,14 @@ function NonProfit() {
             if (!searchTerm) {
                 return org.isVisible;
             } else {
-                return org.isVisible && org.score > 0;
+                return (
+                    org.isVisible &&
+                    (org.score > 0 ||
+                        (searchTerm.toLowerCase() === "yes" &&
+                            org.donationsEnabled) ||
+                        (searchTerm.toLowerCase() === "no" &&
+                            !org.donationsEnabled))
+                );
             }
         })
         // Sort by score descending, tie-break by name
@@ -157,21 +159,12 @@ function NonProfit() {
             }
         });
 
-    console.log("Filtered Nonprofits Length:", filteredNonprofits.length);
-    console.log("filteredNonprofits:", filteredNonprofits);
-
     const totalPages = Math.ceil(filteredNonprofits.length / itemsPerPage);
-    console.log("Total Pages:", totalPages);
-
     const startIndex = (currentPage - 1) * itemsPerPage;
     const endIndex = startIndex + itemsPerPage;
-    console.log("Start Index:", startIndex, "End Index:", endIndex);
-
     const currentItems = filteredNonprofits.slice(startIndex, endIndex);
-    console.log("Current Items Length:", currentItems.length);
 
     const handlePageChange = (page) => {
-        console.log("Changing to Page:", page);
         setCurrentPage(page);
     };
 
@@ -183,12 +176,12 @@ function NonProfit() {
             <h1 className="text-center mb-4">Nonprofit Organizations</h1>
 
             {/* Filtering Section */}
-            <div className="row mb-4">
+            <div className="row g-3 mb-4">
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Search:</label>
+                    <label className="form-label fw-bold">Search:</label>
                     <input
                         type="text"
-                        className="form-input rounded"
+                        className="form-control"
                         placeholder="Enter keyword..."
                         value={searchTerm}
                         onChange={(e) => {
@@ -198,12 +191,12 @@ function NonProfit() {
                     />
                 </div>
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">
+                    <label className="form-label fw-bold">
                         Filter by City:
                     </label>
                     <input
                         type="text"
-                        className="form-input rounded"
+                        className="form-control"
                         value={selectedCity}
                         onChange={(e) => {
                             setSelectedCity(e.target.value);
@@ -212,12 +205,12 @@ function NonProfit() {
                     />
                 </div>
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">
+                    <label className="form-label fw-bold">
                         Filter by State:
                     </label>
                     <input
                         type="text"
-                        className="form-input rounded"
+                        className="form-control"
                         value={selectedState}
                         onChange={(e) => {
                             setSelectedState(e.target.value);
@@ -226,7 +219,7 @@ function NonProfit() {
                     />
                 </div>
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">
+                    <label className="form-label fw-bold">
                         Filter by Focus Area:
                     </label>
                     <select
@@ -247,7 +240,7 @@ function NonProfit() {
                     </select>
                 </div>
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">
+                    <label className="form-label fw-bold">
                         Filter by Donation Support:
                     </label>
                     <select
@@ -264,9 +257,7 @@ function NonProfit() {
                     </select>
                 </div>
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">
-                        Sort by Name:
-                    </label>
+                    <label className="form-label fw-bold">Sort by Name:</label>
                     <select
                         className="form-select"
                         value={selectedOrder}
@@ -285,12 +276,9 @@ function NonProfit() {
             <div className="row">
                 {currentItems.map((org, index) => (
                     <div className="col-md-4 mb-4" key={`${org.id}-${index}`}>
-                        {" "}
-                        {/* Ensure unique keys */}
                         <NonprofitCard
                             nonprofit={{
                                 ...org,
-                                // Wrap fields in the highlight function
                                 name: highlightMatch(org.name, searchTerm),
                                 cause: highlightMatch(org.cause, searchTerm),
                                 description: highlightMatch(
@@ -301,6 +289,10 @@ function NonProfit() {
                                 state: highlightMatch(org.state, searchTerm),
                                 nteeCode: highlightMatch(
                                     org.nteeCode,
+                                    searchTerm
+                                ),
+                                donationsEnabled: highlightMatch(
+                                    org.donationsEnabled ? "Yes" : "No",
                                     searchTerm
                                 ),
                             }}
@@ -338,7 +330,7 @@ function NonProfit() {
                     </li>
                     {[...Array(totalPages)].map((_, index) => (
                         <li
-                            key={`page-${index}`} // Ensure unique keys
+                            key={`page-${index}`}
                             className={`page-item ${
                                 currentPage === index + 1 ? "active" : ""
                             }`}

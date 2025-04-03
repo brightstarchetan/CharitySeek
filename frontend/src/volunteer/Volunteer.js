@@ -22,11 +22,18 @@ function Volunteer() {
 
     // Highlight function (exact word matching similar to Ctrl+F)
     const highlightMatch = (text, query) => {
-        if (!query || !text) {
+        if (!query || text === null || text === undefined) {
             return text;
         }
+
+        const textString = String(text);
         const regex = new RegExp(`(${query})`, "gi");
-        const parts = text.split(regex);
+        const parts = textString.split(regex);
+
+        if (parts.length === 1) {
+            return textString;
+        }
+
         return parts.map((part, index) => {
             if (part.toLowerCase() === query.toLowerCase()) {
                 return (
@@ -98,11 +105,15 @@ function Volunteer() {
             });
     }, []);
 
+    // Function to calculate search score
     const getSearchScore = (opp, query) => {
         if (!query) return 1;
 
         const searchableText = Object.values(opp)
-            .filter((value) => typeof value === "string")
+            .filter(
+                (value) =>
+                    typeof value === "string" || typeof value === "number"
+            )
             .join(" ")
             .toLowerCase();
 
@@ -124,7 +135,7 @@ function Volunteer() {
         return score;
     };
 
-    // Compute matchCount using only 5 attributes:
+    // Filter and sort volunteer opportunities
     const filteredOpportunities = volunteerOpportunities
         .map((opp) => {
             // Filter logic (retain existing filters for cause, age limit, duration, positions)
@@ -136,7 +147,8 @@ function Volunteer() {
                 (selectedAgeLimit === "Family Friendly" &&
                     opp.age_category === "Family Friendly") ||
                 (opp.age_category === "Restricted" &&
-                    opp.min_age <= parseInt(selectedAgeLimit));
+                    opp.min_age !== null &&
+                    opp.min_age >= parseInt(selectedAgeLimit));
 
             const matchesDuration =
                 selectedDuration === "All" ||
@@ -199,13 +211,12 @@ function Volunteer() {
             <h1 className="text-center mb-4">Volunteer Opportunities</h1>
 
             {/* Filtering Section */}
-            <div className="row mb-4">
-                {/* Search Bar */}
+            <div className="row g-3 mb-4">
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">Search:</label>
+                    <label className="form-label fw-bold">Search:</label>
                     <input
                         type="text"
-                        className="form-input rounded"
+                        className="form-control"
                         placeholder="Enter keyword..."
                         value={searchTerm}
                         onChange={(e) => {
@@ -214,13 +225,12 @@ function Volunteer() {
                         }}
                     />
                 </div>
-
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">
+                    <label className="form-label fw-bold">
                         Filter by Focus Area:
                     </label>
                     <select
-                        className="form-select rounded"
+                        className="form-select"
                         value={selectedCause}
                         onChange={(e) => {
                             setSelectedCause(e.target.value);
@@ -229,20 +239,17 @@ function Volunteer() {
                     >
                         <option value="All">All</option>
                         <option value="youth">Youth</option>
-                        {/* <option value="health">Health</option> */}
                         <option value="environment">Environment</option>
-                        {/* <option value="hunger">Hunger</option> */}
                         <option value="community">Community</option>
                         <option value="general">General</option>
                     </select>
                 </div>
-
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">
+                    <label className="form-label fw-bold">
                         Filter by Age Limit:
                     </label>
                     <select
-                        className="form-select rounded"
+                        className="form-select"
                         value={selectedAgeLimit}
                         onChange={(e) => {
                             setSelectedAgeLimit(e.target.value);
@@ -257,13 +264,12 @@ function Volunteer() {
                         <option value="18">18 and up</option>
                     </select>
                 </div>
-
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">
+                    <label className="form-label fw-bold">
                         Filter by Duration:
                     </label>
                     <select
-                        className="form-select rounded"
+                        className="form-select"
                         value={selectedDuration}
                         onChange={(e) => {
                             setSelectedDuration(e.target.value);
@@ -271,22 +277,22 @@ function Volunteer() {
                         }}
                     >
                         <option value="All">All</option>
-                        <option value="1">1 minute</option>
-                        <option value="5">5 minutes</option>
-                        <option value="10">10 minutes</option>
-                        <option value="15">15 minutes</option>
-                        <option value="30">30 minutes</option>
-                        <option value="60">1 hour</option>
-                        <option value="120">2 hours</option>
+                        <option value="1">{"<="} 1 min.</option>
+                        <option value="5">{"<="} 5 min.</option>
+                        <option value="10">{"<="} 10 min.</option>
+                        <option value="15">{"<="} 15 min.</option>
+                        <option value="30">{"<="} 30 min.</option>
+                        <option value="60">{"<="} 1 hr.</option>
+                        <option value="120">{"<="} 2 hrs.</option>
+                        <option value="180">{"<="} 3 hrs.</option>
                     </select>
                 </div>
-
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">
+                    <label className="form-label fw-bold">
                         Filter by Positions Remaining:
                     </label>
                     <select
-                        className="form-select rounded"
+                        className="form-select"
                         value={selectedPositions}
                         onChange={(e) => {
                             setSelectedPositions(e.target.value);
@@ -294,21 +300,18 @@ function Volunteer() {
                         }}
                     >
                         <option value="All">All</option>
-                        <option value="1">1 position</option>
-                        <option value="5">5 positions</option>
-                        <option value="10">10 positions</option>
-                        <option value="15">15 positions</option>
-                        <option value="30">30 positions</option>
-                        <option value="60">60 positions</option>
+                        <option value="1">1+</option>
+                        <option value="5">5+</option>
+                        <option value="10">10+</option>
+                        <option value="15">15+</option>
+                        <option value="30">30+</option>
+                        <option value="60">60+</option>
                     </select>
                 </div>
-
                 <div className="col-md-2">
-                    <label className="form-label text-nowrap">
-                        Sort by Date:
-                    </label>
+                    <label className="form-label fw-bold">Sort by Date:</label>
                     <select
-                        className="form-select rounded"
+                        className="form-select"
                         value={selectedOrder}
                         onChange={(e) => {
                             setSelectedOrder(Number(e.target.value));
@@ -329,7 +332,7 @@ function Volunteer() {
                         <VolunteerCard
                             volunteer={{
                                 ...opp,
-                                // Wrap the five searchable fields with highlightMatch
+                                // Wrap the searchable fields with highlightMatch
                                 name: highlightMatch(
                                     opp.name || "",
                                     searchTerm
@@ -348,6 +351,10 @@ function Volunteer() {
                                 ),
                                 age_limit: highlightMatch(
                                     String(opp.age_limit || ""),
+                                    searchTerm
+                                ),
+                                duration_minutes: highlightMatch(
+                                    opp.duration_minutes || "",
                                     searchTerm
                                 ),
                             }}
