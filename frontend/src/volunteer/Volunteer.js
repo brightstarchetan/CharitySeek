@@ -364,10 +364,7 @@ function Volunteer() {
                                     String(opp.age_limit || ""),
                                     searchTerm
                                 ),
-                                duration_minutes: highlightMatch(
-                                    opp.duration_minutes || "Unknown",
-                                    searchTerm
-                                ),
+                                duration_minutes: opp.duration_minutes || "Unknown",
                                 // Add highlighting for date-related fields
                                 date: highlightMatch(
                                     opp.date || "",
