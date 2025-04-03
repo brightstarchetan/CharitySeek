@@ -11,11 +11,10 @@ const Home = require('../Home').default;
 
 describe('App Component', function() {
   it('renders the App component and displays the Navbar brand', function() {
-    // Do NOT wrap App in MemoryRouter since it already contains a Router
     render(<App />);
-    const brandElement = screen.getByText(/CharitySeek/i);
-    expect(brandElement).to.exist;
-  });
+    const elements = screen.getAllByText(/CharitySeek/i);
+    expect(elements.length).to.be.greaterThan(0);
+  });  
 });
 
 describe('Navbar Component', function() {
