@@ -223,24 +223,26 @@ function FoodBank() {
                     </select>
                 </div>
                 <div className="col-md-2">
-                    <label className="form-label fw-bold">
-                        Filter by State:
-                    </label>
-                    <select
-                        className="form-select"
-                        value={selectedState}
-                        onChange={(e) => {
-                            setSelectedState(e.target.value);
-                            setCurrentPage(1);
-                        }}
-                    >
-                        <option value="All">All</option>
-                        <option value="TX">TX</option>
-                        <option value="LA">LA</option>
-                        <option value="OK">OK</option>
-                        <option value="NM">NM</option>
-                    </select>
+                <label htmlFor="stateFilter" className="form-label fw-bold">
+                    Filter by State:
+                </label>
+                <select
+                    id="stateFilter"
+                    className="form-select"
+                    value={selectedState}
+                    onChange={(e) => {
+                    setSelectedState(e.target.value);
+                    setCurrentPage(1);
+                    }}
+                >
+                    <option value="All">All</option>
+                    <option value="TX">TX</option>
+                    <option value="LA">LA</option>
+                    <option value="OK">OK</option>
+                    <option value="NM">NM</option>
+                </select>
                 </div>
+
                 <div className="col-md-2">
                     <label className="form-label fw-bold">Filter by Zip:</label>
                     <input
