@@ -40,7 +40,9 @@ function VolunteerCard({ volunteer }) {
                     {
                         icon: <FaHourglassHalf className="me-2 text-info" />,
                         label: "Duration:",
-                        value: volunteer.duration_minutes == null ? "Unknown" : `${volunteer.duration_minutes} minutes`,
+                        value: volunteer.duration_minutes === "Unknown" 
+                            ? "Unknown"
+                            : `${volunteer.duration_minutes} minutes`,
                     },
                     {
                         icon: <FaCalendarDay className="me-2 text-danger" />,

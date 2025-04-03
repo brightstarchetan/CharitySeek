@@ -74,7 +74,7 @@ function Volunteer() {
                     end_hour: item[15],
                     end_minute: item[16],
                     timezone: item[17],
-                    duration_minutes: String(item[18]), // Cast to string here
+                    duration_minutes: item[18] ? String(item[18]) : "Unknown", // Cast to string if exists, otherwise "Unknown"
                     positions_remaining: item[19],
                     age_category: item[20],
                     min_age: item[21],
@@ -109,11 +109,21 @@ function Volunteer() {
     const getSearchScore = (opp, query) => {
         if (!query) return 1;
 
-        const searchableText = Object.values(opp)
-            .filter(
-                (value) =>
-                    typeof value === "string" || typeof value === "number"
-            )
+        // Create a searchable string that includes date-related fields
+        const searchableText = [
+            opp.name,
+            opp.event_name,
+            opp.location,
+            opp.cause,
+            opp.age_limit,
+            opp.duration_minutes,
+            opp.date, // Include the full date string
+            opp.day_abbr, // Include day abbreviation
+            opp.month, // Include month
+            opp.year, // Include year
+            opp.time, // Include time
+        ]
+            .filter(Boolean)
             .join(" ")
             .toLowerCase();
 
@@ -355,7 +365,28 @@ function Volunteer() {
                                     searchTerm
                                 ),
                                 duration_minutes: highlightMatch(
-                                    opp.duration_minutes || "",
+                                    opp.duration_minutes || "Unknown",
+                                    searchTerm
+                                ),
+                                // Add highlighting for date-related fields
+                                date: highlightMatch(
+                                    opp.date || "",
+                                    searchTerm
+                                ),
+                                time: highlightMatch(
+                                    opp.time || "",
+                                    searchTerm
+                                ),
+                                day_abbr: highlightMatch(
+                                    opp.day_abbr || "",
+                                    searchTerm
+                                ),
+                                month: highlightMatch(
+                                    String(opp.month) || "",
+                                    searchTerm
+                                ),
+                                year: highlightMatch(
+                                    String(opp.year) || "",
                                     searchTerm
                                 ),
                             }}

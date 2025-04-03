@@ -48,11 +48,35 @@ function FoodBank() {
             });
     }, []);
 
-    // Highlight function
+    // Update the highlightMatch function to handle numeric matches
     const highlightMatch = (text, query) => {
         if (!query || !text) {
             return text;
         }
+
+        // Special handling for numeric values (distance and zip)
+        if (!isNaN(parseFloat(query))) {
+            const stringText = String(text);
+            if (stringText.includes(query)) {
+                const regex = new RegExp(`(${query})`, "gi");
+                const parts = stringText.split(regex);
+                return parts.map((part, index) => {
+                    if (part === query) {
+                        return (
+                            <mark
+                                key={index}
+                                style={{ backgroundColor: "yellow" }}
+                            >
+                                {part}
+                            </mark>
+                        );
+                    }
+                    return part;
+                });
+            }
+        }
+
+        // Regular text matching
         const regex = new RegExp(`(${query})`, "gi");
         const parts = text.split(regex);
         return parts.map((part, index) => {
@@ -67,23 +91,43 @@ function FoodBank() {
         });
     };
 
+    // Update the getSearchScore function to handle numeric searches
     const getSearchScore = (bank, query) => {
         if (!query) return 1;
 
-        const searchableText = Object.values(bank)
-            .filter((value) => typeof value === "string")
+        const lowerQuery = query.toLowerCase();
+        let score = 0;
+
+        // Handle numeric searches (distance and zip)
+        if (!isNaN(parseFloat(query))) {
+            // Check exact distance match
+            if (String(bank[3]).includes(query)) {
+                score += 15;
+            }
+            // Check zip code match
+            if (String(bank[8]).includes(query)) {
+                score += 15;
+            }
+        }
+
+        // Handle text searches
+        const searchableText = [
+            bank[1] || "", // name
+            bank[6] || "", // city
+            bank[7] || "", // state
+            bank[8] || "", // zip
+            bank[10] || "", // foodbankType
+            String(bank[3] || ""), // distance
+        ]
             .join(" ")
             .toLowerCase();
-
-        const lowerQuery = query.toLowerCase();
-        const tokens = lowerQuery.trim().split(/\s+/);
-
-        let score = 0;
 
         if (searchableText.includes(lowerQuery)) {
             score += 10;
         }
 
+        // Token matching
+        const tokens = lowerQuery.trim().split(/\s+/);
         tokens.forEach((token) => {
             if (searchableText.includes(token)) {
                 score += 2;
