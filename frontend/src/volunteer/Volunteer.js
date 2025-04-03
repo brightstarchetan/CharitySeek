@@ -74,7 +74,7 @@ function Volunteer() {
                     end_hour: item[15],
                     end_minute: item[16],
                     timezone: item[17],
-                    duration_minutes: item[18],
+                    duration_minutes: String(item[18]), // Cast to string here
                     positions_remaining: item[19],
                     age_category: item[20],
                     min_age: item[21],
@@ -153,7 +153,8 @@ function Volunteer() {
             const matchesDuration =
                 selectedDuration === "All" ||
                 (opp.duration_minutes !== null &&
-                    opp.duration_minutes <= parseInt(selectedDuration));
+                    parseInt(opp.duration_minutes) <=
+                        parseInt(selectedDuration)); // Cast back to int here
 
             const matchesPositions =
                 selectedPositions === "All" ||
