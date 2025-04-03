@@ -22,7 +22,10 @@ function Home() {
     ];
 
     return (
-        <div className="container d-flex flex-column justify-content-center align-items-center min-vh-100">
+        <div
+            className="container d-flex flex-column justify-content-center align-items-center min-vh-100"
+            style={{ paddingTop: "70px" }} // Add padding to account for fixed navbar
+        >
             <h1 className="display-4 text-center mt-4 fw-bold">CharitySeek</h1>
             <h2 className="h5 text-center text-muted mb-4">
                 Welcome to CharitySeek, the simplest way to find charities for
