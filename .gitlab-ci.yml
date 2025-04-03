@@ -22,7 +22,5 @@ postman_tests:
   stage: test
   image: node:latest
   script:
-    # Install Newman globally.
     - npm install -g newman
-    # Run the Postman collection using the production base URL with the '/api' segment.
     - newman run postman/Project-2-IDB1_API_Tests.postman_collection.json --global-var "base_url=https://api.charityseek.me/api"
