@@ -10,6 +10,14 @@ build:
     - npm install
     - npm run build
 
+frontend_tests:
+  stage: test
+  image: node:latest
+  script:
+    - cd frontend
+    - npm install
+    - npm test
+
 postman_tests:
   stage: test
   image: node:latest
