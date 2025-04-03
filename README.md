@@ -21,7 +21,24 @@ Users will be able to search for Austin-area nonprofits based on cause, location
 
 [Test Endpoint](https://api.charityseek.me/test)
 
+
 ---
+## Phase 3
+Phase III involved making search functionality on the website, along with adding filtering and sorting.
+
+Phase Leader: **Chetan Vallepalli**
+Responsibilities: Assign and manage project issues, coordinate with team, lead meetings
+
+| Team Member   | EID | Gitlab ID | Estimated Time | Actual Time |
+|---------------|-----|-----------|----------------|-------------|
+| Chetan Vallepalli | cv23985 | @chetan.vallepalli | 10 hours | 12 hours |
+| Md Rahman | mr62768 | @rahmanmd | 10 hours | 12 hours |
+| Hanyu Wei | hw9546 | @Hanyu-W | 8 hours | 12 hours |
+| Shaan Kumar| sk55838 | @shaan.kumar | 10 hours| 12 hours |
+| Satvik Mahendra | sm75847 | @satvik.mahendra | 8 hours | 12 hours |
+
+Git SHA: `5c4474fb7954f5630ea0eaa86fafb0b953e4f886`
+
 ## Phase 2
 Phase II involved integrating our website with a backend database to get information about nonprofits, volunteer opportunities, and food banks. We used publicly available REST APIs as well as web scraping to acquire the data we needed. On the frontend, we displayed this information and implemented pagination for the model pages.
 
