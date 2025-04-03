@@ -45,6 +45,8 @@
     "@babel/preset-env": "^7.26.9",
     "@babel/preset-react": "^7.26.3",
     "@babel/register": "^7.25.9",
+    "babel-plugin-module-resolver": "^4.1.0",
+    "identity-obj-proxy": "^3.0.0",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.3.0",
     "aws-cdk": "^2.1000.2",
