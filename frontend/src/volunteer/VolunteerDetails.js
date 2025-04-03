@@ -34,7 +34,9 @@ function VolunteerDetails() {
                         dayNumber: item[9],
                         month: item[10],
                         year: item[11],
-                        duration: item[19], // Assuming duration is at index 19
+                        duration_minutes: item[18]
+                            ? String(item[18])
+                            : "Unknown", // Match the format in Volunteer.js
                         location: item[23],
                         image: item[24],
                     };
@@ -137,10 +139,14 @@ function VolunteerDetails() {
                     <p>
                         <strong>Time:</strong> {opportunity.time}
                     </p>
-                    {opportunity.duration && (
+                    {opportunity.duration_minutes === "Unknown" ? (
                         <p>
-                            <strong>Duration:</strong> {opportunity.duration}{" "}
-                            minutes
+                            <strong>Duration:</strong> Unknown
+                        </p>
+                    ) : (
+                        <p>
+                            <strong>Duration:</strong>{" "}
+                            {opportunity.duration_minutes} minutes
                         </p>
                     )}
                     <p>

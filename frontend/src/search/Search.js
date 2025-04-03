@@ -184,18 +184,143 @@ function Search() {
         }
     };
 
+    const getSearchScore = (item, query) => {
+        if (!query) return 1;
+
+        const lowerQuery = query.toLowerCase();
+        let score = 0;
+
+        // Handle numeric searches for Food Banks (distance and zip)
+        if (item.type === "Food Bank" && !isNaN(parseFloat(query))) {
+            if (String(item[3]).includes(query)) {
+                // distance match
+                score += 15;
+            }
+            if (String(item[8]).includes(query)) {
+                // zip match
+                score += 15;
+            }
+        }
+
+        // Handle duration search for Volunteer Opportunities
+        if (
+            item.type === "Volunteer Opportunity" &&
+            !isNaN(parseFloat(query))
+        ) {
+            if (String(item.duration_minutes).includes(query)) {
+                score += 15;
+            }
+        }
+
+        // Handle "yes"/"no" searches for NonProfit donations
+        if (
+            item.type === "Nonprofit" &&
+            (lowerQuery === "yes" || lowerQuery === "no")
+        ) {
+            const donationStatus = item.donationsEnabled ? "yes" : "no";
+            if (lowerQuery === donationStatus) {
+                score += 15;
+            }
+        }
+
+        // Create searchable text based on item type
+        let searchableText = "";
+
+        if (item.type === "Nonprofit") {
+            searchableText = [
+                item.name,
+                item.cause,
+                item.city,
+                item.state,
+                item.nteeCode,
+                item.description,
+                item.donationsEnabled ? "Yes" : "No",
+            ]
+                .filter(Boolean)
+                .join(" ")
+                .toLowerCase();
+        } else if (item.type === "Volunteer Opportunity") {
+            searchableText = [
+                item.name,
+                item.event_name,
+                item.location,
+                item.cause,
+                item.age_limit,
+                item.duration_minutes,
+                item.date,
+                item.day_abbr,
+                item.month,
+                item.year,
+                item.time,
+            ]
+                .filter(Boolean)
+                .join(" ")
+                .toLowerCase();
+        } else if (item.type === "Food Bank") {
+            searchableText = [
+                item[1], // name
+                item[6], // city
+                item[7], // state
+                item[8], // zip
+                item[10], // foodbankType
+                String(item[3]), // distance
+            ]
+                .filter(Boolean)
+                .join(" ")
+                .toLowerCase();
+        }
+
+        if (searchableText.includes(lowerQuery)) {
+            score += 10;
+        }
+
+        // Token matching
+        const tokens = lowerQuery.trim().split(/\s+/);
+        tokens.forEach((token) => {
+            if (searchableText.includes(token)) {
+                score += 2;
+            }
+        });
+
+        return score;
+    };
+
     const highlightMatch = (text, query) => {
-        if (!query || !text) {
+        if (!query || text === null || text === undefined) {
             return text;
         }
 
-        // Ensure text is a string before calling split
-        if (typeof text !== "string") {
-            text = String(text); // Convert to string if it's not
+        // Convert to string if not already
+        const textString = String(text);
+
+        // Special handling for numeric values
+        if (!isNaN(parseFloat(query))) {
+            if (textString.includes(query)) {
+                const regex = new RegExp(`(${query})`, "gi");
+                const parts = textString.split(regex);
+                return parts.map((part, index) => {
+                    if (part === query) {
+                        return (
+                            <mark
+                                key={index}
+                                style={{ backgroundColor: "yellow" }}
+                            >
+                                {part}
+                            </mark>
+                        );
+                    }
+                    return part;
+                });
+            }
         }
 
+        // Regular text matching
         const regex = new RegExp(`(${query})`, "gi");
-        const parts = text.split(regex);
+        const parts = textString.split(regex);
+
+        if (parts.length === 1) {
+            return textString;
+        }
 
         return parts.map((part, index) => {
             if (part.toLowerCase() === query.toLowerCase()) {
@@ -216,86 +341,73 @@ function Search() {
                     <NonprofitCard
                         key={result.id}
                         nonprofit={{
-                            id: result.id,
+                            ...result,
                             name: highlightMatch(result.name, query),
                             cause: highlightMatch(result.cause, query),
                             donationsEnabled: highlightMatch(
-                                result.donationsEnabled,
+                                result.donationsEnabled ? "Yes" : "No",
                                 query
                             ),
                             city: highlightMatch(result.city, query),
                             state: highlightMatch(result.state, query),
                             nteeCode: highlightMatch(result.nteeCode, query),
-                            description: result.description,
-                            imageUrl: result.imageUrl,
-                            website: result.website,
+                            description: highlightMatch(
+                                result.description,
+                                query
+                            ),
                         }}
                     />
                 );
+
             case "Volunteer Opportunity":
                 return (
                     <VolunteerCard
                         key={result.id}
                         volunteer={{
-                            id: result.id,
-                            url: result.url,
+                            ...result,
                             name: highlightMatch(result.name, query),
-                            date: highlightMatch(result.date, query),
-                            time: result.time,
-                            positions: highlightMatch(result.positions, query),
-                            age_limit: highlightMatch(result.age_limit, query),
-                            cause: highlightMatch(result.cause, query),
-                            day_abbr: result.day_abbr,
-                            day_num: result.day_num,
-                            month: highlightMatch(result.month, query),
-                            year: highlightMatch(result.year, query),
-                            weekday_num: result.weekday_num,
-                            start_hour: result.start_hour,
-                            start_minute: result.start_minute,
-                            end_hour: result.end_hour,
-                            end_minute: result.end_minute,
-                            timezone: result.timezone,
-                            duration_minutes: highlightMatch(
-                                result.duration_minutes,
-                                query
-                            ),
-                            positions_remaining: highlightMatch(
-                                result.positions_remaining,
-                                query
-                            ),
-                            age_category: highlightMatch(
-                                result.age_category,
-                                query
-                            ),
-                            min_age: highlightMatch(result.min_age, query),
                             event_name: highlightMatch(
                                 result.event_name,
                                 query
                             ),
-                            location: result.location,
-                            image: result.image,
+                            location: highlightMatch(result.location, query),
+                            cause: highlightMatch(result.cause, query),
+                            age_limit: highlightMatch(
+                                String(result.age_limit),
+                                query
+                            ),
+                            duration_minutes: highlightMatch(
+                                result.duration_minutes,
+                                query
+                            ),
+                            date: highlightMatch(result.date, query),
+                            time: highlightMatch(result.time, query),
+                            day_abbr: highlightMatch(result.day_abbr, query),
+                            month: highlightMatch(String(result.month), query),
+                            year: highlightMatch(String(result.year), query),
                         }}
                     />
                 );
+
             case "Food Bank":
                 return (
                     <FoodBankCard
                         key={result.id}
                         support={{
-                            id: result.id,
-                            name: highlightMatch(result.name, query),
-                            distance: highlightMatch(result.distance, query),
-                            city: highlightMatch(result.city, query),
-                            state: highlightMatch(result.state, query),
-                            zip: highlightMatch(result.zip, query),
+                            ...result,
+                            name: highlightMatch(String(result[1]), query),
+                            distance: highlightMatch(String(result[3]), query),
+                            city: highlightMatch(String(result[6]), query),
+                            state: highlightMatch(String(result[7]), query),
+                            zip: highlightMatch(String(result[8]), query),
                             foodbankType: highlightMatch(
-                                result.foodbankType,
+                                String(result[10]),
                                 query
                             ),
-                            mapUrl: result.mapUrl,
                         }}
                     />
                 );
+
             default:
                 return null;
         }
