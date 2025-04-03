@@ -16,9 +16,8 @@ require('ignore-styles');
 const { JSDOM } = require('jsdom');
 
 const dom = new JSDOM('<!doctype html><html><body></body></html>', {
-  url: 'http://localhost', // 👈 prevents opaque origin
+  url: 'http://localhost', // ✅ Fix opaque origin
 });
-
 
 global.window = dom.window;
 global.document = dom.window.document;
@@ -26,12 +25,17 @@ global.navigator = {
   userAgent: 'node.js',
 };
 
-// Propagate window properties to global for convenience
+// Optional fallback to prevent issues with some libraries
+global.localStorage = window.localStorage;
+global.sessionStorage = window.sessionStorage;
+
+// Propagate window keys to global
 Object.keys(dom.window).forEach(key => {
   if (!(key in global)) {
     global[key] = dom.window[key];
   }
 });
+
 
 // Setup Chai
 const chai = require('chai');
