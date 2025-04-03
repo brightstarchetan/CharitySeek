@@ -17,6 +17,10 @@ function FoodBankDetails() {
 
     const googleMapsApiKey = "AIzaSyCM95Mvzhchi1g7HvuPnGJmSpSP3rCzi3M"; // Hardcoded API key
 
+    // Inline style objects for phone icon and link
+    const phoneIconStyle = { color: "#d32f2f", marginRight: "4px" };
+    const phoneNumberLinkStyle = { color: "inherit", textDecoration: "none", fontWeight: 600 };
+
     useEffect(() => {
         fetch(`https://api.charityseek.me/api/foodbank/${id}`)
             .then((response) => {
@@ -29,19 +33,28 @@ function FoodBankDetails() {
                 if (data["foodbank:"] && data["foodbank:"].length > 0) {
                     const item = data["foodbank:"][0];
 
+                    // Extract the phone number from bigDescription using regex
+                    const bigDescription = item[9] || "";
+                    // This regex looks for a 10-digit phone number in common formats
+                    const phoneRegex = /\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/;
+                    const phoneMatch = bigDescription.match(phoneRegex);
+                    const extractedPhone = phoneMatch ? phoneMatch[0] : null;
+
                     const formattedBank = {
                         id: item[0],
                         name: item[1],
                         website: item[2],
                         distance: item[3],
                         street: item[4],
+                        // Use the extracted phone number
+                        phone: extractedPhone,
                         city: item[6],
                         state: item[7],
                         zip: item[8],
-                        bigDescription: item[9],
+                        bigDescription: bigDescription,
                         type: item[10],
                         cause: item[11],
-                        location: `${item[4]}, ${item[6]}, ${item[7]} ${item[8]}`, // Combine address fields for map
+                        location: `${item[4]}, ${item[6]}, ${item[7]} ${item[8]}`,
                     };
 
                     setFoodBank(formattedBank);
@@ -162,6 +175,23 @@ function FoodBankDetails() {
                         </a>
                     </p>
 
+                    {/* Render phone if found and valid */}
+                    {foodBank.phone && foodBank.phone.toString().trim() !== "1" ? (
+                        <p>
+                            <strong>Phone:</strong>{" "}
+                            <a
+                                style={phoneNumberLinkStyle}
+                                href={`tel:${foodBank.phone}`}
+                            >
+                                <span style={phoneIconStyle}>📞</span> {foodBank.phone}
+                            </a>
+                        </p>
+                    ) : (
+                        <p>
+                            <strong>Phone:</strong> Not Provided
+                        </p>
+                    )}
+
                     <p>
                         <strong>Distance from UT:</strong> {foodBank.distance} miles
                     </p>
@@ -175,7 +205,7 @@ function FoodBankDetails() {
                     </p>
 
                     <p>
-                        <strong>Type:</strong> {foodBank.type} (The image is below is based on this)
+                        <strong>Type:</strong> {foodBank.type} (The image below is based on this)
                     </p>
                     <p>
                         <strong>Cause:</strong> {foodBank.cause}
