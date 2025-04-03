@@ -2,10 +2,10 @@
 
 // Ignore style and static asset imports
 require('ignore-styles');
-// Also ignore images and other assets
 ['.css', '.scss', '.jpg', '.jpeg', '.png', '.svg', '.gif'].forEach(ext => {
   require.extensions[ext] = () => {};
 });
+
 
 // Setup jsdom so that 'document' and 'window' are defined.
 const { JSDOM } = require('jsdom');
