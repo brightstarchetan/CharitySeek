@@ -11,3 +11,12 @@ global.document = dom.window.document;
 global.navigator = {
   userAgent: 'node.js'
 };
+
+// Use Chai for assertions.
+const chai = require('chai');
+global.expect = chai.expect;
+
+// Polyfill for expect.extend so that jest-dom can extend matchers.
+global.expect.extend = function (matchers) {
+  Object.assign(global.expect, matchers);
+};

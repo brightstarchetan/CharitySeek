@@ -5,9 +5,9 @@ const { MemoryRouter } = require('react-router-dom');
 const { expect } = require('chai');
 
 // Import components (App already includes its own Router)
-const App = require('./App').default;
-const Navbar = require('./Navbar').default;
-const Home = require('./Home').default;
+const App = require('../App').default;
+const Navbar = require('../Navbar').default;
+const Home = require('../Home').default;
 
 describe('App Component', function() {
   it('renders the App component and displays the Navbar brand', function() {
@@ -92,15 +92,15 @@ describe('Home Component', function() {
     expect(heading).to.exist;
   });
 
-  it('renders three charity cards', function() {
+  it('renders four charity cards', function() {
     render(
       <MemoryRouter>
         <Home />
       </MemoryRouter>
     );
     const cardTitles = screen.getAllByRole('heading', { level: 5 });
-    expect(cardTitles.length).to.equal(3);
-  });
+    expect(cardTitles.length).to.equal(4);
+  });  
 
   it('each charity card has a valid link', function() {
     render(
@@ -110,7 +110,7 @@ describe('Home Component', function() {
     );
     const links = screen.getAllByRole('link');
     links.forEach(link => {
-      expect(link.getAttribute('href')).to.match(/^\/(nonprofit|volunteer|support)$/);
+      expect(link.getAttribute('href')).to.match(/^\/(nonprofit|volunteer|support|search|foodbank)$/);
     });
   });
 

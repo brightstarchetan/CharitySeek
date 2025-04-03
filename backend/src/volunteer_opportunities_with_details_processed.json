@@ -550,42 +550,6 @@
     "image_link": "https://d3epsxdq52jozs.cloudfront.net/Riparian_Rescue_Tuesdays_9141843395_mw.png"
   },
   {
-    "link": "https://www.givepulse.com/event/407628-Morning-Garden-Workday",
-    "title": "Morning Garden Workday, @ Austin, Texas",
-    "date": "Tue, Mar 11, 2025",
-    "hours": "",
-    "positions": "26 Remaining",
-    "age_limit": "",
-    "causes": [],
-    "date_parsed": {
-      "day_abbr": "Tue",
-      "day": 11,
-      "month": 3,
-      "year": 2025,
-      "weekday_num": 1
-    },
-    "hours_parsed": {
-      "start_hour": null,
-      "start_minute": null,
-      "end_hour": null,
-      "end_minute": null,
-      "timezone": null
-    },
-    "duration_minutes": null,
-    "positions_remaining": 26,
-    "age_limit_parsed": {
-      "age_category": "Not Specified",
-      "min_age": null
-    },
-    "title_parsed": {
-      "event_name": "Morning Garden Workday",
-      "location": "Austin, Texas"
-    },
-    "image": "https://d3epsxdq52jozs.cloudfront.net/Festival_Beach_final_logo_stacked_black_0317617750_mw.jpg",
-    "has_image": true,
-    "image_link": "https://d3epsxdq52jozs.cloudfront.net/Festival_Beach_final_logo_stacked_black_0317617750_mw.jpg"
-  },
-  {
     "link": "https://www.givepulse.com/event/576972-Kit-Creation-Assistant",
     "title": "Kit Creation Assistant, @ Austin, TX",
     "date": "Tue, Mar 18, 2025",
@@ -2970,42 +2934,6 @@
     "image": "https://d3epsxdq52jozs.cloudfront.net/ZBG_Logo_CMYK_FINAL_APPROVED_7575304395_mw.png",
     "has_image": true,
     "image_link": "https://d3epsxdq52jozs.cloudfront.net/ZBG_Logo_CMYK_FINAL_APPROVED_7575304395_mw.png"
-  },
-  {
-    "link": "https://www.givepulse.com/event/407627-Morning-Garden-Workday",
-    "title": "Morning Garden Workday, @ Austin, Texas",
-    "date": "Thu, Mar 13, 2025",
-    "hours": "",
-    "positions": "68 Remaining",
-    "age_limit": "",
-    "causes": [],
-    "date_parsed": {
-      "day_abbr": "Thu",
-      "day": 13,
-      "month": 3,
-      "year": 2025,
-      "weekday_num": 3
-    },
-    "hours_parsed": {
-      "start_hour": null,
-      "start_minute": null,
-      "end_hour": null,
-      "end_minute": null,
-      "timezone": null
-    },
-    "duration_minutes": null,
-    "positions_remaining": 68,
-    "age_limit_parsed": {
-      "age_category": "Not Specified",
-      "min_age": null
-    },
-    "title_parsed": {
-      "event_name": "Morning Garden Workday",
-      "location": "Austin, Texas"
-    },
-    "image": "https://d3epsxdq52jozs.cloudfront.net/Festival_Beach_final_logo_stacked_black_0317617750_mw.jpg",
-    "has_image": true,
-    "image_link": "https://d3epsxdq52jozs.cloudfront.net/Festival_Beach_final_logo_stacked_black_0317617750_mw.jpg"
   },
   {
     "link": "https://www.givepulse.com/event/576979-Kit-Creation-Assistant",
