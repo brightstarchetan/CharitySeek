@@ -1,8 +1,9 @@
-// Ignore style imports (CSS, SCSS, etc.)
-require('ignore-styles');
+// frontend/test/setup.js
 
-// Ignore image and other static asset imports
-['.jpg', '.jpeg', '.png', '.svg', '.gif'].forEach(ext => {
+// Ignore style and static asset imports
+require('ignore-styles');
+// Also ignore images and other assets
+['.css', '.scss', '.jpg', '.jpeg', '.png', '.svg', '.gif'].forEach(ext => {
   require.extensions[ext] = () => {};
 });
 
@@ -13,7 +14,7 @@ global.window = dom.window;
 global.document = dom.window.document;
 global.navigator = { userAgent: 'node.js' };
 
-// Setup Chai for assertions.
+// Use Chai for assertions.
 const chai = require('chai');
 global.expect = chai.expect;
 
