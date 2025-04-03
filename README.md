@@ -37,7 +37,7 @@ Responsibilities: Assign and manage project issues, coordinate with team, lead m
 | Shaan Kumar| sk55838 | @shaan.kumar | 10 hours| 12 hours |
 | Satvik Mahendra | sm75847 | @satvik.mahendra | 8 hours | 12 hours |
 
-Git SHA: `5c4474fb7954f5630ea0eaa86fafb0b953e4f886`
+Git SHA: `56a3c69223f8318f932087b5856cf152a695f5f8`
 
 ## Phase 2
 Phase II involved integrating our website with a backend database to get information about nonprofits, volunteer opportunities, and food banks. We used publicly available REST APIs as well as web scraping to acquire the data we needed. On the frontend, we displayed this information and implemented pagination for the model pages.
