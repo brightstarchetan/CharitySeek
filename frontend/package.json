@@ -2,6 +2,20 @@
   "name": "project-2-idb1",
   "version": "0.1.0",
   "private": true,
+  "babel": {
+    "presets": ["@babel/preset-env", "@babel/preset-react"],
+    "plugins": [
+      [
+        "module-resolver",
+        {
+          "alias": {
+            "\\.(css|less|scss|sass)$": "identity-obj-proxy",
+            "\\.(gif|ttf|eot|svg|jpg|jpeg|png)$": "./__mocks__/fileMock.js"
+          }
+        }
+      ]
+    ]
+  },
   "dependencies": {
     "@testing-library/dom": "^10.4.0",
     "@testing-library/user-event": "^13.5.0",
