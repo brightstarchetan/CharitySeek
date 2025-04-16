@@ -84,7 +84,7 @@ function Navbar() {
               className="dropdown-item"
               onClick={() => setDropdownOpen(false)}
             >
-              Charts
+              Visualizations
             </Link>
           </div>
         )}

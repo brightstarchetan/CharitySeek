@@ -37,13 +37,12 @@ export default function FoodbankChart() {
                 const innerHeight = height - margin.top - margin.bottom;
 
                 // Clear any existing SVG
-                d3.select(svgRef.current).selectAll("*").remove();
+                d3.select("#foodbank-chart").selectAll("*").remove();
 
                 // Create SVG
                 const svg = d3
-                    .select(svgRef.current)
-                    .attr("width", width)
-                    .attr("height", height)
+                    .select("#foodbank-chart")
+                    .attr("viewBox", `0 0 ${width} ${height}`)
                     .append("g")
                     .attr(
                         "transform",
@@ -156,8 +155,14 @@ export default function FoodbankChart() {
     if (error) return <div>Error: {error}</div>;
 
     return (
-        <div className="flex flex-col items-center w-full">
-            <svg ref={svgRef}></svg>
+        <div className="flex flex-col items-center text-center p-4">
+            <svg
+                id="foodbank-chart"
+                width="600"
+                height="400"
+                className="mb-8"
+                style={{ maxWidth: "100%", height: "auto" }}
+            ></svg>
         </div>
     );
 }
