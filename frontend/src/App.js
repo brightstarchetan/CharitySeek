@@ -12,6 +12,7 @@ import VolunteerDetails from "./volunteer/VolunteerDetails";
 import "bootstrap/dist/css/bootstrap.min.css";
 import FoodBankDetails from "./support/FoodBankDetails";
 import Search from "./search/Search"; // Import the new Search page
+import Charts from "./charts/Charts";
 
 function App() {
     return (
@@ -26,7 +27,8 @@ function App() {
                 <Route path="/volunteer/:id" element={<VolunteerDetails />} />
                 <Route path="/foodbank/*" element={<FoodBank />} />
                 <Route path="/foodbank/:id" element={<FoodBankDetails />} />
-                <Route path="/search" element={<Search />} />{" "}
+                <Route path="/search" element={<Search />} />
+                <Route path="/charts" element={<Charts />} />{" "}
                 {/* Add the Search route */}
             </Routes>
         </Router>

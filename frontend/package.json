@@ -2,12 +2,30 @@
   "name": "project-2-idb1",
   "version": "0.1.0",
   "private": true,
+  "babel": {
+    "presets": [
+      "@babel/preset-env",
+      "@babel/preset-react"
+    ],
+    "plugins": [
+      [
+        "module-resolver",
+        {
+          "alias": {
+            "\\.(css|less|scss|sass)$": "identity-obj-proxy",
+            "\\.(gif|ttf|eot|svg|jpg|jpeg|png)$": "./__mocks__/fileMock.js"
+          }
+        }
+      ]
+    ]
+  },
   "dependencies": {
     "@testing-library/dom": "^10.4.0",
     "@testing-library/user-event": "^13.5.0",
     "ajv": "^6.12.6",
     "aws-amplify": "^6.13.0",
     "bootstrap": "^5.3.3",
+    "d3": "^7.9.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-icons": "^5.5.0",
@@ -44,5 +62,17 @@
     "sinon": "^20.0.0",
     "tsx": "^4.19.3",
     "typescript": "^4.9.5"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
   }
 }
