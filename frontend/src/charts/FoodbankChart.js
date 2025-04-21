@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 import * as d3 from "d3";
 
 export default function FoodbankChart() {
-    const svgRef = useRef();
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 

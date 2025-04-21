@@ -2,6 +2,8 @@ import React from 'react'
 import NonprofitChart from './NonprofitChart'
 import FoodbankChart from './FoodbankChart'
 import VolunteerChart from './VolunteerChart'
+import AthletesChart from './ASPIRE/AthletesChart'
+import EventsChart from './ASPIRE/EventsChart'
 
 function Charts() {
   return (
@@ -26,6 +28,8 @@ function Charts() {
         <p className="text-center mb-4">In the future, we could probably work on integrating the actual Google Maps API rather than hardcoding the maps. We could also look into adding animations to make our data more clear.</p>
 
         <h2 className="text-center mb-5">Explore visualizations for our developer site, ASPIRE below:</h2>
+        <AthletesChart />
+        <EventsChart />
 
     </div>
   )
