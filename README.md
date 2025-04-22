@@ -26,7 +26,7 @@ Users will be able to search for Austin-area nonprofits based on cause, location
 ## Phase 3
 Phase III involved making search functionality on the website, along with adding filtering and sorting.
 
-Phase Leader: **Chetan Vallepalli**
+Phase Leader: **Md Rahman**
 Responsibilities: Assign and manage project issues, coordinate with team, lead meetings
 
 | Team Member   | EID | Gitlab ID | Estimated Time | Actual Time |
