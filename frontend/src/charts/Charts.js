@@ -4,6 +4,7 @@ import svgChart2 from "./svgs/svgexport-2.svg";
 import svgChart3 from "./svgs/svgexport-3.svg";
 import svgChart4 from "./svgs/svgexport-4.svg";
 import svgChart5 from "./svgs/svgexport-5.svg";
+import CharitiesChart from "./svgs/CharitiesChart.svg";
 
 function Charts() {
     return (
@@ -90,6 +91,13 @@ function Charts() {
                 <img
                     src={svgChart5}
                     alt="Events Timeline Chart"
+                    className="img-fluid"
+                />
+            </div>
+            <div className="mb-4">
+                <img
+                    src={CharitiesChart}
+                    alt="Charity Athlete Distribution Chart"
                     className="img-fluid"
                 />
             </div>
