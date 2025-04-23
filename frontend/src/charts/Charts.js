@@ -36,7 +36,7 @@ function Charts() {
                 />
             </div>
 
-            <h1 className="text-center mb-6 fw-bold">Self-Critques</h1>
+            <h1 className="text-center mb-6 fw-bold">Self-Critiques</h1>
             <p className="text-center mb-6 fw-bold">What did we do well?</p>
             <p className="text-center mb-4">
                 We successfully created a user-friendly website that connects
@@ -119,7 +119,7 @@ function Charts() {
                 />
             </div>
 
-            <h1 className="text-center mb-6 fw-bold">ASPIRE Critques</h1>
+            <h1 className="text-center mb-6 fw-bold">ASPIRE Critiques</h1>
             <p className="text-center mb-6 fw-bold">What did they do well?</p>
             <p className="text-center mb-4">
                 ASPIRE successfully created an interactive and responsive website
