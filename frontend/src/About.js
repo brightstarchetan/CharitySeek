@@ -216,7 +216,7 @@ function About() {
                 information and organizational details and the City of Austin Open 
                 Data Portal that has datasets of nonprofit organizations that 
                 have formal agreements with Austin Public Health for the 
-                delivery of social services within the city.
+                delivery of social services within the city. 
             </p>
             <p className="text-center">
                 Our application is built using <strong>React.js</strong> for a
