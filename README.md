@@ -21,8 +21,25 @@ Users will be able to search for Austin-area nonprofits based on cause, location
 
 [Test Endpoint](https://api.charityseek.me/test)
 
-
 ---
+
+## Phase 4
+Phase IV involved making visualizations for our website and for our assigned group.
+
+Phase Leader: **Chetan Vallepalli**
+Responsibilities: Assign and manage project issues, coordinate with team, lead meetings
+
+| Team Member   | EID | Gitlab ID | Estimated Time | Actual Time |
+|---------------|-----|-----------|----------------|-------------|
+| Chetan Vallepalli | cv23985 | @chetan.vallepalli | 8 hours | 8 hours |
+| Md Rahman | mr62768 | @rahmanmd | 8 hours | 8 hours |
+| Hanyu Wei | hw9546 | @Hanyu-W | 10 hours | 8 hours |
+| Shaan Kumar| sk55838 | @shaan.kumar | 8 hours| 8 hours |
+| Satvik Mahendra | sm75847 | @satvik.mahendra | 8 hours | 8 hours |
+
+Git SHA: `7fcbc7647d16a6a1e377dadda2057937f40016a5`
+
+
 ## Phase 3
 Phase III involved making search functionality on the website, along with adding filtering and sorting.
 
