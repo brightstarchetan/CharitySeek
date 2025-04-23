@@ -86,6 +86,13 @@ function Navbar() {
             >
               Visualizations
             </Link>
+            <Link
+              to="/providercharts"
+              className="dropdown-item"
+              onClick={() => setDropdownOpen(false)}
+            >
+              Provider Visualizations
+            </Link>
           </div>
         )}
       </div>
