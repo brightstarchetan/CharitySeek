@@ -37,7 +37,7 @@ Responsibilities: Assign and manage project issues, coordinate with team, lead m
 | Shaan Kumar| sk55838 | @shaan.kumar | 8 hours| 8 hours |
 | Satvik Mahendra | sm75847 | @satvik.mahendra | 8 hours | 8 hours |
 
-Git SHA: `7fcbc7647d16a6a1e377dadda2057937f40016a5`
+Git SHA: `86e6203e6dcd01c7a3e72b3427c0784522b075d1`
 
 
 ## Phase 3
